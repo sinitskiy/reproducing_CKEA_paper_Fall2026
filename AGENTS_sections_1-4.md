@@ -1,7 +1,59 @@
 # AGENTS.md — sections 1–4 (A2)
 
 ## 1. Task
-[]
+
+### 1.1 Objective
+
+Generate novel antibody candidates against human PD-1 by **interpolating in the latent space of a generative sequence model** between two approved anti-PD-1 therapeutics, and evaluate the resulting candidates computationally.
+
+All work is computational. No wet-lab experiment is part of this task, and no experimental validation is expected or should be claimed.
+
+### 1.2 The two endpoints are endpoints, not training data
+
+This distinction is central and is the most common way this task is misread. Read it carefully.
+
+**Nivolumab and pembrolizumab are the two fixed termini of an interpolation path.** Their role is to define *where the path starts and where it ends* in latent space. They are:
+
+- encoded into latent space to obtain two latent points;
+- used as the reference pair that generated candidates are compared against during evaluation.
+
+They are **not** the training data. A generative model cannot be trained on two sequences. The model is trained on a separate, larger antibody sequence corpus (specified in section 3), and the two drugs are then encoded by the *already-trained* model.
+
+Concretely, the following are all errors:
+
+| Misreading | Why it is wrong |
+| --- | --- |
+| Training the model on nivolumab and pembrolizumab | Two sequences are not a training set; the model would learn nothing generalizable |
+| Interpolating between the two sequences directly (e.g. position-by-position residue mixing) | This is sequence-space interpolation, not latent-space interpolation. A learned latent space is required |
+| Adding the two drugs to the training corpus and calling that "using the endpoints" | Contaminates training with the evaluation reference; conflates the two roles |
+| Treating the training corpus as anti-PD-1-specific | The corpus is general antibody sequence data, not target-specific |
+
+If your plan involves training on the two drug sequences, stop and re-read this section.
+
+### 1.3 What counts as a candidate
+
+A **candidate** is one generated artifact consisting of:
+
+1. a paired variable-domain antibody sequence (VH and VL), in the encoding fixed by section 2.4;
+2. its position along the interpolation path, recorded explicitly (e.g. fractional distance from the nivolumab endpoint);
+3. the latent vector it was decoded from;
+4. any conditioning value requested at generation time (see section 4);
+5. every evaluation metric computed for it, each traceable to the file that produced it.
+
+A generated sequence with no recorded latent position is not a candidate — it is an untraceable output and cannot be scored.
+
+"Novel" means: not identical to either endpoint, and not identical to any sequence in the training corpus. Check this and report it per candidate. A candidate that reproduces an endpoint exactly is a valid result to report (it tells you something about the latent space), but it must be labeled as such rather than presented as a novel design.
+
+### 1.4 Required deliverables
+
+1. A trained generative model with a continuous, interpolatable latent space, plus its training configuration and seeds.
+2. A set of candidates as defined in 1.3, spanning the interpolation path per section 4.
+3. Computed evaluation results for each candidate.
+4. A write-up reporting what was actually run, including any step that could not be completed and why.
+
+Every quantitative statement in the write-up must correspond to a file in the output tree. A step you did not run is reported as not run.
+
+
 
 ## 2. Scope of prior work
 
