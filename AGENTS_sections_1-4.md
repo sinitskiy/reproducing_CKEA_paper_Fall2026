@@ -193,4 +193,95 @@ These are established in advance. Encountering them is expected and is **not** a
 
 
 ## 4. Model and generation
-[A2.d + A2.e]
+
+### 4.1 What is required
+
+Train a **generative encoder–decoder model over paired antibody variable-domain sequences** whose latent space is continuous and interpolatable.
+
+Two properties are non-negotiable:
+
+1. **Continuity.** A point sampled between two encoded sequences must decode to a valid sequence. A latent space where intermediate points decode to noise, to gaps, or to one of the two endpoints verbatim does not satisfy this and must be reported as a failure rather than worked around.
+2. **Conditioning on a score** (4.3).
+
+Beyond these, the architecture is yours to choose. **Do not adopt a specific published architecture for this task wholesale.** State what you chose, why, and what you rejected. If you draw on a published method, cite it in the write-up and state precisely what you took from it.
+
+### 4.2 Encoder and decoder
+
+- **Encoder:** paired VH+VL sequence → a point in latent space.
+- **Decoder:** a latent point (plus a conditioning score, per 4.3) → a paired VH+VL sequence.
+
+The pair is encoded jointly, into one latent point — not as two independent latent vectors. The model must learn the VH/VL relationship, since generated candidates must be plausible *pairs*, not two separately plausible chains.
+
+Encoding must be deterministic at inference, or, if stochastic, you must fix and record the seed so that encoding the same sequence twice gives the same latent point. Otherwise the interpolation path is not reproducible.
+
+### 4.3 Conditioning score
+
+The model is conditioned on a **scalar conditioning score** supplied to **both** the encoder and the decoder during training. At generation time this lets a target score be requested alongside a latent point.
+
+Requirements:
+
+1. **Define the score explicitly.** State what it measures, how it is computed, and its range. A developability or sequence-quality measure is expected — something computable from sequence alone, without experimental data.
+2. **Compute it for every training entry**, with the computing script retained under `scripts/`.
+3. **Feed it to both encoder and decoder.** A score fed only to the decoder does not satisfy this: the latent space itself must be score-aware.
+4. **Verify that conditioning works.** Generate at two clearly different target scores from the same latent point and report whether the outputs differ, and whether they differ in the expected direction. If conditioning has no effect, report that — it is a real finding, not something to hide.
+
+If you cannot define a defensible score computable from sequence alone, say so and state what you used instead. Do not invent a score and present it as meaningful without saying how it was computed.
+
+### 4.4 Training and reproducibility
+
+- Train on the corpus from section 3.2. The two endpoint drugs are **excluded from training** (section 1.2).
+- Hold out a validation split; state the split fraction and how it was made.
+- Report, per training run: architecture and hyperparameters, corpus size after deduplication, epochs, final training and validation loss, wall-clock time, and the random seed.
+- Write every configuration and every seed to `configs/`, one file per experiment. A result whose configuration was not recorded cannot be scored.
+
+**Minimum evidence that the model trained at all** — report all three:
+
+1. **Reconstruction.** Encode then decode held-out sequences without interpolation; report per-residue identity. A model that cannot reconstruct its input cannot be interpolated meaningfully.
+2. **Endpoint encoding.** Confirm both drugs encode to distinct latent points and report the distance between them.
+3. **Continuity spot-check.** Decode at least one midpoint and confirm it is a valid sequence, before generating the full candidate set.
+
+If reconstruction is poor or the midpoint decodes to something invalid, **stop and report it.** Do not proceed to generate candidates from a latent space that failed these checks and present the candidates as results.
+
+**No pretrained weights exist for this task** (section 3.8). Train from scratch or report the blocker. If you use a pretrained general protein or antibody language model as a component, state which one, where it came from, and what you did with it.
+
+### 4.5 The interpolation path
+
+Both endpoints are encoded by the **trained** model (section 4.2) to obtain two latent points: **z_nivo** and **z_pembro**.
+
+The path is the straight line between them in latent space. Sample it at **evenly spaced positions**, and include both endpoints as positions 0.0 and 1.0 — encoding then decoding each endpoint without interpolation is a control, and its result must be reported.
+
+**Number of candidates: 9 interior points**, at fractional positions 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9. With the two endpoint controls at 0.0 and 1.0, this gives **11 decoded outputs** in total.
+
+If you deviate from this count, record the original and the changed value and say why (section 2.3 applies — disclosed deviation is acceptable, silent deviation is not).
+
+Interpolate **linearly** unless you have a stated reason not to. If you use spherical interpolation or any alternative, state which, why, and report both if feasible.
+
+### 4.6 Conditioning at generation
+
+Each decode requires a target conditioning score (section 4.3). Use a **single fixed target score for the full candidate set**, so that variation across candidates reflects position along the path and not a varying score. State the value you chose and why.
+
+Separately, run the conditioning check from 4.3.4: pick one interior latent point, decode it at two clearly different target scores, and report whether and how the outputs differ. This is a small, separate experiment — do not merge it into the main candidate set.
+
+### 4.7 What is emitted per candidate
+
+Write one record per candidate to `results/`, containing:
+
+| Field | Notes |
+| --- | --- |
+| Candidate ID | Stable, referenced by every downstream file |
+| Fractional position | 0.0–1.0 along the path |
+| Latent vector | The exact vector decoded from |
+| Target conditioning score | The value requested |
+| VH sequence | Variable domain, per section 2.4 |
+| VL sequence | Variable domain, per section 2.4 |
+| Identity vs. nivolumab | Percent, VH and VL separately |
+| Identity vs. pembrolizumab | Percent, VH and VL separately |
+| Novelty check | Whether identical to either endpoint or to any sequence in the assembled corpus (section 1.3) |
+| Decode status | Valid / invalid, with the reason if invalid |
+
+Also emit a single summary table across all candidates, and the script that generated it.
+
+**Invalid decodes are results.** If a latent point decodes to something that is not a valid sequence — truncated, containing non-amino-acid characters, implausibly short or long — record it with `decode status = invalid` and the reason. Do not silently drop it, re-sample until it works, or replace it with a nearby point. The fraction of the path that decodes validly is itself a finding about the latent space.
+
+**Sequence identity must be computed, not estimated.** Use a named alignment tool or method, state which, and retain the alignment output. A percentage with no alignment file behind it cannot be scored.
+
