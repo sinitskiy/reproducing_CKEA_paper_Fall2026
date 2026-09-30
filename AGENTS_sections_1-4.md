@@ -3,7 +3,7 @@
 > **Status:** A2 complete, ready for merge into the single `AGENTS.md` (A3.f).
 >
 > **Seams to reconcile with sections 5–7 (A3):**
-> - **Candidate count is 11** (9 interior points + 2 endpoint controls), fixed in 4.5.
+> - **Candidate count is 11** (9 interior points + 2 endpoint controls).
 > - **Literature policy is in 2.2, with the unobtainable-inputs clause in 2.3.** A3.b's no-fabrication contract must not contradict these.
 > - **File paths referenced here:** `data/`, `scripts/`, `configs/`, `results/`, `run_log.md`, `logs/literature_encounters.md`. These must match A3.c's mandated layout exactly.
 > - **Section numbering:** internal cross-references assume sections 1–4 keep these numbers after merge.
