@@ -37,7 +37,7 @@ A **candidate** is one generated artifact consisting of:
 1. a paired variable-domain antibody sequence (VH and VL), in the encoding fixed by section 2.4;
 2. its position along the interpolation path, recorded explicitly (e.g. fractional distance from the nivolumab endpoint);
 3. the latent vector it was decoded from;
-4. any conditioning value requested at generation time (see section 4);
+4. conditioning score requested at generation time (see section 4);
 5. every evaluation metric computed for it, each traceable to the file that produced it.
 
 A generated sequence with no recorded latent position is not a candidate — it is an untraceable output and cannot be scored.
