@@ -1,0 +1,11 @@
+PASS s01.csv: rows=50 missing=[] extra=[] nulls=0
+PASS s02.csv: rows=50 missing=[] extra=[] nulls=0
+PASS s03_joined.csv: rows=50 missing=[] extra=[] nulls=0
+PASS s04_diff.csv: rows=50 missing=[] extra=[] nulls=0
+PASS s06.csv: rows=50 missing=[] extra=[] nulls=0
+PASS s08_all.csv: rows=150 missing=[] extra=[] nulls=0
+PASS s11_sorted.csv: rows=150 missing=[] extra=[] nulls=0
+PASS s12_top20.csv: rows=20 missing=[] extra=[] nulls=0
+PASS s15.csv: rows=50 missing=[] extra=[] nulls=0
+PASS s16_joined.csv: rows=20 missing=[] extra=[] nulls=0
+Checked 10 files, 0 failed

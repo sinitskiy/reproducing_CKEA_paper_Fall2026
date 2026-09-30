@@ -1,0 +1,5 @@
+File: data/s04_diff.csv
+[id] n=50 mean=25.5000 median=25.5000 stdev=14.5774 above_mean=25
+[value_a_s01] n=50 mean=42.6200 median=39.5000 stdev=30.4610 above_mean=24
+[value_a_s02] n=50 mean=50.9000 median=47.0000 stdev=27.1152 above_mean=24
+[diff_a] n=50 mean=-8.2800 median=0.0000 stdev=43.3011 above_mean=28

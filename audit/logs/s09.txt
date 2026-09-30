@@ -1,0 +1,2 @@
+File: data/s08_all.csv
+[value_b] n=150 mean=51.2400 median=52.0000 stdev=27.9932 above_mean=76
