@@ -1,0 +1,6 @@
+pdb_id,residues_after_fix,atoms,platform,steps,dt_fs,md_wall_s,ns_per_day,prep_solvate_s,create_minimize_s,total_wall_s,final_PE_kJmol
+1L2Y,20,4810,OpenCL,5000,2.0,1.837,470.27,1.49,5.68,9.01,-77984.3
+1UBQ,76,17153,OpenCL,5000,2.0,3.983,216.94,1.92,5.95,11.86,-279727.3
+1AKI,129,23303,OpenCL,5000,2.0,5.151,167.73,2.05,6.19,13.39,-381882.8
+4HHB,574,54794,OpenCL,5000,2.0,11.348,76.14,4.53,7.82,23.7,-818079.1
+1AON,8015,1330448,OpenCL,5000,2.0,326.508,2.65,141.25,635.6,1103.36,-21482447.6
