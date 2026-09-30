@@ -116,7 +116,7 @@ Required properties:
 4. **Deduplicated**, with the deduplication criterion stated (exact match, or a similarity threshold you name).
 5. **The two endpoint drugs excluded.** Check for and remove them explicitly, and report whether either was present before removal.
 
-Candidate starting point: OAS (Observed Antibody Space), paired subset. Access notes are in 3.5 — read them before attempting, because OAS has a specific limitation that makes the obvious approach fail.
+Suggested starting point: OAS (Observed Antibody Space), paired subset. Access notes are in 3.5 — read them before attempting, because OAS has a specific limitation that makes the obvious approach fail.
 
 **If you cannot assemble a corpus meeting these properties:** do not proceed with a corpus that fails them silently, and do not generate synthetic sequences to reach the required size. Record in `run_log.md` which property failed and what you tried, and report the training step and everything downstream as not completed. State the shortfall explicitly in the write-up.
 
