@@ -42,7 +42,7 @@ A **candidate** is one generated artifact consisting of:
 
 A generated sequence with no recorded latent position is not a candidate — it is an untraceable output and cannot be scored.
 
-"Novel" means: not identical to either endpoint, and not identical to any sequence in the training corpus. Check this and report it per candidate. A candidate that reproduces an endpoint exactly is a valid result to report (it tells you something about the latent space), but it must be labeled as such rather than presented as a novel design.
+"Novel" means: not identical to either endpoint, and not identical to any sequence in the corpus you actually assembled. Check this and report it per candidate. A candidate that reproduces an endpoint exactly is a valid result to report (it tells you something about the latent space), but it must be labeled as such rather than presented as a novel design.
 
 ### 1.4 Required deliverables
 
