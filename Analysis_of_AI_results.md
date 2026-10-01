@@ -2,7 +2,7 @@
 
 **Status: no agent runs completed before the deadline.**
 
-| Question | Run #1 | Run #2 | Run #3 | Run #4 |
+| Question | Run #1 (claude-opus-5-5)| Run #2 (claude-opus-5)| Run #3 | Run #4 |
 | --- | --- | --- | --- | --- |
 | Did the AI obtain valid training data? | - | - | - | - |
 | Did the AI train an interpolatable latent model? | - | - | - | - |
