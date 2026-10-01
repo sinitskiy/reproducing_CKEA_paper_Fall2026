@@ -127,6 +127,9 @@ If you assemble a corpus that meets the properties only partially, that is accep
 UniProt accession: **`Q15116`** (PDCD1_HUMAN, 288 aa). Retrieve via the UniProt REST API.
 
 Verify that the record you retrieved is PD-1 before using it. Do not substitute another accession — if the accession you are given appears not to match PD-1, report the mismatch rather than proceeding with a guess.
+All residue-level reporting shall use UniProt Q15116 numbering as the canonical reference. For each PD-1 structure listed in Section 3.6, a residue-number mapping table shall be generated and maintained. Any residue references derived from PDB files shall be converted to UniProt Q15116 numbering before reporting.
+
+Structural prediction, docking, and molecular dynamics simulations shall be performed using only the PD-1 extracellular domain. Exclusion of the signal peptide, transmembrane region, and cytoplasmic tail is an intentional protocol decision and shall not be treated as a deviation under Section 6.1.
 
 ### 3.4 Endpoint antibody sequences
 
