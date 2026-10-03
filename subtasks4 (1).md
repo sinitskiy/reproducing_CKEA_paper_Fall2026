@@ -43,7 +43,7 @@
 
 | # | Subtask | Priority | Depends on | Feeds | Deadline | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
-| **A3** | **GPU evaluation and MD simulations** (parent) | 🔴 critically important | ⏳ A1, A2 | A4, B1, B2 | Tuesday, Oct. 6 — 8:00 PM | |
+| **A3** | **GPU evaluation and MD simulations** (parent) | 🔴 critically important | ⏳ A1, A2 | A4, B1, B2 | Tuesday, Oct. 6 — 8:00 PM | Khushi |
 | A3.a | **Run structure prediction/evaluation.** Apply the verified GPU-capable structure method to selected generated states according to `AGENTS.md`. Preserve predicted structures, confidence outputs, scripts, logs, and raw results. | 🔴 critically important | ⏳ A1.b, A2.t | A3.b, B1 | Tuesday, Oct. 6 — 10:00 AM | |
 | A3.b | **Select structures for MD using defined criteria.** Record which structures proceed to MD and why. Do not select structures only because they produce favorable results. | 🔴 critically important | ⏳ A3.a | A3.c | Tuesday, Oct. 6 — 11:00 AM | |
 | A3.c | **Prepare MD systems.** Perform required system preparation, minimization, and equilibration. Record force field, solvent/system setup, parameters, seeds, and preparation outputs. | 🔴 critically important | ⏳ A3.b | A3.d | Tuesday, Oct. 6 — 1:00 PM | |
