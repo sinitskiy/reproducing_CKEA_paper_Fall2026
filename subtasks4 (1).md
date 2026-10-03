@@ -57,7 +57,7 @@
 
 | # | Subtask | Priority | Depends on | Feeds | Deadline | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
-| **A4** | **Run coordination and evidence packaging** (parent) | 🔴 critically important | ⏳ A1–A3 | B1, B2 | Wednesday, Oct. 7 — 3:00 PM | |
+| **A4** | **Run coordination and evidence packaging** (parent) | 🔴 critically important | ⏳ A1–A3 | B1, B2 | Wednesday, Oct. 7 — 3:00 PM | Devanshu |
 | A4.a | **Execution tracker.** Maintain a table of every major GPU run: stage, model/agent configuration, GPU/partition, start/end time, wall-clock usage, status, and output location. | 🔴 critically important | ⏳ A1 | A4.b, B2 | Wednesday, Oct. 7 — 10:00 AM | |
 | A4.b | **Compute/resource tracking.** Record actual resource usage and shortened computations. Distinguish HPC maximum wall time from runtime actually allocated or used. | 🔴 critically important | ⏳ A1.e, A3 | B2 | Wednesday, Oct. 7 — 10:00 AM | |
 | A4.c | **Failure/deviation tracking.** Record infrastructure and scientific execution failures, evidence file, retry/fix, and final outcome. | normal | ⏳ A1.g, A2, A3 | B2 | Wednesday, Oct. 7 — 11:00 AM | |
