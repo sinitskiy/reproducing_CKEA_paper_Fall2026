@@ -11,26 +11,39 @@
 ---
 
 
+
 ## AI-focused subtasks
 
-### A1 — GPU/HPC capability verification and execution setup
+
+
+### A1 — GPU/HPC capability verification and execution se`tup
+
 Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: -
 
 ### A2 — Agentic workflow, starting structures, and interpolated states
-Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: Anjal Mohammed ?
+
+Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: Anjal Mohammed 
 
 ### A3 — GPU structure evaluation and MD simulations
+
 Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: -
 
 ### A4 — Run coordination, compute tracking, and evidence packaging
+
 Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: -
 
 ---
 
+
+
 ## Bio-focused subtasks
 
+
+
 ### B1 — Scientific questions, biological success criteria, and scoring framework
+
 Deadline: Wednesday, Oct. 7 — 2:00 PM. Claimed by: Joy
 
 ### B2 — Biological validation, scientific adjudication, and final analysis
+
 Deadline: Wednesday, Oct. 7 — 10:00 PM. Claimed by: -
