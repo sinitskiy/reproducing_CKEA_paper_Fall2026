@@ -26,7 +26,7 @@ Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: Anjal Mohammed
 
 ### A3 — GPU structure evaluation and MD simulations
 
-Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: -
+Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: - Khushi Asopa
 
 ### A4 — Run coordination, compute tracking, and evidence packaging
 
