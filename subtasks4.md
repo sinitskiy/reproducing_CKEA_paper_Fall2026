@@ -30,7 +30,7 @@ Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: - Khushi Asopa
 
 ### A4 — Run coordination, compute tracking, and evidence packaging
 
-Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: -
+Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: - Devanshu
 
 ---
 
