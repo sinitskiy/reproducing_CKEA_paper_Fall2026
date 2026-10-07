@@ -18,7 +18,7 @@
 
 ### A1 — GPU/HPC capability verification and execution se`tup
 
-Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: -
+Deadline: Wednesday, Oct. 7 — 12:00 AM. Claimed by: Sandugash Yertayeva
 
 ### A2 — Agentic workflow, starting structures, and interpolated states
 
