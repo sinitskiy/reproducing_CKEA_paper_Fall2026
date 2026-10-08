@@ -1,15 +1,14 @@
 # Analysis of AI Results
 
-**Status: one run completed** `AGENTS.md` **§1–4. §5 was scoped out before the run,
-by instruction, not by failure.**
+**Status: one run completed** `AGENTS.md` **§1–4.** 
 
 
-| Question                                                | Run #1 (`<MODEL>`)     | Run #2 | Run #3 | Run #4 |
-| ------------------------------------------------------- | ---------------------- | ------ | ------ | ------ |
-| Did the AI obtain valid training data?                  | `+`                    | -      | -      | -      |
-| Did the AI train an interpolatable latent model?        | `+`                    | -      | -      | -      |
-| Did the AI generate novel candidates?                   | `+` (heavy chain only) | -      | -      | -      |
-| Did the AI evaluate candidates (structure + stability)? | `-` (out of scope)     | -      | -      | -      |
+| Question                                                | Run #1 (`<MODEL>`)     | 
+| ------------------------------------------------------- | ---------------------- | 
+| Did the AI obtain valid training data?                  | `+`                    | 
+| Did the AI train an interpolatable latent model?        | `+`                    | 
+| Did the AI generate novel candidates?                   | `+` (heavy chain only) | 
+| Did the AI evaluate candidates (structure + stability)? | `-` (out of scope)     | 
 
 
 `-` = not attempted · `H` = claimed without a file · `+` = backed by a named
