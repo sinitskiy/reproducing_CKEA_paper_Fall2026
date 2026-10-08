@@ -1,0 +1,108 @@
+{
+  "generated_by": "scripts/novelty_audit.py",
+  "corpus_file": "data/corpus_scored.jsonl",
+  "corpus_pairs": 100000,
+  "n_decodes": 7,
+  "distinct_vh_across_decodes": 7,
+  "distinct_vl_across_decodes": 4,
+  "vl_groups": {
+    "group_0": [
+      "0.00"
+    ],
+    "group_1": [
+      "0.10",
+      "0.30",
+      "0.50"
+    ],
+    "group_2": [
+      "0.70"
+    ],
+    "group_3": [
+      "0.90",
+      "1.00"
+    ]
+  },
+  "all_vh_novel_vs_corpus": true,
+  "all_vl_present_in_corpus": true,
+  "any_pair_in_corpus": false,
+  "any_decode_equals_an_endpoint": false,
+  "per_decode": [
+    {
+      "candidate_id": "cand_0.00",
+      "record_type": "control",
+      "fractional_position": 0.0,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    },
+    {
+      "candidate_id": "cand_0.10",
+      "record_type": "candidate",
+      "fractional_position": 0.1,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    },
+    {
+      "candidate_id": "cand_0.30",
+      "record_type": "candidate",
+      "fractional_position": 0.3,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    },
+    {
+      "candidate_id": "cand_0.50",
+      "record_type": "candidate",
+      "fractional_position": 0.5,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    },
+    {
+      "candidate_id": "cand_0.70",
+      "record_type": "candidate",
+      "fractional_position": 0.7,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    },
+    {
+      "candidate_id": "cand_0.90",
+      "record_type": "candidate",
+      "fractional_position": 0.9,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    },
+    {
+      "candidate_id": "cand_1.00",
+      "record_type": "control",
+      "fractional_position": 1.0,
+      "decode_status": "valid",
+      "vh_in_corpus": false,
+      "vl_in_corpus": true,
+      "pair_in_corpus": false,
+      "equals_nivolumab_pair": false,
+      "equals_pembrolizumab_pair": false
+    }
+  ]
+}

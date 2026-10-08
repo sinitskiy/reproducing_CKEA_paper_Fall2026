@@ -1,0 +1,42 @@
+{
+  "generated_by": "scripts/model_checks.py",
+  "generated_utc": "2026-10-08T03:44:58Z",
+  "model_file": "results/model/model_final.pt",
+  "thresholds": {
+    "min_mean_recon_identity_pct": 80.0,
+    "min_endpoint_distance": 0.001,
+    "declared": "before running, not chosen after seeing the numbers"
+  },
+  "check_1_reconstruction": {
+    "n_attempted": 500,
+    "n_valid_decodes": 500,
+    "n_invalid_decodes": 0,
+    "mean_vh_identity_pct": 81.9378,
+    "mean_vl_identity_pct": 93.7484,
+    "mean_identity_pct": 87.8431,
+    "method": "Bio.Align.PairwiseAligner (Biopython 1.88), mode=global (Needleman-Wunsch), matrix=BLOSUM62, open_gap_score=-11, extend_gap_score=-1",
+    "note": "Encode (posterior mean) then greedy-decode, NO interpolation. Conditioning score is each sequence's own SLS."
+  },
+  "check_2_endpoint_encoding": {
+    "nivolumab_sls_used_for_encoding": -0.684776,
+    "pembrolizumab_sls_used_for_encoding": 0.568718,
+    "euclidean_distance": 3.693722,
+    "cosine_similarity": 0.38124,
+    "distinct": true,
+    "encode_determinism_max_abs_diff": 0.0,
+    "latent_dim": 64,
+    "note": "Each endpoint is encoded with its OWN SLS (data/endpoint_scores.json), so the latent point reflects the actual molecule. Decoding then uses the single fixed target score of AGENTS.md 4.6."
+  },
+  "check_3_midpoint_continuity": {
+    "position": 0.5,
+    "target_conditioning_score": 0.0,
+    "valid": true,
+    "invalid_reason": null,
+    "vh": "QVQLVQSGAEVKKPGASVKVSCKASGYTFTGYYIHWVRQAPGQGLEWMGWINPNSGGTNYAQKFQGRVTMTRDTSISTAYMELSRLRSDDTAVYYCARDRGYYFDYWGQGTLVTVSS",
+    "vl": "EIVLTQSPATLSLSPGERATLSCRASQSVSSYLAWYQQKPGQAPRLLIYDASNRATGIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQRSNWPPLTFGGGTKVEIK",
+    "vh_len": 117,
+    "vl_len": 108
+  },
+  "passed": true,
+  "failures": []
+}

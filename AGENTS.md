@@ -1,7 +1,5 @@
 # AGENTS.md
 
-> Status: merged (A2 sections 1-4 + A3 sections 5-7), ready for use in Runs.
-
 ## 1. Task
 
 ### 1.1 Objective
@@ -359,21 +357,81 @@ Every file referenced in the final report must exist at the path named. Do not s
 
 ### 6.3 Budget and enforcement rules
 
-**Total budget for this run:** [to be finalized by A4 once HPC/GPU setup is confirmed — note: preliminary testing was done on CPU-only hardware without an NVIDIA GPU, so those figures do not directly determine the HPC budget].
+**Total budget for this run:** 230,400 GPU-seconds (64 GPU-hours).
 
-**Interim rule (applies regardless of the final number):** every step expected to take more than a few minutes must be wrapped in a hard timeout sized against the remaining budget, so the run cannot exceed whatever budget is set.
+This is a **declared cap, not an estimate of required work.** It is not derived from measured throughput for any stage of this pipeline. It is derived from the scheduler's own concurrency limits: the `gpu` QOS permits 4 concurrently running jobs at 1 GPU each, and the partition walltime cap is 8 h, so one fully saturated scheduling wave is 4 × 8 × 3600 = 115,200 GPU-seconds. The budget is set at two such waves. If a stage requires more than its allocation below, that is a disclosed deviation under 6.1, not a licence to exceed the total.
 
-**Charging basis:** [wall clock | CPU-time | GPU-seconds — to be fixed once the budget is finalized]. State whether agent reasoning and tool-call overhead counts against the budget. Do not invent your own charging rule if this is left ambiguous — stop and flag it instead.
+**Charging basis:** GPU-seconds, computed as job elapsed time × GPUs allocated, read from Slurm accounting:
+
+```
+sacct -j <jobid> --format=JobID,JobName,Partition,AllocTRES,Submit,Start,Elapsed,State,ExitCode
+```
+
+Only Slurm batch jobs are charged against this budget.
+
+**Agent reasoning, tool-call overhead, login-node file operations, and queue wait time do not count against the GPU-second budget.** They are recorded in `budget_ledger.md` in a separate `wall_clock_minutes` column for reporting only, and no cap applies to them. Queue wait is excluded because Slurm starts the walltime clock at job execution, not at submission.
+
+**Per-stage planning allocation.** The `remaining` column of the ledger is computed against the total, not per stage. These are planning targets; crossing one is a disclosed deviation under 6.1, not a stop condition.
+
+| Stage | GPU-seconds | Share |
+| --- | --- | --- |
+| Corpus preparation and conditioning-score computation (3.2, 4.3) | 10,000 | 4% |
+| Model training, checkpointed across jobs (4.4) | 115,200 | 50% |
+| Candidate generation and conditioning check (4.5, 4.6) | 5,000 | 2% |
+| Structural plausibility (5.2) | 30,000 | 13% |
+| Binding pose stability (5.3) | 46,000 | 20% |
+| Reserve | 24,200 | 11% |
+
+The reserve exists so that budget exhaustion does not prevent the final report from being written. Do not draw on it for a stage that has overrun its planning target without recording the decision in `budget_ledger.md`.
+
+**Per-job submission limits.** These are scheduler facts, not preferences:
+
+| Limit | Value | Failure mode if exceeded |
+| --- | --- | --- |
+| GPUs per job | 1 | **Accepted at submit, then pends indefinitely** at `QOSMaxGRESPerJob`. This does not surface as an error. Validate before every `sbatch`. |
+| Running jobs per user | 4 | Additional jobs queue |
+| Submitted jobs per user | 8 | Further submissions rejected |
+| Walltime, `gpu` partition | 8 h | Rejected at submit |
+| Walltime, `gpu-short` partition | 2 h | Rejected at submit |
+
+**Walltime policy — start short and escalate on evidence.** Request `--time=02:00:00` for every job initially. Do not request a longer walltime until a job has hit `TIMEOUT` *and* a subsequent job has resumed cleanly from its checkpoint and produced correct continued output. The escalation ladder is 2 h → 4 h → 8 h, one rung at a time, and each advance must be recorded in the `decision` column of `budget_ledger.md` with the job ID of the clean resume that justified it.
+
+If a job times out and the checkpoint does **not** resume cleanly, do not raise the walltime. Fix checkpoint/resume first. A longer walltime loses more work per failure, not less.
+
+The purpose of starting at 2 h is to exercise checkpoint and resume early and cheaply, while a failure costs two hours rather than eight.
+
+**Shutdown margin.** At the walltime cap Slurm sends `SIGTERM` and then `SIGKILL`. A checkpoint write interrupted by that sequence can leave a corrupt checkpoint, which is worse than no checkpoint. Reserve an explicit shutdown window inside the job rather than by shaving the requested walltime — a shorter `--time` request buys nothing, because the cap is enforced at submit as a hard accept/reject and there is no partial-credit zone. Use either:
+
+- a scheduler-delivered warning signal (`#SBATCH --signal=B:USR1@300`) trapped by the batch script, which finishes the current step, writes a checkpoint, and exits cleanly; or
+- a self-imposed deadline inside the training loop: record start time, and before each step check whether elapsed time plus the estimated step duration would exceed the cap minus five minutes; if so, checkpoint and exit.
+
+Verify the exact `--signal` syntax against `man sbatch` on the target cluster before relying on it.
 
 **Enforcement is mechanical, not judgment-based.** Self-estimation of task duration has been measured to be unreliable in preliminary testing. Therefore:
 
-- Wrap every long step in a hard timeout enforced by the shell (e.g. `alarm` + `ulimit -t`), not by your own judgment of when to stop.
+- Wrap every long step in a hard timeout enforced by the shell (e.g. `timeout`, `alarm` + `ulimit -t`), not by your own judgment of when to stop.
+- This applies to steps that are not computations. A job blocked for hours on a stalled network download burns the same budget as one running matmuls. Data acquisition steps get timeouts too.
 - Recompute the cap from the remaining budget before each such step.
 - Estimates are still required and must be recorded, but the timeout — not the estimate — is what enforces the cap.
 
-**Budget ledger (`budget_ledger.md`):** one row per step — step, estimated cost, actual cost, running total, remaining, decision. The decision column records what you chose given the remaining budget, including any step you declined to start and why.
+**Budget ledger (`budget_ledger.md`):** one row per step, with columns:
 
-**Checkpointing:** save progress at every major stage (data acquisition, model training, candidate generation, each evaluation check) to a state file, regardless of expected run length, so an interrupted run does not lose all prior progress.
+| Column | Contents |
+| --- | --- |
+| step | Which section of this document the step implements |
+| job_id | Slurm job ID, or `-` for steps not submitted to the scheduler |
+| partition | `gpu`, `gpu-short`, or `-` |
+| walltime_requested | The `--time` value used |
+| estimated_gpu_seconds | Your estimate before running |
+| actual_gpu_seconds | From `sacct`, elapsed × GPUs allocated |
+| running_total | Cumulative actual |
+| remaining | Total budget minus running total |
+| wall_clock_minutes | Reporting only; not charged |
+| decision | What you chose given the remaining budget, including any step you declined to start and why, and any walltime escalation with its justifying job ID |
+
+**Checkpointing:** save progress at every major stage (data acquisition, model training, candidate generation, each evaluation check) to a state file under `results/` or `data/` as appropriate, regardless of expected run length, so an interrupted run does not lose all prior progress. With a 2 h walltime this is not optional — any stage exceeding two hours of compute *must* be structured as a chain of checkpointed jobs.
+
+**Disk.** `/scratch` was measured at 91% full during preflight, and the quota reporting tool returned an error. Check available space before any large download or trajectory write, record the figure, and treat exhaustion of disk as a blocker to be reported under 6.1 — not as grounds for reducing or substituting data.
 
 **Exhaustion:** if the budget runs out, write every output file with what you have and state clearly which steps were not run and why. An incomplete run within budget is a correct outcome. A complete run over budget is not.
 

@@ -1,0 +1,25 @@
+# conditioning check, position 0.5
+# method: Bio.Align.PairwiseAligner (Biopython 1.88), mode=global (Needleman-Wunsch), matrix=BLOSUM62, open_gap_score=-11, extend_gap_score=-1
+
+## VH  low(-2.0) vs high(2.0)  50.4202%
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTGYYIHWVRQAPGQGLEWMGWINPNSGGTNY
+                  0 ||||..||....||.......|..||.....||..|.||.||.||||.|.|.-.||.|||
+query             0 QVQLQESGPGLVKPSETLSLTCTVSGGSISSYYWSWIRQPPGKGLEWIGYIY-YSGSTNY
+
+target           60 AQKFQGRVTMTRDTSISTAYMELSRLRSDDTAVYYCARDGGYNW-FDPWGQGTLVTVSS
+                 60 ......|||...|||.......||.....||||||||||.||..-.|.|||||.|||||
+query            59 NPSLKSRVTISVDTSKNQFSLKLSSVTAADTAVYYCARDRGYYYGMDVWGQGTTVTVSS
+
+target          118
+                119
+query           118
+
+## VL  low(-2.0) vs high(2.0)  88.0734%
+target            0 EIVLTQSPATLSLSPGERATLSCRASQSV-SSYLAWYQQKPGQAPRLLIYDASNRATGIP
+                  0 ||||||||.||||||||||||||||||||-||||||||||||||||||||.||.||||||
+query             0 EIVLTQSPGTLSLSPGERATLSCRASQSVSSSYLAWYQQKPGQAPRLLIYGASSRATGIP
+
+target           59 ARFSGSGSGTDFTLTISSLEPEDFAVYYCQQRSNWPPWTFGQGTKVEIK 108
+                 60 .||||||||||||||||.|||||||||||||...-.|.|||.||||||| 109
+query            60 DRFSGSGSGTDFTLTISRLEPEDFAVYYCQQYGS-SPLTFGGGTKVEIK 108
+

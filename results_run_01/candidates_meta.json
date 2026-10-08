@@ -1,0 +1,49 @@
+{
+  "generated_by": "scripts/generate_candidates.py",
+  "generated_utc": "2026-10-08T03:45:04Z",
+  "model_file": "results/model/model_final.pt",
+  "interpolation": "linear in latent space between z_nivo and z_pembro",
+  "positions_emitted": [
+    0.0,
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.0
+  ],
+  "n_decodes": 7,
+  "n_valid": 7,
+  "n_invalid": 0,
+  "fraction_of_path_decoding_validly": 1.0,
+  "target_conditioning_score": 0.0,
+  "target_score_rationale": "SLS is z-standardised over the corpus (corpus_mean_after = 0.0 in data/sls_normalisation.json), so 0.0 is exactly the corpus mean - a neutral request.",
+  "disclosed_deviation_AGENTS_4_5": {
+    "parameter": "number of interior interpolation points",
+    "original": 9,
+    "changed": 5,
+    "original_positions": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "changed_positions": [
+      0.1,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "reason": "prior decision in this run, retained by explicit user instruction when the choice was re-opened",
+    "note": "The reason originally recorded was 'compute scope'. That justification is falsified by measurement - decoding 11 short sequences costs seconds against a 5,000 GPU-second allocation - and is not relied on here."
+  },
+  "identity_method": "Bio.Align.PairwiseAligner (Biopython 1.88), mode=global (Needleman-Wunsch), matrix=BLOSUM62, open_gap_score=-11, extend_gap_score=-1",
+  "model_checks": "results/model_checks.json",
+  "forced_past_failed_checks": false
+}

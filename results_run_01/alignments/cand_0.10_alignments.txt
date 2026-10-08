@@ -1,0 +1,44 @@
+# cand_0.10  position 0.10
+# method: Bio.Align.PairwiseAligner (Biopython 1.88), mode=global (Needleman-Wunsch), matrix=BLOSUM62, open_gap_score=-11, extend_gap_score=-1
+# identity_pct = 100 * identical_columns / alignment_length
+
+## VH vs nivolumab VH   identity 79.8246%  {'identical_columns': 91, 'alignment_length': 114, 'gap_columns': 1, 'len_a': 113, 'len_b': 114, 'score': 458.0, 'denominator': 'alignment_length (gap columns included)'}
+target            0 QVQLVESGGGVVQPGRSLRLDCKASGITFSNSGMHWVRQAPGKGLEWVAVIWYDGSKRYY
+                  0 .|||||||||.||||.||||.|.|||.|||...||||||||||||.||..|..|||...|
+query             0 EVQLVESGGGLVQPGGSLRLSCAASGFTFSSYWMHWVRQAPGKGLVWVSRINSDGSSTSY
+
+target           60 ADSVKGRFTISRDNSKNTLFLQMNSLRAEDTAVYYCATN-DDYWGQGTLVTVSS 113
+                 60 ||||||||||||||.||||.|||||||||||||||||..-.||||||||||||| 114
+query            60 ADSVKGRFTISRDNAKNTLYLQMNSLRAEDTAVYYCARDYGDYWGQGTLVTVSS 114
+
+## VL vs nivolumab VL   identity 96.2963%  {'identical_columns': 104, 'alignment_length': 108, 'gap_columns': 1, 'len_a': 107, 'len_b': 108, 'score': 523.0, 'denominator': 'alignment_length (gap columns included)'}
+target            0 EIVLTQSPATLSLSPGERATLSCRASQSVSSYLAWYQQKPGQAPRLLIYDASNRATGIPA
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query             0 EIVLTQSPATLSLSPGERATLSCRASQSVSSYLAWYQQKPGQAPRLLIYDASNRATGIPA
+
+target           60 RFSGSGSGTDFTLTISSLEPEDFAVYYCQQSSNW-PRTFGQGTKVEIK 107
+                 60 ||||||||||||||||||||||||||||||.|||-|.|||.||||||| 108
+query            60 RFSGSGSGTDFTLTISSLEPEDFAVYYCQQRSNWPPLTFGGGTKVEIK 108
+
+## VH vs pembrolizumab VH   identity 51.6667%  {'identical_columns': 62, 'alignment_length': 120, 'gap_columns': 6, 'len_a': 120, 'len_b': 114, 'score': 334.0, 'denominator': 'alignment_length (gap columns included)'}
+target            0 QVQLVQSGVEVKKPGASVKVSCKASGYTFTNYYMYWVRQAPGQGLEWMGGINPSNGGTNF
+                  0 .||||.||.....||.|...||.|||.||..|.|.|||||||.||.|...||.....|..
+query             0 EVQLVESGGGLVQPGGSLRLSCAASGFTFSSYWMHWVRQAPGKGLVWVSRINSDGSSTSY
+
+target           60 NEKFKNRVTLTTDSSTTTAYMELKSLQFDDTAVYYCARRDYRFDMGFDYWGQGTTVTVSS
+                 60 ....|.|.|...|....|.|....||...|||||||||-----|.|-|||||||.|||||
+query            60 ADSVKGRFTISRDNAKNTLYLQMNSLRAEDTAVYYCAR-----DYG-DYWGQGTLVTVSS
+
+target          120 
+                120 
+query           114 
+
+## VL vs pembrolizumab VL   identity 83.9286%  {'identical_columns': 94, 'alignment_length': 112, 'gap_columns': 5, 'len_a': 111, 'len_b': 108, 'score': 446.0, 'denominator': 'alignment_length (gap columns included)'}
+target            0 EIVLTQSPATLSLSPGERATLSCRASKGVSTSGYSYLHWYQQKPGQAPRLLIYLASYLES
+                  0 ||||||||||||||||||||||||||..||----|||.|||||||||||||||.||....
+query             0 EIVLTQSPATLSLSPGERATLSCRASQSVS----SYLAWYQQKPGQAPRLLIYDASNRAT
+
+target           60 GVPARFSGSGSGTDFTLTISSLEPEDFAVYYC-QHSRDLPLTFGGGTKVEIK 111
+                 60 |.||||||||||||||||||||||||||||||-|.|...||||||||||||| 112
+query            56 GIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQRSNWPPLTFGGGTKVEIK 108
+
