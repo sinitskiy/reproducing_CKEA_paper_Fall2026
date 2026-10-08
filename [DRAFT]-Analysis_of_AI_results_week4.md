@@ -71,3 +71,40 @@ runs it). One seed, no replicates. Checkpoint/resume never tested under a real
 `TIMEOUT`. Linear interpolation only. 
 
 Full detail: `result_run_01/FINAL_REPORT.md`.
+
+## Compute basis (A1)
+
+Measured on Explorer: NVIDIA H200, 143 GB VRAM, CUDA 12.8.
+MD throughput 877 ns/day on an 84,534-atom solvated system
+(OpenMM/CUDA, PME, 4 fs timestep).
+
+**Budget re-derivation.** The 60× overshoot is not an overestimate —
+MD never ran. Training and generation are cheap; the cost sits in MD.
+
+Assuming ~400 ns/day for a protein complex (half the water-box figure):
+
+| Item | GPU-seconds |
+| --- | --- |
+| VAE training (measured) | 3,900 |
+| Structure prediction, 7 candidates | 3,600 |
+| MD, reduced scope (3 states × 2 poses × 40 ns) | 51,800 |
+| 20% margin | 11,900 |
+| **Total** | **~71,000 (20 GPU-hours)** |
+
+Full protocol (6 candidates × 2 poses × 400 ns) needs ~290 GPU-hours —
+a separate allocation request, not course-queue capacity.
+
+**Queue constraint:** `gpu-short` caps jobs at 30 min. A single 40 ns
+simulation takes ~2.4 h, so MD must go to `gpu` (8 h) or `courses-gpu`
+(24 h) with checkpointing.
+
+**Tool availability.** Chai-1, fair-esm and OpenFold all import on
+Explorer (OpenFold needs `cuda-python<13`). They were blocked in the
+week-3 probe only because it ran on a MacBook without NVIDIA.
+Import checks only — full inference not verified.
+
+**Setup pitfalls.** `srun --pty` fails here; `source activate` and
+`conda run` hang inside job scripts (call the env's python by full
+path); conda is OOM-killed on the login node; default OpenMM needs
+`cuda-version=12.8` pinned or it fails with
+`CUDA_ERROR_UNSUPPORTED_PTX_VERSION`; use `python -u` or logs stay empty.
