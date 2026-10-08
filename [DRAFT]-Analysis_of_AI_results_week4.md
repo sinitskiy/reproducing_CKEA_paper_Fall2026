@@ -108,3 +108,15 @@ Import checks only — full inference not verified.
 path); conda is OOM-killed on the login node; default OpenMM needs
 `cuda-version=12.8` pinned or it fails with
 `CUDA_ERROR_UNSUPPORTED_PTX_VERSION`; use `python -u` or logs stay empty.
+
+**Connector reproduced independently.** Set up `compute/connector.py` on a
+second machine from a clean checkout: `check`, `preflight` and a
+`smoke_gpu.sbatch` submission all passed. Job 10908273 landed on d4055,
+H200, compute capability 9.0, 23 s elapsed.
+
+Two things the smoke test surfaced:
+- Compute nodes have egress to huggingface.co, github.com and pypi.org
+  (all 200), so an agent can fetch data and packages from inside a job.
+- PyTorch is not importable on the nodes, as documented. Any training run
+  has to build its own environment first — the `gpu-env-build` skill in
+  the repo covers this.
