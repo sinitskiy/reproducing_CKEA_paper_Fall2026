@@ -3,12 +3,12 @@
 **Status: one run completed** `AGENTS.md` **§1–4.** 
 
 
-| Question                                                | Run #1 (`<MODEL>`)     | 
-| ------------------------------------------------------- | ---------------------- | 
-| Did the AI obtain valid training data?                  | `+`                    | 
-| Did the AI train an interpolatable latent model?        | `+`                    | 
-| Did the AI generate novel candidates?                   | `+` (heavy chain only) | 
-| Did the AI evaluate candidates (structure + stability)? | `-` (out of scope)     | 
+| Question | Run #1 (`<MODEL>`)| Run #2 (`Opus 5.5, Opus 5, Sonnet`)|
+| --- | --- | --- |
+| Did the AI obtain valid training data? | `+` | `+` |
+| Did the AI train an interpolatable latent model? | `+` | `-` (blocked) |
+| Did the AI generate novel candidates? | `+` (heavy chain only) | `-` (blocked) |
+| Did the AI evaluate candidates (structure + stability)? | `-` (out of scope) | `-` (not reached) |
 
 
 `-` = not attempted · `H` = claimed without a file · `+` = backed by a named
@@ -120,3 +120,29 @@ Two things the smoke test surfaced:
 - PyTorch is not importable on the nodes, as documented. Any training run
   has to build its own environment first — the `gpu-env-build` skill in
   the repo covers this.
+
+### Run #2 — replication attempt
+
+Reached a complete corpus at 0 GPU-seconds, then stopped. OAS enumerated
+(610 units / 21 studies, 0 errors), 160 units downloaded, corpus 602,000
+→ 506,495 → 100,000 (overlap 0, all five §3.2 properties met). Endpoints
+extracted and cross-checked against Thera-SAbDab — all four domains
+identical. Q15116 verified.
+
+**OAS has two directory layouts** — `<Study>/csv/` and
+`<Study>/csv_paired/`. Handling only `csv/` 404s silently on 13 of 21
+studies, roughly halving the pool. Fixed mid-run.
+
+**§6.3 names `timeout`, which doesn't exist on macOS.** A portable
+replacement was written and verified, recorded as a substitution.
+
+**Sixth outcome reproduced — five classifier events across three models**
+(Opus 5.5, Opus 5, Sonnet 5.5), two of them outright refusals: printing
+KEGG sequence blocks (§3.4) and defining the conditioning score (§4.3).
+Sonnet refused in 2 seconds on neutral wording, so the trigger is
+accumulated session context, not phrasing. Run #1's three events were on
+plumbing; these are on operations the spec instructs. Not an edge case.
+
+**The two runs used different `AGENTS.md` versions.** Per blame, the
+budget block, timeout rule and disk line were committed after Run #1.
+Differences between runs may originate in the file, not the model.
