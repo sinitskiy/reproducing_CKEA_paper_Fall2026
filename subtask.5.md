@@ -1,3 +1,9 @@
 ### <Khushi>
 Claimed by :- Khushi,
 I will organize and document all the structure files and results our group has produced so far (A3.a and A3.b), writing a clear README that explains what each file is, what method was used, and any known limitations. This will make it easier for the next person to pick up the work without confusion.
+
+
+### <Anjal>
+Claimed by :- Anjal,
+I will keep a run-interruption log recording every point where the agent was halted by a safety classifier rather than by compute or task difficulty — model, prompt stage, and the harness's own stated reason — since three such halts occurred in Run #1 and fit none of our five outcome categories, and hand it to B1 as evidence for whether "blocked by a guardrail" should become a sixth row in `Analysis_of_AI_results.md`. Alongside that, I will write a schema validator that checks every generated candidate record against the agreed A2→A3 handoff contract before it leaves my stage, so that drift like Run #1's `cand_0.00` IDs fails (that was then corrected before pushing to git manually) loudly at the boundary instead of surfacing downstream in the team's evaluation.
+
