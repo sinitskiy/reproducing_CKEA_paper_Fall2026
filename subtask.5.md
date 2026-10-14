@@ -10,3 +10,8 @@ I will keep a run-interruption log recording every point where the agent was hal
 
 ### <Sandugash>
 Claimed by: Sandugash Yertayeva — I will document the exact environment and configuration that produced our first successful agent run (GPU/HPC setup, package versions, job script) in a RUN_SETUP.md manual, so any teammate can reproduce or re-launch a run without redoing the setup work from scratch.
+
+
+### <Devanshu>
+Claimed by: Devanshu, 
+I will create a reusable guide and tracking template for future GPU runs, explaining how to record important details such as the AI model used, GPU resources, run time, errors, and output files. I will also document how to organize logs and results so that other team members can easily understand, compare, and reproduce future experiments. The goal is to make our computational work easier to track and prevent important information from getting lost between runs.
