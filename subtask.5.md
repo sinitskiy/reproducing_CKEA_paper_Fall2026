@@ -14,4 +14,4 @@ Claimed by: Sandugash Yertayeva — I will document the exact environment and co
 
 ### <Devanshu>
 Claimed by: Devanshu, 
-I will create a reusable guide and tracking template for future GPU runs, explaining how to record important details such as the AI model used, GPU resources, run time, errors, and output files. I will also document how to organize logs and results so that other team members can easily understand, compare, and reproduce future experiments. The goal is to make our computational work easier to track and prevent important information from getting lost between runs.
+I will create a simple troubleshooting guide for common problems that students may face while running our AI workflow, using the issues our team has already encountered. The guide will explain each problem, its possible cause, and how to fix it in easy steps. This will help future team members solve similar problems without wasting time.
