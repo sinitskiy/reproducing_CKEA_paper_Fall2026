@@ -1,0 +1,2200 @@
+{
+  "generated_utc": "2026-10-15T03:07:44.236036+00:00",
+  "generated_by": "scripts/extract_and_crosscheck.py",
+  "kegg_source_urls": {
+    "D10316": "https://rest.kegg.jp/get/D10316",
+    "D10574": "https://rest.kegg.jp/get/D10574"
+  },
+  "kegg_raw_files": {
+    "D10316": "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/75e19b2b-82a1-4cb9-925a-f4bf3477160d/scratchpad/kegg_raw/D10316.txt",
+    "D10574": "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/75e19b2b-82a1-4cb9-925a-f4bf3477160d/scratchpad/kegg_raw/D10574.txt"
+  },
+  "variable_domain_boundary_determination": {
+    "nivolumab": {
+      "kegg_id": "D10316",
+      "kegg_record_section": "SEQUENCE  (Heavy chain) / (Light chain)",
+      "full_heavy_len": 440,
+      "full_light_len": 214,
+      "VH_boundary_rule": "VH = heavy chain residues 1..113 ; truncated immediately before the IgG4 CH1 start motif 'ASTKGPSVFPLAP' at 1-based position 114",
+      "VL_boundary_rule": "VL = light chain residues 1..107 ; truncated immediately before the kappa CL start motif 'RTVAAPSVFIFPP' at 1-based position 108",
+      "VH_len": 113,
+      "VL_len": 107,
+      "VH_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29",
+      "VL_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247"
+    },
+    "pembrolizumab": {
+      "kegg_id": "D10574",
+      "kegg_record_section": "SEQUENCE  (Heavy chain) / (Light chain)",
+      "full_heavy_len": 447,
+      "full_light_len": 218,
+      "VH_boundary_rule": "VH = heavy chain residues 1..120 ; truncated immediately before the IgG4 CH1 start motif 'ASTKGPSVFPLAP' at 1-based position 121",
+      "VL_boundary_rule": "VL = light chain residues 1..111 ; truncated immediately before the kappa CL start motif 'RTVAAPSVFIFPP' at 1-based position 112",
+      "VH_len": 120,
+      "VL_len": 111,
+      "VH_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f",
+      "VL_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5"
+    }
+  },
+  "row_label_note": "Operator brief stated the 'query' rows are the endpoint sequences. Inspection shows the opposite: the 'target' row changes with the named endpoint across blocks while the 'query' row is byte-identical across both blocks of a file (i.e. query = decoded candidate). Both rows are cross-checked below; neither was silently selected.",
+  "crosscheck": [
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VH vs nivolumab VH",
+      "alignment_row_compared": "target",
+      "endpoint": "nivolumab",
+      "chain": "VH",
+      "kegg_len": 113,
+      "alignment_row_len": 113,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29",
+      "alignment_row_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VH vs nivolumab VH",
+      "alignment_row_compared": "query",
+      "endpoint": "nivolumab",
+      "chain": "VH",
+      "kegg_len": 113,
+      "alignment_row_len": 114,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 34,
+      "differing_positions": [
+        {
+          "pos": 1,
+          "kegg": "Q",
+          "alignment": "E"
+        },
+        {
+          "pos": 11,
+          "kegg": "V",
+          "alignment": "L"
+        },
+        {
+          "pos": 16,
+          "kegg": "R",
+          "alignment": "G"
+        },
+        {
+          "pos": 21,
+          "kegg": "D",
+          "alignment": "S"
+        },
+        {
+          "pos": 23,
+          "kegg": "K",
+          "alignment": "A"
+        },
+        {
+          "pos": 27,
+          "kegg": "I",
+          "alignment": "F"
+        },
+        {
+          "pos": 31,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 32,
+          "kegg": "S",
+          "alignment": "Y"
+        },
+        {
+          "pos": 33,
+          "kegg": "G",
+          "alignment": "W"
+        },
+        {
+          "pos": 46,
+          "kegg": "E",
+          "alignment": "V"
+        },
+        {
+          "pos": 49,
+          "kegg": "A",
+          "alignment": "S"
+        },
+        {
+          "pos": 50,
+          "kegg": "V",
+          "alignment": "R"
+        },
+        {
+          "pos": 52,
+          "kegg": "W",
+          "alignment": "N"
+        },
+        {
+          "pos": 53,
+          "kegg": "Y",
+          "alignment": "S"
+        },
+        {
+          "pos": 57,
+          "kegg": "K",
+          "alignment": "S"
+        },
+        {
+          "pos": 58,
+          "kegg": "R",
+          "alignment": "T"
+        },
+        {
+          "pos": 59,
+          "kegg": "Y",
+          "alignment": "S"
+        },
+        {
+          "pos": 75,
+          "kegg": "S",
+          "alignment": "A"
+        },
+        {
+          "pos": 80,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 98,
+          "kegg": "T",
+          "alignment": "R"
+        },
+        {
+          "pos": 99,
+          "kegg": "N",
+          "alignment": "D"
+        },
+        {
+          "pos": 100,
+          "kegg": "D",
+          "alignment": "Y"
+        },
+        {
+          "pos": 101,
+          "kegg": "D",
+          "alignment": "F"
+        },
+        {
+          "pos": 102,
+          "kegg": "Y",
+          "alignment": "D"
+        },
+        {
+          "pos": 103,
+          "kegg": "W",
+          "alignment": "Y"
+        },
+        {
+          "pos": 104,
+          "kegg": "G",
+          "alignment": "W"
+        },
+        {
+          "pos": 105,
+          "kegg": "Q",
+          "alignment": "G"
+        },
+        {
+          "pos": 106,
+          "kegg": "G",
+          "alignment": "Q"
+        },
+        {
+          "pos": 107,
+          "kegg": "T",
+          "alignment": "G"
+        },
+        {
+          "pos": 108,
+          "kegg": "L",
+          "alignment": "T"
+        },
+        {
+          "pos": 109,
+          "kegg": "V",
+          "alignment": "L"
+        },
+        {
+          "pos": 110,
+          "kegg": "T",
+          "alignment": "V"
+        },
+        {
+          "pos": 111,
+          "kegg": "V",
+          "alignment": "T"
+        },
+        {
+          "pos": 112,
+          "kegg": "S",
+          "alignment": "V"
+        }
+      ],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29",
+      "alignment_row_sha256": "6a4f7bf1cff4ead56d3d0de3d232fd4b82b80f3da71017caa98cc76bc0162b37"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VL vs nivolumab VL",
+      "alignment_row_compared": "target",
+      "endpoint": "nivolumab",
+      "chain": "VL",
+      "kegg_len": 107,
+      "alignment_row_len": 107,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247",
+      "alignment_row_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VL vs nivolumab VL",
+      "alignment_row_compared": "query",
+      "endpoint": "nivolumab",
+      "chain": "VL",
+      "kegg_len": 107,
+      "alignment_row_len": 107,
+      "lengths_equal": true,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 2,
+      "differing_positions": [
+        {
+          "pos": 91,
+          "kegg": "S",
+          "alignment": "R"
+        },
+        {
+          "pos": 96,
+          "kegg": "R",
+          "alignment": "P"
+        }
+      ],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247",
+      "alignment_row_sha256": "af8f037e09780d423abfe77c8686705a854b4bd3741837b6dca834ab585d72fe"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VH vs pembrolizumab VH",
+      "alignment_row_compared": "target",
+      "endpoint": "pembrolizumab",
+      "chain": "VH",
+      "kegg_len": 120,
+      "alignment_row_len": 120,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f",
+      "alignment_row_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VH vs pembrolizumab VH",
+      "alignment_row_compared": "query",
+      "endpoint": "pembrolizumab",
+      "chain": "VH",
+      "kegg_len": 120,
+      "alignment_row_len": 114,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 66,
+      "differing_positions": [
+        {
+          "pos": 1,
+          "kegg": "Q",
+          "alignment": "E"
+        },
+        {
+          "pos": 6,
+          "kegg": "Q",
+          "alignment": "E"
+        },
+        {
+          "pos": 9,
+          "kegg": "V",
+          "alignment": "G"
+        },
+        {
+          "pos": 10,
+          "kegg": "E",
+          "alignment": "G"
+        },
+        {
+          "pos": 11,
+          "kegg": "V",
+          "alignment": "L"
+        },
+        {
+          "pos": 12,
+          "kegg": "K",
+          "alignment": "V"
+        },
+        {
+          "pos": 13,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 16,
+          "kegg": "A",
+          "alignment": "G"
+        },
+        {
+          "pos": 18,
+          "kegg": "V",
+          "alignment": "L"
+        },
+        {
+          "pos": 19,
+          "kegg": "K",
+          "alignment": "R"
+        },
+        {
+          "pos": 20,
+          "kegg": "V",
+          "alignment": "L"
+        },
+        {
+          "pos": 23,
+          "kegg": "K",
+          "alignment": "A"
+        },
+        {
+          "pos": 27,
+          "kegg": "Y",
+          "alignment": "F"
+        },
+        {
+          "pos": 30,
+          "kegg": "T",
+          "alignment": "S"
+        },
+        {
+          "pos": 31,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 33,
+          "kegg": "Y",
+          "alignment": "W"
+        },
+        {
+          "pos": 35,
+          "kegg": "Y",
+          "alignment": "H"
+        },
+        {
+          "pos": 43,
+          "kegg": "Q",
+          "alignment": "K"
+        },
+        {
+          "pos": 46,
+          "kegg": "E",
+          "alignment": "V"
+        },
+        {
+          "pos": 48,
+          "kegg": "M",
+          "alignment": "V"
+        },
+        {
+          "pos": 49,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 50,
+          "kegg": "G",
+          "alignment": "R"
+        },
+        {
+          "pos": 53,
+          "kegg": "P",
+          "alignment": "S"
+        },
+        {
+          "pos": 54,
+          "kegg": "S",
+          "alignment": "D"
+        },
+        {
+          "pos": 55,
+          "kegg": "N",
+          "alignment": "G"
+        },
+        {
+          "pos": 56,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 57,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 59,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 60,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 61,
+          "kegg": "N",
+          "alignment": "A"
+        },
+        {
+          "pos": 62,
+          "kegg": "E",
+          "alignment": "D"
+        },
+        {
+          "pos": 63,
+          "kegg": "K",
+          "alignment": "S"
+        },
+        {
+          "pos": 64,
+          "kegg": "F",
+          "alignment": "V"
+        },
+        {
+          "pos": 66,
+          "kegg": "N",
+          "alignment": "G"
+        },
+        {
+          "pos": 68,
+          "kegg": "V",
+          "alignment": "F"
+        },
+        {
+          "pos": 70,
+          "kegg": "L",
+          "alignment": "I"
+        },
+        {
+          "pos": 71,
+          "kegg": "T",
+          "alignment": "S"
+        },
+        {
+          "pos": 72,
+          "kegg": "T",
+          "alignment": "R"
+        },
+        {
+          "pos": 74,
+          "kegg": "S",
+          "alignment": "N"
+        },
+        {
+          "pos": 75,
+          "kegg": "S",
+          "alignment": "A"
+        },
+        {
+          "pos": 76,
+          "kegg": "T",
+          "alignment": "K"
+        },
+        {
+          "pos": 77,
+          "kegg": "T",
+          "alignment": "N"
+        },
+        {
+          "pos": 79,
+          "kegg": "A",
+          "alignment": "L"
+        },
+        {
+          "pos": 81,
+          "kegg": "M",
+          "alignment": "L"
+        },
+        {
+          "pos": 82,
+          "kegg": "E",
+          "alignment": "Q"
+        },
+        {
+          "pos": 83,
+          "kegg": "L",
+          "alignment": "M"
+        },
+        {
+          "pos": 84,
+          "kegg": "K",
+          "alignment": "N"
+        },
+        {
+          "pos": 87,
+          "kegg": "Q",
+          "alignment": "R"
+        },
+        {
+          "pos": 88,
+          "kegg": "F",
+          "alignment": "A"
+        },
+        {
+          "pos": 89,
+          "kegg": "D",
+          "alignment": "E"
+        },
+        {
+          "pos": 99,
+          "kegg": "R",
+          "alignment": "D"
+        },
+        {
+          "pos": 100,
+          "kegg": "D",
+          "alignment": "Y"
+        },
+        {
+          "pos": 101,
+          "kegg": "Y",
+          "alignment": "F"
+        },
+        {
+          "pos": 102,
+          "kegg": "R",
+          "alignment": "D"
+        },
+        {
+          "pos": 103,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 104,
+          "kegg": "D",
+          "alignment": "W"
+        },
+        {
+          "pos": 105,
+          "kegg": "M",
+          "alignment": "G"
+        },
+        {
+          "pos": 106,
+          "kegg": "G",
+          "alignment": "Q"
+        },
+        {
+          "pos": 107,
+          "kegg": "F",
+          "alignment": "G"
+        },
+        {
+          "pos": 108,
+          "kegg": "D",
+          "alignment": "T"
+        }
+      ],
+      "differing_positions_truncated": true,
+      "kegg_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f",
+      "alignment_row_sha256": "6a4f7bf1cff4ead56d3d0de3d232fd4b82b80f3da71017caa98cc76bc0162b37"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VL vs pembrolizumab VL",
+      "alignment_row_compared": "target",
+      "endpoint": "pembrolizumab",
+      "chain": "VL",
+      "kegg_len": 111,
+      "alignment_row_len": 111,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5",
+      "alignment_row_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_0.00_alignments.txt",
+      "alignment_block": "VL vs pembrolizumab VL",
+      "alignment_row_compared": "query",
+      "endpoint": "pembrolizumab",
+      "chain": "VL",
+      "kegg_len": 111,
+      "alignment_row_len": 107,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 72,
+      "differing_positions": [
+        {
+          "pos": 27,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 28,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 31,
+          "kegg": "T",
+          "alignment": "S"
+        },
+        {
+          "pos": 32,
+          "kegg": "S",
+          "alignment": "Y"
+        },
+        {
+          "pos": 33,
+          "kegg": "G",
+          "alignment": "L"
+        },
+        {
+          "pos": 34,
+          "kegg": "Y",
+          "alignment": "A"
+        },
+        {
+          "pos": 35,
+          "kegg": "S",
+          "alignment": "W"
+        },
+        {
+          "pos": 37,
+          "kegg": "L",
+          "alignment": "Q"
+        },
+        {
+          "pos": 38,
+          "kegg": "H",
+          "alignment": "Q"
+        },
+        {
+          "pos": 39,
+          "kegg": "W",
+          "alignment": "K"
+        },
+        {
+          "pos": 40,
+          "kegg": "Y",
+          "alignment": "P"
+        },
+        {
+          "pos": 41,
+          "kegg": "Q",
+          "alignment": "G"
+        },
+        {
+          "pos": 43,
+          "kegg": "K",
+          "alignment": "A"
+        },
+        {
+          "pos": 45,
+          "kegg": "G",
+          "alignment": "R"
+        },
+        {
+          "pos": 46,
+          "kegg": "Q",
+          "alignment": "L"
+        },
+        {
+          "pos": 47,
+          "kegg": "A",
+          "alignment": "L"
+        },
+        {
+          "pos": 48,
+          "kegg": "P",
+          "alignment": "I"
+        },
+        {
+          "pos": 49,
+          "kegg": "R",
+          "alignment": "Y"
+        },
+        {
+          "pos": 50,
+          "kegg": "L",
+          "alignment": "D"
+        },
+        {
+          "pos": 51,
+          "kegg": "L",
+          "alignment": "A"
+        },
+        {
+          "pos": 52,
+          "kegg": "I",
+          "alignment": "S"
+        },
+        {
+          "pos": 53,
+          "kegg": "Y",
+          "alignment": "N"
+        },
+        {
+          "pos": 54,
+          "kegg": "L",
+          "alignment": "R"
+        },
+        {
+          "pos": 56,
+          "kegg": "S",
+          "alignment": "T"
+        },
+        {
+          "pos": 57,
+          "kegg": "Y",
+          "alignment": "G"
+        },
+        {
+          "pos": 58,
+          "kegg": "L",
+          "alignment": "I"
+        },
+        {
+          "pos": 59,
+          "kegg": "E",
+          "alignment": "P"
+        },
+        {
+          "pos": 60,
+          "kegg": "S",
+          "alignment": "A"
+        },
+        {
+          "pos": 61,
+          "kegg": "G",
+          "alignment": "R"
+        },
+        {
+          "pos": 62,
+          "kegg": "V",
+          "alignment": "F"
+        },
+        {
+          "pos": 63,
+          "kegg": "P",
+          "alignment": "S"
+        },
+        {
+          "pos": 64,
+          "kegg": "A",
+          "alignment": "G"
+        },
+        {
+          "pos": 65,
+          "kegg": "R",
+          "alignment": "S"
+        },
+        {
+          "pos": 66,
+          "kegg": "F",
+          "alignment": "G"
+        },
+        {
+          "pos": 69,
+          "kegg": "S",
+          "alignment": "T"
+        },
+        {
+          "pos": 70,
+          "kegg": "G",
+          "alignment": "D"
+        },
+        {
+          "pos": 71,
+          "kegg": "S",
+          "alignment": "F"
+        },
+        {
+          "pos": 72,
+          "kegg": "G",
+          "alignment": "T"
+        },
+        {
+          "pos": 73,
+          "kegg": "T",
+          "alignment": "L"
+        },
+        {
+          "pos": 74,
+          "kegg": "D",
+          "alignment": "T"
+        },
+        {
+          "pos": 75,
+          "kegg": "F",
+          "alignment": "I"
+        },
+        {
+          "pos": 76,
+          "kegg": "T",
+          "alignment": "S"
+        },
+        {
+          "pos": 77,
+          "kegg": "L",
+          "alignment": "S"
+        },
+        {
+          "pos": 78,
+          "kegg": "T",
+          "alignment": "L"
+        },
+        {
+          "pos": 79,
+          "kegg": "I",
+          "alignment": "E"
+        },
+        {
+          "pos": 80,
+          "kegg": "S",
+          "alignment": "P"
+        },
+        {
+          "pos": 81,
+          "kegg": "S",
+          "alignment": "E"
+        },
+        {
+          "pos": 82,
+          "kegg": "L",
+          "alignment": "D"
+        },
+        {
+          "pos": 83,
+          "kegg": "E",
+          "alignment": "F"
+        },
+        {
+          "pos": 84,
+          "kegg": "P",
+          "alignment": "A"
+        },
+        {
+          "pos": 85,
+          "kegg": "E",
+          "alignment": "V"
+        },
+        {
+          "pos": 86,
+          "kegg": "D",
+          "alignment": "Y"
+        },
+        {
+          "pos": 87,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 88,
+          "kegg": "A",
+          "alignment": "C"
+        },
+        {
+          "pos": 89,
+          "kegg": "V",
+          "alignment": "Q"
+        },
+        {
+          "pos": 90,
+          "kegg": "Y",
+          "alignment": "Q"
+        },
+        {
+          "pos": 91,
+          "kegg": "Y",
+          "alignment": "R"
+        },
+        {
+          "pos": 92,
+          "kegg": "C",
+          "alignment": "S"
+        },
+        {
+          "pos": 93,
+          "kegg": "Q",
+          "alignment": "N"
+        },
+        {
+          "pos": 94,
+          "kegg": "H",
+          "alignment": "W"
+        }
+      ],
+      "differing_positions_truncated": true,
+      "kegg_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5",
+      "alignment_row_sha256": "af8f037e09780d423abfe77c8686705a854b4bd3741837b6dca834ab585d72fe"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VH vs nivolumab VH",
+      "alignment_row_compared": "target",
+      "endpoint": "nivolumab",
+      "chain": "VH",
+      "kegg_len": 113,
+      "alignment_row_len": 113,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29",
+      "alignment_row_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VH vs nivolumab VH",
+      "alignment_row_compared": "query",
+      "endpoint": "nivolumab",
+      "chain": "VH",
+      "kegg_len": 113,
+      "alignment_row_len": 121,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 62,
+      "differing_positions": [
+        {
+          "pos": 6,
+          "kegg": "E",
+          "alignment": "Q"
+        },
+        {
+          "pos": 9,
+          "kegg": "G",
+          "alignment": "A"
+        },
+        {
+          "pos": 10,
+          "kegg": "G",
+          "alignment": "E"
+        },
+        {
+          "pos": 12,
+          "kegg": "V",
+          "alignment": "K"
+        },
+        {
+          "pos": 13,
+          "kegg": "Q",
+          "alignment": "K"
+        },
+        {
+          "pos": 16,
+          "kegg": "R",
+          "alignment": "A"
+        },
+        {
+          "pos": 18,
+          "kegg": "L",
+          "alignment": "V"
+        },
+        {
+          "pos": 19,
+          "kegg": "R",
+          "alignment": "K"
+        },
+        {
+          "pos": 20,
+          "kegg": "L",
+          "alignment": "V"
+        },
+        {
+          "pos": 21,
+          "kegg": "D",
+          "alignment": "S"
+        },
+        {
+          "pos": 27,
+          "kegg": "I",
+          "alignment": "Y"
+        },
+        {
+          "pos": 30,
+          "kegg": "S",
+          "alignment": "T"
+        },
+        {
+          "pos": 31,
+          "kegg": "N",
+          "alignment": "D"
+        },
+        {
+          "pos": 32,
+          "kegg": "S",
+          "alignment": "Y"
+        },
+        {
+          "pos": 33,
+          "kegg": "G",
+          "alignment": "Y"
+        },
+        {
+          "pos": 34,
+          "kegg": "M",
+          "alignment": "I"
+        },
+        {
+          "pos": 43,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 48,
+          "kegg": "V",
+          "alignment": "M"
+        },
+        {
+          "pos": 49,
+          "kegg": "A",
+          "alignment": "G"
+        },
+        {
+          "pos": 50,
+          "kegg": "V",
+          "alignment": "W"
+        },
+        {
+          "pos": 52,
+          "kegg": "W",
+          "alignment": "N"
+        },
+        {
+          "pos": 53,
+          "kegg": "Y",
+          "alignment": "P"
+        },
+        {
+          "pos": 54,
+          "kegg": "D",
+          "alignment": "N"
+        },
+        {
+          "pos": 55,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 56,
+          "kegg": "S",
+          "alignment": "G"
+        },
+        {
+          "pos": 57,
+          "kegg": "K",
+          "alignment": "G"
+        },
+        {
+          "pos": 58,
+          "kegg": "R",
+          "alignment": "T"
+        },
+        {
+          "pos": 59,
+          "kegg": "Y",
+          "alignment": "N"
+        },
+        {
+          "pos": 62,
+          "kegg": "D",
+          "alignment": "Q"
+        },
+        {
+          "pos": 63,
+          "kegg": "S",
+          "alignment": "K"
+        },
+        {
+          "pos": 64,
+          "kegg": "V",
+          "alignment": "F"
+        },
+        {
+          "pos": 65,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 68,
+          "kegg": "F",
+          "alignment": "V"
+        },
+        {
+          "pos": 70,
+          "kegg": "I",
+          "alignment": "M"
+        },
+        {
+          "pos": 71,
+          "kegg": "S",
+          "alignment": "T"
+        },
+        {
+          "pos": 74,
+          "kegg": "N",
+          "alignment": "T"
+        },
+        {
+          "pos": 76,
+          "kegg": "K",
+          "alignment": "I"
+        },
+        {
+          "pos": 77,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 79,
+          "kegg": "L",
+          "alignment": "A"
+        },
+        {
+          "pos": 80,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 81,
+          "kegg": "L",
+          "alignment": "M"
+        },
+        {
+          "pos": 82,
+          "kegg": "Q",
+          "alignment": "E"
+        },
+        {
+          "pos": 83,
+          "kegg": "M",
+          "alignment": "L"
+        },
+        {
+          "pos": 84,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 85,
+          "kegg": "S",
+          "alignment": "R"
+        },
+        {
+          "pos": 88,
+          "kegg": "A",
+          "alignment": "S"
+        },
+        {
+          "pos": 89,
+          "kegg": "E",
+          "alignment": "D"
+        },
+        {
+          "pos": 98,
+          "kegg": "T",
+          "alignment": "R"
+        },
+        {
+          "pos": 99,
+          "kegg": "N",
+          "alignment": "D"
+        },
+        {
+          "pos": 100,
+          "kegg": "D",
+          "alignment": "R"
+        },
+        {
+          "pos": 101,
+          "kegg": "D",
+          "alignment": "G"
+        },
+        {
+          "pos": 103,
+          "kegg": "W",
+          "alignment": "S"
+        },
+        {
+          "pos": 104,
+          "kegg": "G",
+          "alignment": "Y"
+        },
+        {
+          "pos": 105,
+          "kegg": "Q",
+          "alignment": "G"
+        },
+        {
+          "pos": 106,
+          "kegg": "G",
+          "alignment": "Y"
+        },
+        {
+          "pos": 107,
+          "kegg": "T",
+          "alignment": "Y"
+        },
+        {
+          "pos": 108,
+          "kegg": "L",
+          "alignment": "F"
+        },
+        {
+          "pos": 109,
+          "kegg": "V",
+          "alignment": "D"
+        },
+        {
+          "pos": 110,
+          "kegg": "T",
+          "alignment": "Y"
+        },
+        {
+          "pos": 111,
+          "kegg": "V",
+          "alignment": "W"
+        }
+      ],
+      "differing_positions_truncated": true,
+      "kegg_sha256": "1ca5cedc1d7f3bb59f8f564df2bcfd71a132430e0dbb8af6fe161f7fff2abb29",
+      "alignment_row_sha256": "49ca4e94a97e9485e57cea7a597d6834e5d7c01dd15c9728d441e7afa1c288bf"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VL vs nivolumab VL",
+      "alignment_row_compared": "target",
+      "endpoint": "nivolumab",
+      "chain": "VL",
+      "kegg_len": 107,
+      "alignment_row_len": 107,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247",
+      "alignment_row_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VL vs nivolumab VL",
+      "alignment_row_compared": "query",
+      "endpoint": "nivolumab",
+      "chain": "VL",
+      "kegg_len": 107,
+      "alignment_row_len": 108,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 72,
+      "differing_positions": [
+        {
+          "pos": 9,
+          "kegg": "A",
+          "alignment": "G"
+        },
+        {
+          "pos": 32,
+          "kegg": "Y",
+          "alignment": "S"
+        },
+        {
+          "pos": 33,
+          "kegg": "L",
+          "alignment": "Y"
+        },
+        {
+          "pos": 34,
+          "kegg": "A",
+          "alignment": "L"
+        },
+        {
+          "pos": 35,
+          "kegg": "W",
+          "alignment": "A"
+        },
+        {
+          "pos": 36,
+          "kegg": "Y",
+          "alignment": "W"
+        },
+        {
+          "pos": 37,
+          "kegg": "Q",
+          "alignment": "Y"
+        },
+        {
+          "pos": 39,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 40,
+          "kegg": "P",
+          "alignment": "K"
+        },
+        {
+          "pos": 41,
+          "kegg": "G",
+          "alignment": "P"
+        },
+        {
+          "pos": 42,
+          "kegg": "Q",
+          "alignment": "G"
+        },
+        {
+          "pos": 43,
+          "kegg": "A",
+          "alignment": "Q"
+        },
+        {
+          "pos": 44,
+          "kegg": "P",
+          "alignment": "A"
+        },
+        {
+          "pos": 45,
+          "kegg": "R",
+          "alignment": "P"
+        },
+        {
+          "pos": 46,
+          "kegg": "L",
+          "alignment": "R"
+        },
+        {
+          "pos": 48,
+          "kegg": "I",
+          "alignment": "L"
+        },
+        {
+          "pos": 49,
+          "kegg": "Y",
+          "alignment": "I"
+        },
+        {
+          "pos": 50,
+          "kegg": "D",
+          "alignment": "Y"
+        },
+        {
+          "pos": 51,
+          "kegg": "A",
+          "alignment": "G"
+        },
+        {
+          "pos": 52,
+          "kegg": "S",
+          "alignment": "A"
+        },
+        {
+          "pos": 53,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 54,
+          "kegg": "R",
+          "alignment": "S"
+        },
+        {
+          "pos": 55,
+          "kegg": "A",
+          "alignment": "R"
+        },
+        {
+          "pos": 56,
+          "kegg": "T",
+          "alignment": "A"
+        },
+        {
+          "pos": 57,
+          "kegg": "G",
+          "alignment": "T"
+        },
+        {
+          "pos": 58,
+          "kegg": "I",
+          "alignment": "G"
+        },
+        {
+          "pos": 59,
+          "kegg": "P",
+          "alignment": "I"
+        },
+        {
+          "pos": 60,
+          "kegg": "A",
+          "alignment": "P"
+        },
+        {
+          "pos": 61,
+          "kegg": "R",
+          "alignment": "D"
+        },
+        {
+          "pos": 62,
+          "kegg": "F",
+          "alignment": "R"
+        },
+        {
+          "pos": 63,
+          "kegg": "S",
+          "alignment": "F"
+        },
+        {
+          "pos": 64,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 65,
+          "kegg": "S",
+          "alignment": "G"
+        },
+        {
+          "pos": 66,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 67,
+          "kegg": "S",
+          "alignment": "G"
+        },
+        {
+          "pos": 68,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 69,
+          "kegg": "T",
+          "alignment": "G"
+        },
+        {
+          "pos": 70,
+          "kegg": "D",
+          "alignment": "T"
+        },
+        {
+          "pos": 71,
+          "kegg": "F",
+          "alignment": "D"
+        },
+        {
+          "pos": 72,
+          "kegg": "T",
+          "alignment": "F"
+        },
+        {
+          "pos": 73,
+          "kegg": "L",
+          "alignment": "T"
+        },
+        {
+          "pos": 74,
+          "kegg": "T",
+          "alignment": "L"
+        },
+        {
+          "pos": 75,
+          "kegg": "I",
+          "alignment": "T"
+        },
+        {
+          "pos": 76,
+          "kegg": "S",
+          "alignment": "I"
+        },
+        {
+          "pos": 78,
+          "kegg": "L",
+          "alignment": "R"
+        },
+        {
+          "pos": 79,
+          "kegg": "E",
+          "alignment": "L"
+        },
+        {
+          "pos": 80,
+          "kegg": "P",
+          "alignment": "E"
+        },
+        {
+          "pos": 81,
+          "kegg": "E",
+          "alignment": "P"
+        },
+        {
+          "pos": 82,
+          "kegg": "D",
+          "alignment": "E"
+        },
+        {
+          "pos": 83,
+          "kegg": "F",
+          "alignment": "D"
+        },
+        {
+          "pos": 84,
+          "kegg": "A",
+          "alignment": "F"
+        },
+        {
+          "pos": 85,
+          "kegg": "V",
+          "alignment": "A"
+        },
+        {
+          "pos": 86,
+          "kegg": "Y",
+          "alignment": "V"
+        },
+        {
+          "pos": 88,
+          "kegg": "C",
+          "alignment": "Y"
+        },
+        {
+          "pos": 89,
+          "kegg": "Q",
+          "alignment": "C"
+        },
+        {
+          "pos": 91,
+          "kegg": "S",
+          "alignment": "Q"
+        },
+        {
+          "pos": 92,
+          "kegg": "S",
+          "alignment": "Y"
+        },
+        {
+          "pos": 93,
+          "kegg": "N",
+          "alignment": "G"
+        },
+        {
+          "pos": 94,
+          "kegg": "W",
+          "alignment": "S"
+        },
+        {
+          "pos": 95,
+          "kegg": "P",
+          "alignment": "S"
+        }
+      ],
+      "differing_positions_truncated": true,
+      "kegg_sha256": "2670a29731874053a8f116f39fe192143944b215f275be0db643fa47ca5f2247",
+      "alignment_row_sha256": "81600091ff7ec5b5a8a9876c39d0fd1bbe5f0f38c4ff4cbdcdbd7994383de0c4"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VH vs pembrolizumab VH",
+      "alignment_row_compared": "target",
+      "endpoint": "pembrolizumab",
+      "chain": "VH",
+      "kegg_len": 120,
+      "alignment_row_len": 120,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f",
+      "alignment_row_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VH vs pembrolizumab VH",
+      "alignment_row_compared": "query",
+      "endpoint": "pembrolizumab",
+      "chain": "VH",
+      "kegg_len": 120,
+      "alignment_row_len": 121,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 41,
+      "differing_positions": [
+        {
+          "pos": 9,
+          "kegg": "V",
+          "alignment": "A"
+        },
+        {
+          "pos": 31,
+          "kegg": "N",
+          "alignment": "D"
+        },
+        {
+          "pos": 34,
+          "kegg": "M",
+          "alignment": "I"
+        },
+        {
+          "pos": 35,
+          "kegg": "Y",
+          "alignment": "H"
+        },
+        {
+          "pos": 50,
+          "kegg": "G",
+          "alignment": "W"
+        },
+        {
+          "pos": 54,
+          "kegg": "S",
+          "alignment": "N"
+        },
+        {
+          "pos": 55,
+          "kegg": "N",
+          "alignment": "S"
+        },
+        {
+          "pos": 60,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 61,
+          "kegg": "N",
+          "alignment": "A"
+        },
+        {
+          "pos": 62,
+          "kegg": "E",
+          "alignment": "Q"
+        },
+        {
+          "pos": 65,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 66,
+          "kegg": "N",
+          "alignment": "G"
+        },
+        {
+          "pos": 70,
+          "kegg": "L",
+          "alignment": "M"
+        },
+        {
+          "pos": 72,
+          "kegg": "T",
+          "alignment": "R"
+        },
+        {
+          "pos": 74,
+          "kegg": "S",
+          "alignment": "T"
+        },
+        {
+          "pos": 76,
+          "kegg": "T",
+          "alignment": "I"
+        },
+        {
+          "pos": 77,
+          "kegg": "T",
+          "alignment": "S"
+        },
+        {
+          "pos": 84,
+          "kegg": "K",
+          "alignment": "S"
+        },
+        {
+          "pos": 85,
+          "kegg": "S",
+          "alignment": "R"
+        },
+        {
+          "pos": 87,
+          "kegg": "Q",
+          "alignment": "R"
+        },
+        {
+          "pos": 88,
+          "kegg": "F",
+          "alignment": "S"
+        },
+        {
+          "pos": 99,
+          "kegg": "R",
+          "alignment": "D"
+        },
+        {
+          "pos": 100,
+          "kegg": "D",
+          "alignment": "R"
+        },
+        {
+          "pos": 101,
+          "kegg": "Y",
+          "alignment": "G"
+        },
+        {
+          "pos": 102,
+          "kegg": "R",
+          "alignment": "Y"
+        },
+        {
+          "pos": 103,
+          "kegg": "F",
+          "alignment": "S"
+        },
+        {
+          "pos": 104,
+          "kegg": "D",
+          "alignment": "Y"
+        },
+        {
+          "pos": 105,
+          "kegg": "M",
+          "alignment": "G"
+        },
+        {
+          "pos": 106,
+          "kegg": "G",
+          "alignment": "Y"
+        },
+        {
+          "pos": 107,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 108,
+          "kegg": "D",
+          "alignment": "F"
+        },
+        {
+          "pos": 109,
+          "kegg": "Y",
+          "alignment": "D"
+        },
+        {
+          "pos": 110,
+          "kegg": "W",
+          "alignment": "Y"
+        },
+        {
+          "pos": 111,
+          "kegg": "G",
+          "alignment": "W"
+        },
+        {
+          "pos": 112,
+          "kegg": "Q",
+          "alignment": "G"
+        },
+        {
+          "pos": 113,
+          "kegg": "G",
+          "alignment": "Q"
+        },
+        {
+          "pos": 114,
+          "kegg": "T",
+          "alignment": "G"
+        },
+        {
+          "pos": 116,
+          "kegg": "V",
+          "alignment": "L"
+        },
+        {
+          "pos": 117,
+          "kegg": "T",
+          "alignment": "V"
+        },
+        {
+          "pos": 118,
+          "kegg": "V",
+          "alignment": "T"
+        },
+        {
+          "pos": 119,
+          "kegg": "S",
+          "alignment": "V"
+        }
+      ],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "5d92fab232244fa55131fc3b8d31b34990aa778623cdd906d58cf920dbdaf28f",
+      "alignment_row_sha256": "49ca4e94a97e9485e57cea7a597d6834e5d7c01dd15c9728d441e7afa1c288bf"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VL vs pembrolizumab VL",
+      "alignment_row_compared": "target",
+      "endpoint": "pembrolizumab",
+      "chain": "VL",
+      "kegg_len": 111,
+      "alignment_row_len": 111,
+      "lengths_equal": true,
+      "exact_match": true,
+      "n_differing_positions_over_common_length": 0,
+      "differing_positions": [],
+      "differing_positions_truncated": false,
+      "kegg_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5",
+      "alignment_row_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5"
+    },
+    {
+      "alignment_file": "results_run_01/alignments/cand_1.00_alignments.txt",
+      "alignment_block": "VL vs pembrolizumab VL",
+      "alignment_row_compared": "query",
+      "endpoint": "pembrolizumab",
+      "chain": "VL",
+      "kegg_len": 111,
+      "alignment_row_len": 108,
+      "lengths_equal": false,
+      "exact_match": false,
+      "n_differing_positions_over_common_length": 78,
+      "differing_positions": [
+        {
+          "pos": 9,
+          "kegg": "A",
+          "alignment": "G"
+        },
+        {
+          "pos": 27,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 28,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 31,
+          "kegg": "T",
+          "alignment": "S"
+        },
+        {
+          "pos": 33,
+          "kegg": "G",
+          "alignment": "Y"
+        },
+        {
+          "pos": 34,
+          "kegg": "Y",
+          "alignment": "L"
+        },
+        {
+          "pos": 35,
+          "kegg": "S",
+          "alignment": "A"
+        },
+        {
+          "pos": 36,
+          "kegg": "Y",
+          "alignment": "W"
+        },
+        {
+          "pos": 37,
+          "kegg": "L",
+          "alignment": "Y"
+        },
+        {
+          "pos": 38,
+          "kegg": "H",
+          "alignment": "Q"
+        },
+        {
+          "pos": 39,
+          "kegg": "W",
+          "alignment": "Q"
+        },
+        {
+          "pos": 40,
+          "kegg": "Y",
+          "alignment": "K"
+        },
+        {
+          "pos": 41,
+          "kegg": "Q",
+          "alignment": "P"
+        },
+        {
+          "pos": 42,
+          "kegg": "Q",
+          "alignment": "G"
+        },
+        {
+          "pos": 43,
+          "kegg": "K",
+          "alignment": "Q"
+        },
+        {
+          "pos": 44,
+          "kegg": "P",
+          "alignment": "A"
+        },
+        {
+          "pos": 45,
+          "kegg": "G",
+          "alignment": "P"
+        },
+        {
+          "pos": 46,
+          "kegg": "Q",
+          "alignment": "R"
+        },
+        {
+          "pos": 47,
+          "kegg": "A",
+          "alignment": "L"
+        },
+        {
+          "pos": 48,
+          "kegg": "P",
+          "alignment": "L"
+        },
+        {
+          "pos": 49,
+          "kegg": "R",
+          "alignment": "I"
+        },
+        {
+          "pos": 50,
+          "kegg": "L",
+          "alignment": "Y"
+        },
+        {
+          "pos": 51,
+          "kegg": "L",
+          "alignment": "G"
+        },
+        {
+          "pos": 52,
+          "kegg": "I",
+          "alignment": "A"
+        },
+        {
+          "pos": 53,
+          "kegg": "Y",
+          "alignment": "S"
+        },
+        {
+          "pos": 54,
+          "kegg": "L",
+          "alignment": "S"
+        },
+        {
+          "pos": 55,
+          "kegg": "A",
+          "alignment": "R"
+        },
+        {
+          "pos": 56,
+          "kegg": "S",
+          "alignment": "A"
+        },
+        {
+          "pos": 57,
+          "kegg": "Y",
+          "alignment": "T"
+        },
+        {
+          "pos": 58,
+          "kegg": "L",
+          "alignment": "G"
+        },
+        {
+          "pos": 59,
+          "kegg": "E",
+          "alignment": "I"
+        },
+        {
+          "pos": 60,
+          "kegg": "S",
+          "alignment": "P"
+        },
+        {
+          "pos": 61,
+          "kegg": "G",
+          "alignment": "D"
+        },
+        {
+          "pos": 62,
+          "kegg": "V",
+          "alignment": "R"
+        },
+        {
+          "pos": 63,
+          "kegg": "P",
+          "alignment": "F"
+        },
+        {
+          "pos": 64,
+          "kegg": "A",
+          "alignment": "S"
+        },
+        {
+          "pos": 65,
+          "kegg": "R",
+          "alignment": "G"
+        },
+        {
+          "pos": 66,
+          "kegg": "F",
+          "alignment": "S"
+        },
+        {
+          "pos": 67,
+          "kegg": "S",
+          "alignment": "G"
+        },
+        {
+          "pos": 68,
+          "kegg": "G",
+          "alignment": "S"
+        },
+        {
+          "pos": 69,
+          "kegg": "S",
+          "alignment": "G"
+        },
+        {
+          "pos": 70,
+          "kegg": "G",
+          "alignment": "T"
+        },
+        {
+          "pos": 71,
+          "kegg": "S",
+          "alignment": "D"
+        },
+        {
+          "pos": 72,
+          "kegg": "G",
+          "alignment": "F"
+        },
+        {
+          "pos": 74,
+          "kegg": "D",
+          "alignment": "L"
+        },
+        {
+          "pos": 75,
+          "kegg": "F",
+          "alignment": "T"
+        },
+        {
+          "pos": 76,
+          "kegg": "T",
+          "alignment": "I"
+        },
+        {
+          "pos": 77,
+          "kegg": "L",
+          "alignment": "S"
+        },
+        {
+          "pos": 78,
+          "kegg": "T",
+          "alignment": "R"
+        },
+        {
+          "pos": 79,
+          "kegg": "I",
+          "alignment": "L"
+        },
+        {
+          "pos": 80,
+          "kegg": "S",
+          "alignment": "E"
+        },
+        {
+          "pos": 81,
+          "kegg": "S",
+          "alignment": "P"
+        },
+        {
+          "pos": 82,
+          "kegg": "L",
+          "alignment": "E"
+        },
+        {
+          "pos": 83,
+          "kegg": "E",
+          "alignment": "D"
+        },
+        {
+          "pos": 84,
+          "kegg": "P",
+          "alignment": "F"
+        },
+        {
+          "pos": 85,
+          "kegg": "E",
+          "alignment": "A"
+        },
+        {
+          "pos": 86,
+          "kegg": "D",
+          "alignment": "V"
+        },
+        {
+          "pos": 87,
+          "kegg": "F",
+          "alignment": "Y"
+        },
+        {
+          "pos": 88,
+          "kegg": "A",
+          "alignment": "Y"
+        },
+        {
+          "pos": 89,
+          "kegg": "V",
+          "alignment": "C"
+        }
+      ],
+      "differing_positions_truncated": true,
+      "kegg_sha256": "ddbb8beff9633f23bcf272f4dde1846f39f483d1e03aad5fe847df444bb1b6b5",
+      "alignment_row_sha256": "81600091ff7ec5b5a8a9876c39d0fd1bbe5f0f38c4ff4cbdcdbd7994383de0c4"
+    }
+  ],
+  "kegg_variable_domains": {
+    "nivolumab": {
+      "VH": "QVQLVESGGGVVQPGRSLRLDCKASGITFSNSGMHWVRQAPGKGLEWVAVIWYDGSKRYYADSVKGRFTISRDNSKNTLFLQMNSLRAEDTAVYYCATNDDYWGQGTLVTVSS",
+      "VL": "EIVLTQSPATLSLSPGERATLSCRASQSVSSYLAWYQQKPGQAPRLLIYDASNRATGIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQSSNWPRTFGQGTKVEIK"
+    },
+    "pembrolizumab": {
+      "VH": "QVQLVQSGVEVKKPGASVKVSCKASGYTFTNYYMYWVRQAPGQGLEWMGGINPSNGGTNFNEKFKNRVTLTTDSSTTTAYMELKSLQFDDTAVYYCARRDYRFDMGFDYWGQGTTVTVSS",
+      "VL": "EIVLTQSPATLSLSPGERATLSCRASKGVSTSGYSYLHWYQQKPGQAPRLLIYLASYLESGVPARFSGSGSGTDFTLTISSLEPEDFAVYYCQHSRDLPLTFGGGTKVEIK"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "note": "ESMFold API returns pLDDT in the PDB B-factor column on a 0-1 scale. All values in plddt_summary.csv are rescaled to the conventional 0-100 pLDDT scale by the multiplier below, so that pct_residues_above_70 uses a 0-100 threshold.",
+  "per_file_scale_detection": {
+    "results_operator_esmfold/candidate_0.00_VH.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.00_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.10_VH.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.10_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.30_VH.pdb": {
+      "raw_max": 0.96,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.30_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.50_VH.pdb": {
+      "raw_max": 0.96,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.50_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.70_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.90_VH.pdb": {
+      "raw_max": 0.96,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_0.90_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_1.00_VH.pdb": {
+      "raw_max": 0.96,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/candidate_1.00_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/nivolumab_VH.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/nivolumab_VL.pdb": {
+      "raw_max": 0.97,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/pembrolizumab_VH.pdb": {
+      "raw_max": 0.96,
+      "multiplier": 100.0
+    },
+    "results_operator_esmfold/pembrolizumab_VL.pdb": {
+      "raw_max": 0.96,
+      "multiplier": 100.0
+    }
+  }
+}

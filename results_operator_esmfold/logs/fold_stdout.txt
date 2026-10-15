@@ -1,0 +1,23 @@
+18 fold requests queued (14 candidate chains, 4 endpoint chains)
+
+[ 1/18] candidate_0.00_VH  len 114  HTTP 200  -> candidate_0.00_VH.pdb (73023 B)
+[ 2/18] candidate_0.00_VL  len 107  HTTP 200  -> candidate_0.00_VL.pdb (67920 B)
+[ 3/18] candidate_0.10_VH  len 114  HTTP 200  -> candidate_0.10_VH.pdb (72456 B)
+[ 4/18] candidate_0.10_VL  len 108  HTTP 200  -> candidate_0.10_VL.pdb (68163 B)
+[ 5/18] candidate_0.30_VH  len 117  HTTP 200  -> candidate_0.30_VH.pdb (76020 B)
+[ 6/18] candidate_0.30_VL  len 108  HTTP 200  -> candidate_0.30_VL.pdb (68163 B)
+[ 7/18] candidate_0.50_VH  len 117  HTTP 200  -> candidate_0.50_VH.pdb (76263 B)
+[ 8/18] candidate_0.50_VL  len 108  HTTP 200  -> candidate_0.50_VL.pdb (68163 B)
+[ 9/18] candidate_0.70_VH  len 119  FAILED  HTTP 504  HTTPError 504
+[10/18] candidate_0.70_VL  len 108  HTTP 200  -> candidate_0.70_VL.pdb (67272 B)
+[11/18] candidate_0.90_VH  len 120  HTTP 200  -> candidate_0.90_VH.pdb (78369 B)
+[12/18] candidate_0.90_VL  len 108  HTTP 200  -> candidate_0.90_VL.pdb (67596 B)
+[13/18] candidate_1.00_VH  len 121  HTTP 200  -> candidate_1.00_VH.pdb (79341 B)
+[14/18] candidate_1.00_VL  len 108  HTTP 200  -> candidate_1.00_VL.pdb (67596 B)
+[15/18] nivolumab_VH  len 113  HTTP 200  -> nivolumab_VH.pdb (72861 B)
+[16/18] nivolumab_VL  len 107  HTTP 200  -> nivolumab_VL.pdb (67839 B)
+[17/18] pembrolizumab_VH  len 120  HTTP 200  -> pembrolizumab_VH.pdb (78288 B)
+[18/18] pembrolizumab_VL  len 111  HTTP 200  -> pembrolizumab_VL.pdb (70026 B)
+
+wrote results_operator_esmfold/fold_manifest.json  (18 requests)
+wrote results_operator_esmfold/plddt_summary.csv   (17 structures)

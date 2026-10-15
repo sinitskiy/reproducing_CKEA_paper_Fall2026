@@ -1,0 +1,19 @@
+nivolumab: VH 113aa (H1..113 of 440), VL 107aa (L1..107 of 214)
+pembrolizumab: VH 120aa (H1..120 of 447), VL 111aa (L1..111 of 218)
+
+  cand__0.00 nivolumab      VH row=target -> EXACT MATCH
+  cand__0.00 nivolumab      VH row=query  -> MISMATCH (34 diffs, len 113 vs 114)
+  cand__0.00 nivolumab      VL row=target -> EXACT MATCH
+  cand__0.00 nivolumab      VL row=query  -> MISMATCH (2 diffs, len 107 vs 107)
+  cand__0.00 pembrolizumab  VH row=target -> EXACT MATCH
+  cand__0.00 pembrolizumab  VH row=query  -> MISMATCH (66 diffs, len 120 vs 114)
+  cand__0.00 pembrolizumab  VL row=target -> EXACT MATCH
+  cand__0.00 pembrolizumab  VL row=query  -> MISMATCH (72 diffs, len 111 vs 107)
+  cand__1.00 nivolumab      VH row=target -> EXACT MATCH
+  cand__1.00 nivolumab      VH row=query  -> MISMATCH (62 diffs, len 113 vs 121)
+  cand__1.00 nivolumab      VL row=target -> EXACT MATCH
+  cand__1.00 nivolumab      VL row=query  -> MISMATCH (72 diffs, len 107 vs 108)
+  cand__1.00 pembrolizumab  VH row=target -> EXACT MATCH
+  cand__1.00 pembrolizumab  VH row=query  -> MISMATCH (41 diffs, len 120 vs 121)
+  cand__1.00 pembrolizumab  VL row=target -> EXACT MATCH
+  cand__1.00 pembrolizumab  VL row=query  -> MISMATCH (78 diffs, len 111 vs 108)

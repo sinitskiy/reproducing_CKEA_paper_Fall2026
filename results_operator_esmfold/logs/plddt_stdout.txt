@@ -1,0 +1,17 @@
+candidate_0.90   VL candidate_file n=108 mean= 94.80 min= 86.00 >70=100.00%
+candidate_1.00   VL candidate_file n=108 mean= 94.80 min= 86.00 >70=100.00%
+candidate_0.70   VL candidate_file n=108 mean= 94.66 min= 86.00 >70=100.00%
+nivolumab        VL kegg           n=107 mean= 94.43 min= 85.00 >70=100.00%
+candidate_0.00   VL candidate_file n=107 mean= 94.12 min= 82.00 >70=100.00%
+candidate_0.00   VH candidate_file n=114 mean= 93.22 min= 64.00 >70= 99.12%
+nivolumab        VH kegg           n=113 mean= 93.12 min= 84.00 >70=100.00%
+candidate_0.30   VH candidate_file n=117 mean= 92.90 min= 73.00 >70=100.00%
+candidate_0.10   VH candidate_file n=114 mean= 92.81 min= 63.00 >70= 98.25%
+candidate_0.50   VH candidate_file n=117 mean= 92.79 min= 71.00 >70=100.00%
+candidate_0.10   VL candidate_file n=108 mean= 92.43 min= 65.00 >70= 97.22%
+candidate_0.30   VL candidate_file n=108 mean= 92.43 min= 65.00 >70= 97.22%
+candidate_0.50   VL candidate_file n=108 mean= 92.43 min= 65.00 >70= 97.22%
+pembrolizumab    VH kegg           n=120 mean= 90.89 min= 56.00 >70= 95.83%
+pembrolizumab    VL kegg           n=111 mean= 90.20 min= 62.00 >70= 95.50%
+candidate_0.90   VH candidate_file n=120 mean= 89.92 min= 50.00 >70= 95.83%
+candidate_1.00   VH candidate_file n=121 mean= 89.32 min= 46.00 >70= 95.04%
