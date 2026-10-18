@@ -6,7 +6,7 @@
 | #   | Task                                                                                   | Owner              | Waits for      | Due             |
 | --- | -------------------------------------------------------------------------------------- | ------------------- | -------------- | --------------- |
 | 0a  | Hook up the other group's manual with our `PROJECT.md`, get a basic run working        | [Name]              | —              | Mon Oct 19 11pm |
-| 0b  | Extend `PROJECT.md` to the full paper scope (fix what didn't work before)              | [Name]              | 0a             | Tue Oct 20 11pm |
+| 0b  | Extend `PROJECT.md` to the full paper scope (fix what didn't work before)              | [devanshu]              | 0a             | Tue Oct 20 11pm |
 | 1   | Run 3x from scratch, check reproducibility, no contamination                           | Anjal               | 0a, 0b         | Wed Oct 21 11pm |
 | 2   | Compare cheaper models (Sonnet 5.5 / Opus 5 Medium / others) — research first          | Sandugash Yertayeva | —              | Wed Oct 21 11pm |
 | 3   | Re-run with ~10x more GPU-hours on Explorer                                            | Anjal               | 0a, 0b         | Wed Oct 21 11pm |
