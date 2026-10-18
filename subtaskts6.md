@@ -4,12 +4,12 @@
 
 | # | Task | Owner | Waits for | Due |
 |---|------|-------|-----------|-----|
-| 0a | Hook up the other group's manual with our `PROJECT.md`, get a basic run working | [Name] | — | Mon Oct 19 |
-| 0b | Extend `PROJECT.md` to the full paper scope (fix what didn't work before) | [Name] | 0a | Tue Oct 20 |
-| 1 | Run 3x from scratch, check reproducibility, no contamination | [Name] | 0a, 0b | Wed Oct 21 |
-| 2 | Compare cheaper models (Sonnet 5.5 / Opus 5 Medium / others) — research first | [Name] | — | Thu Oct 22 |
-| 3 | Re-run with ~10x more GPU-hours on Explorer | [Name] | 0a, 0b | Thu Oct 22 |
-| 4 | Load K-Dense skills (scientific-agent-skills / drug-discovery-agent-skills), re-run | [Name] | 0a, 0b | Thu Oct 22 |
+| 0a | Hook up the other group's manual with our `PROJECT.md`, get a basic run working | [Name] | — | Mon Oct 19 11pm|
+| 0b | Extend `PROJECT.md` to the full paper scope (fix what didn't work before) | [Name] | 0a | Tue Oct 20 11pm|
+| 1 | Run 3x from scratch, check reproducibility, no contamination | [Name] | 0a, 0b | Wed Oct 21 11pm|
+| 2 | Compare cheaper models (Sonnet 5.5 / Opus 5 Medium / others) — research first | [Name] | — | Wed Oct 21 11pm|
+| 3 | Re-run with ~10x more GPU-hours on Explorer | [Name] | 0a, 0b | Wed Oct 21 11pm|
+| 4 | Load K-Dense skills (scientific-agent-skills / drug-discovery-agent-skills), re-run | [Name] | 0a, 0b | Wed Oct 21 11pm |
 | 5 | Propose your own improvement idea — post to Teams, tag Professor, run only if approved | [anyone, optional] | Professor's OK | Post by Mon |
 
 ---
