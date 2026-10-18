@@ -3,7 +3,7 @@
 **Order of work:** 0a → 0b → (1, 3, 4 can run in parallel). Tasks 2 and 5 don't wait for anything.
 
 
-| #   | Task                                                                                   | Owner               | Waits for      | Due             |
+| #   | Task                                                                                   | Owner              | Waits for      | Due             |
 | --- | -------------------------------------------------------------------------------------- | ------------------- | -------------- | --------------- |
 | 0a  | Hook up the other group's manual with our `PROJECT.md`, get a basic run working        | [Name]              | —              | Mon Oct 19 11pm |
 | 0b  | Extend `PROJECT.md` to the full paper scope (fix what didn't work before)              | [Name]              | 0a             | Tue Oct 20 11pm |
