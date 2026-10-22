@@ -10,7 +10,7 @@ One run executed against `AGENTS_0b_full.md`. Sections 1–5.2 complete; MD (5.3
 | 0a  | Manual + `PROJECT.md`, basic run | Devanshu  | `AGENTS_0a.md` posted; never run on Explorer         |
 | 0b  | Extend to full scope             | Devanshu  | `AGENTS_0b_full.md` posted and used by the run below |
 | 1   | 3× from scratch, reproducibility | Anjal     | 1 of 3 run. Q2 and Q4 answered; reproducibility not measured |
-| 2   | Cheaper model comparison         | Sandugash |                                                      |
+| 2   | Cheaper model comparison         | Sandugash | Research done; run not submitted — see note below    |
 | 3   | 10× GPU-hours                    | Anjal     | Not run. See finding 1                               |
 | 4   | K-Dense skills                   | Khushi    |                                                      |
 | 5   | Compute-budget estimation        | Khushi    |                   |
@@ -78,3 +78,8 @@ Progress on last week's issues: light chain no longer silently memorized (C.3a c
 5. Resolve C.8 vs C.10 on the Tier A state count (C.8: 3 positions + both endpoint rows; C.10 computes 3), and "both endpoints" against C.4's four reference rows.
 6. Task 4's skills must go on a separate run, not one of task 1's three — adding skills to a replicate breaks the identical-input premise.
 7. `logs/literature_encounters.md`, root `budget_ledger.md`, `logs/job_ids.txt`, `env_attestation.json` and a recorded `/scratch` figure are required by 6.2/B.1/B.3 and absent from `run_log.md`.
+
+
+## Task 2 — Cheaper model comparison (Sandugash)
+
+Completed the research portion: compared current Claude model pricing and benchmarks (Sonnet 5.5 at $2/$10 per MTok vs. Opus 5.5 at $4/$20), and noted that the two models default to different effort levels in the API, so a fair comparison requires fixing effort explicitly. Did not submit a run: given the H200 queue depth this week (111 pending jobs, per finding 2 above), a job submitted at this point would not have returned before the deadline — submitting would only add queue pressure without a usable result in time. Ready to run Sonnet 5.5 at a fixed effort level once queue conditions allow.
