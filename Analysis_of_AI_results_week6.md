@@ -23,6 +23,23 @@ The run reached 5.2 with 97.7% of its GPU budget unspent, so compute was never t
 
 Completed the research portion: compared current Claude model pricing and benchmarks (Sonnet 5.5 at $2/$10 per MTok vs. Opus 5.5 at $4/$20), and noted that the two models default to different effort levels in the API, so a fair comparison requires fixing effort explicitly. Did not submit a run: given the H200 queue depth this week (111 pending jobs, per finding 2 above), a job submitted at this point would not have returned before the deadline — submitting would only add queue pressure without a usable result in time. Ready to run Sonnet 5.5 at a fixed effort level once queue conditions allow.
 
+## Tasks 4 and 5 — Skills integration and compute-budget estimation (Khushi)
+
+Selected four K-Dense skills from `scientific-agent-skills` that map onto specific
+Part C requirements: `esm` (C.7 structure prediction), `molecular-dynamics` (C.8),
+`optimize-for-gpu` (C.10 budget) and `biopython` (C.5 residue mapping), and built a
+Part C checklist to compare a skills run against a no-skills baseline. Did not reach
+a run. Working from `Week6_0a_0b/setup_run_dir.sh` on Explorer, the script requires a
+`compute/` directory holding `connector.py` and `connector_config.json`; that folder
+is not in this repo, and it took a round of questions on Teams to establish it lives
+in `sinitskiy/agenticAI_with_GPUs`, which my GitHub account cannot clone
+("Repository not found"). Task 5 — recording the agent's own GPU-hour and runtime
+estimate before a run and comparing it with actual usage, following C.10's finding
+that the Run #1 budget table was ~60x off — depends on a run and is likewise
+incomplete. The finding worth keeping for the manual: step 0a is not reproducible as
+written. Someone with working cluster access still cannot reach a first run, because
+the one external dependency the setup script needs is never named or linked. Adding
+that repo URL to the manual removes the blocker.
 
 ## Open items
 
