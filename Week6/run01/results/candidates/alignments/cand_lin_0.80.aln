@@ -1,0 +1,48 @@
+# cand_lin_0.80 VH vs nivolumab VH
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=313.0 identity=52.54%
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTNYYMHWVRQAPGQGLEWMGFIDPSNGNTNY
+                  0 |||||.||..|..||.|....|||||.||.|..|||||||||.||||...|........|
+query             0 QVQLVESGGGVVQPGRSLRLDCKASGITFSNSGMHWVRQAPGKGLEWVAVIWYDGSKRYY
+
+target           60 AQKFQGRVTMTRDTSTSTAYMELSSLRSEDTAVYYCARRDYTDDEGFDVWGQG--ITVTV
+                 60 |....||.|..||.|..|......|||.|||||||||..|-------|.||||--.||..
+query            60 ADSVKGRFTISRDNSKNTLFLQMNSLRAEDTAVYYCATND-------DYWGQGTLVTVSS
+
+target          118 
+                120 
+query           113 
+
+# cand_lin_0.80 VL vs nivolumab VL
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=452.0 identity=81.98%
+target            0 EIVLTQSPGTLSLSPGERATLSCRASQSVSYSNAWYQDWYQQKPGQAPKLLIYGASNRAS
+                  0 ||||||||.|||||||||||||||||||||.----|..||||||||||.||||.|||||.
+query             0 EIVLTQSPATLSLSPGERATLSCRASQSVSS----YLAWYQQKPGQAPRLLIYDASNRAT
+
+target           60 GVPDRFSGSGSGTDFTLTISSLQPEDVAVYYCQQSDSSPQTFGGGTKVEIK 111
+                 60 |.|.||||||||||||||||||.|||.||||||||...|.|||.||||||| 111
+query            56 GIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQSSNWPRTFGQGTKVEIK 107
+
+# cand_lin_0.80 VH vs pembrolizumab VH
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=502.0 identity=79.17%
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTNYYMHWVRQAPGQGLEWMGFIDPSNGNTNY
+                  0 ||||||||.|||||||||||||||||||||||||.||||||||||||||.|.||||.||.
+query             0 QVQLVQSGVEVKKPGASVKVSCKASGYTFTNYYMYWVRQAPGQGLEWMGGINPSNGGTNF
+
+target           60 AQKFQGRVTMTRDTSTSTAYMELSSLRSEDTAVYYCARRDYTDDEGFDVWGQGITVTV--
+                 60 ..||..|||.|.|.||.||||||.||...||||||||||||..|.|||.||||.||||--
+query            60 NEKFKNRVTLTTDSSTTTAYMELKSLQFDDTAVYYCARRDYRFDMGFDYWGQGTTVTVSS
+
+target          118 
+                120 
+query           120 
+
+# cand_lin_0.80 VL vs pembrolizumab VL
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=437.0 identity=80.18%
+target            0 EIVLTQSPGTLSLSPGERATLSCRASQSVSYSNAWYQDWYQQKPGQAPKLLIYGASNRAS
+                  0 ||||||||.|||||||||||||||||..||.|...|..||||||||||.||||.||...|
+query             0 EIVLTQSPATLSLSPGERATLSCRASKGVSTSGYSYLHWYQQKPGQAPRLLIYLASYLES
+
+target           60 GVPDRFSGSGSGTDFTLTISSLQPEDVAVYYCQQSDSSPQTFGGGTKVEIK 111
+                 60 |||.||||||||||||||||||.|||.||||||.|...|.||||||||||| 111
+query            60 GVPARFSGSGSGTDFTLTISSLEPEDFAVYYCQHSRDLPLTFGGGTKVEIK 111
+

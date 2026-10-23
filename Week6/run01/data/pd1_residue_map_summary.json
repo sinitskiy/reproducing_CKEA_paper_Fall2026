@@ -1,0 +1,35 @@
+[
+  {
+    "pdb": "5GGS",
+    "chain": "Y",
+    "struct_asym": "E",
+    "chain_len": 123,
+    "mapped": 123,
+    "unmapped": 0,
+    "align_score": 458.0,
+    "map_file": "data/pd1_residue_map_5GGS.csv",
+    "alignment_file": "data/pd1_align_5GGS.txt"
+  },
+  {
+    "pdb": "5JXE",
+    "chain": "A",
+    "struct_asym": "A",
+    "chain_len": 114,
+    "mapped": 114,
+    "unmapped": 0,
+    "align_score": 393.0,
+    "map_file": "data/pd1_residue_map_5JXE.csv",
+    "alignment_file": "data/pd1_align_5JXE.txt"
+  },
+  {
+    "pdb": "5WT9",
+    "chain": "G",
+    "struct_asym": "C",
+    "chain_len": 173,
+    "mapped": 173,
+    "unmapped": 0,
+    "align_score": 780.0,
+    "map_file": "data/pd1_residue_map_5WT9.csv",
+    "alignment_file": "data/pd1_align_5WT9.txt"
+  }
+]

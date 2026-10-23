@@ -1,0 +1,89 @@
+{
+  "retrieved_from": "https://rest.uniprot.org/uniprotkb/Q15116.json",
+  "retrieved_utc": "2026-10-21T22:52:41.207609Z",
+  "accession": "Q15116",
+  "uniprot_id": "PDCD1_HUMAN",
+  "protein_name": "Programmed cell death protein 1",
+  "genes": [
+    "PDCD1"
+  ],
+  "organism": "Homo sapiens",
+  "length": 288,
+  "sequence": "MQIPQAPWPVVWAVLQLGWRPGWFLDSPDRPWNPPTFSPALLVVTEGDNATFTCSFSNTSESFVLNWYRMSPSNQTDKLAAFPEDRSQPGQDCRFRVTQLPNGRDFHMSVVRARRNDSGTYLCGAISLAPKAQIKESLRAELRVTERRAEVPTAHPSPSPRPAGQFQTLVVGVVGGLLGSLVLLVWVLAVICSRAARGTIGARRTGQPLKEDPSAVPVFSVDYGELDFQWREKTPEPPVPCVPEQTEYATIVFPSGMGTSSPARRGSADGPRSAQPLRPEDGHCSWPL",
+  "verification_checks": {
+    "accession_is_Q15116": true,
+    "id_is_PDCD1_HUMAN": true,
+    "organism_is_human": true,
+    "length_is_288": true,
+    "gene_PDCD1": true
+  },
+  "all_checks_pass": true,
+  "features_used": [
+    {
+      "type": "Signal",
+      "start": 1,
+      "end": 24,
+      "desc": ""
+    },
+    {
+      "type": "Chain",
+      "start": 25,
+      "end": 288,
+      "desc": "Programmed cell death protein 1"
+    },
+    {
+      "type": "Topological domain",
+      "start": 25,
+      "end": 170,
+      "desc": "Extracellular"
+    },
+    {
+      "type": "Transmembrane",
+      "start": 171,
+      "end": 191,
+      "desc": "Helical"
+    },
+    {
+      "type": "Topological domain",
+      "start": 192,
+      "end": 288,
+      "desc": "Cytoplasmic"
+    },
+    {
+      "type": "Domain",
+      "start": 35,
+      "end": 145,
+      "desc": "Ig-like V-type"
+    }
+  ],
+  "signal_peptide": [
+    {
+      "type": "Signal",
+      "start": 1,
+      "end": 24,
+      "desc": ""
+    }
+  ],
+  "transmembrane": [
+    {
+      "type": "Transmembrane",
+      "start": 171,
+      "end": 191,
+      "desc": "Helical"
+    }
+  ],
+  "extracellular_topological_domain": [
+    {
+      "type": "Topological domain",
+      "start": 25,
+      "end": 170,
+      "desc": "Extracellular"
+    }
+  ],
+  "ecd_range_used": [
+    25,
+    170
+  ],
+  "ecd_sequence": "LDSPDRPWNPPTFSPALLVVTEGDNATFTCSFSNTSESFVLNWYRMSPSNQTDKLAAFPEDRSQPGQDCRFRVTQLPNGRDFHMSVVRARRNDSGTYLCGAISLAPKAQIKESLRAELRVTERRAEVPTAHPSPSPRPAGQFQTLV",
+  "ecd_length": 146
+}

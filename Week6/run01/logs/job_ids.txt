@@ -1,0 +1,55 @@
+# AGENTS.md B.1: every job ID submitted by THIS run, in submission order.
+# Jobs before 11291536 on this account belong to earlier runs and are NOT charged here.
+11291536  gpu-smoke      B.5 smoke test (PASS)
+11291546  gpu-smoke      duplicate caused by the sbatch "Unexpected message received" false error
+11291551  gpu-smoke      duplicate, cancelled before start
+11291562  t              scratch submission test, cancelled before start
+11291569  gpu-smoke      duplicate, same cause
+11291635  pd1-envbuild   CPU, failed on conda Terms of Service
+11291648  pd1-envbuild   CPU, old script, superseded
+11291662  pd1-envbuild   CPU, duplicate, cancelled
+11291670  pd1-envbuild   CPU, duplicate, cancelled
+11291724  pd1-envbuild   CPU, torch env built OK
+11291726  pd1-envbuild   CPU, duplicate, cancelled
+11291774  pd1-evalenv    CPU, Boltz-2 + OpenMM(12.8) OK, BioPhi pip install failed
+11291790  pd1-c9test     cancelled while pending on gpu-short
+11291844  pd1-cvae       MAIN TRAINING, H200
+11291980  pd1-biophienv  CPU, BioPhi built from bioconda OK
+11291984  pd1-c9test     cancelled, courses-gpu pended on Resources
+11291997  pd1-c9test     cancelled, courses-gpu pended on Resources
+11292022  pd1-c9test     C.9 deliberate-timeout test attempt 1, FAILED (wait-on-signal bug)
+11292038  pd1-oasisdb    CPU, OASis_9mers_v1 download, md5 verified
+11292105  pd1-c9test     C.9 deliberate-timeout test attempt 2, PASS
+11292183  pd1-c9test     C.9 resume test, PASS (clean resume)
+11292224  pd1-ommchk     OpenMM CUDA check on GPU node, found UNSUPPORTED_PTX_VERSION
+11292299  pd1-mdenv123   CPU, OpenMM rebuilt with cuda-version=12.3
+11292458  pd1-boltz      Boltz attempt 1, failed: python -m boltz not runnable
+11292490  pd1-boltz      Boltz attempt 2, failed: torch cu130 vs driver 12030
+11292758  pd1-boltzenv128 CPU, Boltz env rebuilt with torch 2.8.0+cu128
+11292939  pd1-cvae       C.3a mitigation training, vl_weight 1.0 -> 2.0
+11293141  pd1-oasis      BioPhi OASis attempt 1, failed: hmmscan not installed
+11293157  pd1-boltz      Fv folds, 13 rows, H200
+11293177  pd1-boltz      duplicate, cancelled
+11293182  pd1-boltz      duplicate, cancelled
+11293247  pd1-boltz      Fv+PD-1 complex folds, 13 rows, H200
+11293275  pd1-hmmer      CPU, install HMMER into the BioPhi env
+11293949  pd1-cvae       vlw2 mitigation training (A100)
+11294317  pd1-sif        CPU, Apptainer image build
+11294366  pd1-boltz      container fold, failed: --no_kernels regression
+11294519  pd1-boltz      Fv folds 13/13 OK
+11294620  pd1-boltz      complex folds 13/13 OK
+11294647  pd1-boltz      pose2 complex folds 5/5 OK
+11294661  pd1-boltz      duplicate, cancelled
+11293710  pd1-repin      CPU, torch repin, cancelled (filesystem too slow)
+11294284  pd1-boltzpin   CPU, pip ResolutionImpossible
+11293629  pd1-cueq       CPU, cuequivariance install (undid torch pin)
+11293275  pd1-hmmer      CPU, HMMER install
+11293336  pd1-oasis      OASis attempt 2, failed (hmmscan)
+11293345  pd1-oasis      duplicate, cancelled
+11293417  pd1-oasis      OASis attempt 3, failed (hmmscan PATH)
+11293503  pd1-oasis      OASis attempt 4, COMPLETED
+11293453  pd1-a100probe  A100 driver probe
+11293555  pd1-boltz      cancelled (superseded)
+11293569  pd1-boltz      cancelled (superseded)
+11308931  pd1-ommchk     OpenMM CUDA check on A100, PASS
+11309091  pd1-mdbench    MD throughput benchmark, 103.6 ns/day

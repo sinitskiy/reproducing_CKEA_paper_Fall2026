@@ -1,0 +1,44 @@
+# cand_slerp_0.60 VH vs nivolumab VH
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=330.0 identity=56.52%
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTNYYMHWVRQAPGQGLEWMGFINPSDGSTTY
+                  0 |||||.||..|..||.|....|||||.||.|..|||||||||.||||...|........|
+query             0 QVQLVESGGGVVQPGRSLRLDCKASGITFSNSGMHWVRQAPGKGLEWVAVIWYDGSKRYY
+
+target           60 AQKFQGRVTMTRDTSTSTVYMELSSLRSEDTAVYYCARKDTFDDQGQGALVTVSS 115
+                 60 |....||.|..||.|..|......|||.|||||||||..|--|..|||.|||||| 115
+query            60 ADSVKGRFTISRDNSKNTLFLQMNSLRAEDTAVYYCATND--DYWGQGTLVTVSS 113
+
+# cand_slerp_0.60 VL vs nivolumab VL
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=380.0 identity=77.57%
+target            0 EIVLTQSPATLSLSPGERATLSCRASQSVSYSLAWYQQKPGQAPRLLIYYASSRATGIPS
+                  0 ||||||||||||||||||||||||||||||..|||||||||||||||||.||.||||||.
+query             0 EIVLTQSPATLSLSPGERATLSCRASQSVSSYLAWYQQKPGQAPRLLIYDASNRATGIPA
+
+target           60 RFPGSGSGTGFGLTITLTISELLAFDYADYYCQQSD----SAGQGTRLGTK 107
+                 60 ||.||||||.|----|||||.|...|.|.||||||.----..||||....| 111
+query            60 RFSGSGSGTDF----TLTISSLEPEDFAVYYCQQSSNWPRTFGQGTKVEIK 107
+
+# cand_slerp_0.60 VH vs pembrolizumab VH
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=459.0 identity=74.17%
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTNYYMHWVRQAPGQGLEWMGFINPSDGSTTY
+                  0 ||||||||.|||||||||||||||||||||||||.||||||||||||||.||||.|.|..
+query             0 QVQLVQSGVEVKKPGASVKVSCKASGYTFTNYYMYWVRQAPGQGLEWMGGINPSNGGTNF
+
+target           60 AQKFQGRVTMTRDTSTSTVYMELSSLRSEDTAVYYCARKD-----TFDDQGQGALVTVSS
+                 60 ..||..|||.|.|.||.|.||||.||...|||||||||.|-----.||..|||..|||||
+query            60 NEKFKNRVTLTTDSSTTTAYMELKSLQFDDTAVYYCARRDYRFDMGFDYWGQGTTVTVSS
+
+target          115 
+                120 
+query           120 
+
+# cand_slerp_0.60 VL vs pembrolizumab VL
+# Bio.Align.PairwiseAligner global BLOSUM62 open -11 extend -1 score=326.0 identity=67.57%
+target            0 EIVLTQSPATLSLSPGERATLSCRASQSVSYS----LAWYQQKPGQAPRLLIYYASSRAT
+                  0 ||||||||||||||||||||||||||..||.|----|.|||||||||||||||.||....
+query             0 EIVLTQSPATLSLSPGERATLSCRASKGVSTSGYSYLHWYQQKPGQAPRLLIYLASYLES
+
+target           56 GIPSRFPGSGSGTGFGLTITLTISELLAFDYADYYCQQSD----SAGQGTRLGTK 107
+                 60 |.|.||.||||||.|----|||||.|...|.|.||||.|.----..|.||....| 115
+query            60 GVPARFSGSGSGTDF----TLTISSLEPEDFAVYYCQHSRDLPLTFGGGTKVEIK 111
+

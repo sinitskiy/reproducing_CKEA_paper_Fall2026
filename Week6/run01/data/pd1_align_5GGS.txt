@@ -1,0 +1,21 @@
+# UniProt Q15116 (target) vs 5GGS chain Y (asym E) from _pdbx_poly_seq_scheme
+# Bio.Align.PairwiseAligner global, BLOSUM62, open -11 extend -1, score=458.0
+target            0 MQIPQAPWPVVWAVLQLGWRPGWFLDSPDRPWNPPTFSPALLVVTEGDNATFTCSFSNTS
+                  0 -------------------------|||||||||||||||||||||||||||||||||||
+query             0 -------------------------DSPDRPWNPPTFSPALLVVTEGDNATFTCSFSNTS
+
+target           60 ESFVLNWYRMSPSNQTDKLAAFPEDRSQPGQDCRFRVTQLPNGRDFHMSVVRARRNDSGT
+                 60 ||||||||||||||||||||||||||||||||.|||||||||||||||||||||||||||
+query            35 ESFVLNWYRMSPSNQTDKLAAFPEDRSQPGQDSRFRVTQLPNGRDFHMSVVRARRNDSGT
+
+target          120 YLCGAISLAPKAQIKESLRAELRVTERRAEVPTAHPSPSPRPAGQFQTLVVGVVGGLLGS
+                120 ||||||||||||||||||||||||||||--------------------------------
+query            95 YLCGAISLAPKAQIKESLRAELRVTERR--------------------------------
+
+target          180 LVLLVWVLAVICSRAARGTIGARRTGQPLKEDPSAVPVFSVDYGELDFQWREKTPEPPVP
+                180 ------------------------------------------------------------
+query           123 ------------------------------------------------------------
+
+target          240 CVPEQTEYATIVFPSGMGTSSPARRGSADGPRSAQPLRPEDGHCSWPL 288
+                240 ------------------------------------------------ 288
+query           123 ------------------------------------------------ 123

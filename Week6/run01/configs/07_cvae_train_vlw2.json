@@ -1,0 +1,9 @@
+{
+  "experiment": "CVAE training, C.3a mitigation run (per-chain loss weight)",
+  "why": "The C.3a light-chain gate tripped on its second condition: across the 11 linear-path decodes the VL identity to pembrolizumab never exceeds the VL identity to nivolumab. C.3a requires one documented mitigation attempt with original and changed settings recorded.",
+  "parameter_changed": {"name": "vl_loss_weight", "original": 1.0, "changed": 2.0},
+  "everything_else_identical_to": "configs/02_cvae_train_main.json (same seed 20261021, same corpus, same split, same architecture, same KL schedule)",
+  "rationale": "The decoder reconstructs VL well (95.67% held-out identity) but the decoded pembrolizumab CONTROL recovers only 78.4% of pembrolizumab's VL, so the failure is in how far the decoder moves VL along the path rather than in VL fidelity as such. Doubling the VL term in the reconstruction loss is the per-chain loss weight C.3a names, and it is the cheapest change that directly targets that term.",
+  "tag": "vlw2",
+  "outputs": ["results/ckpt_vlw2.pt", "results/history_vlw2.json", "results/train_summary_vlw2.json"]
+}

@@ -1,0 +1,24 @@
+job name          jobs    gpu_seconds    gpu_hours
+pd1-md              71         215640        59.90
+pd1-cvae             3           9980         2.77
+pd1-boltz           13           4511         1.25
+pd1-mdbench          1           1161         0.32
+pd1-c9test           6            951         0.26
+gpu-smoke            4            250         0.07
+pd1-ommchk           2            236         0.07
+pd1-a100probe        1             80         0.02
+t                    1              0         0.00
+pd1-envbuild         6              0         0.00
+pd1-evalenv          1              0         0.00
+pd1-biophienv        1              0         0.00
+pd1-oasisdb          1              0         0.00
+pd1-boltzenv128      1              0         0.00
+pd1-oasis            5              0         0.00
+pd1-hmmer            1              0         0.00
+pd1-mdenv123         1              0         0.00
+pd1-cueq             1              0         0.00
+pd1-repin            1              0         0.00
+pd1-boltzpin         1              0         0.00
+pd1-sif              1              0         0.00
+TOTAL              123         232809        64.67
+cap 230400 GPU-s / 64.00 GPU-h ; remaining -2409
