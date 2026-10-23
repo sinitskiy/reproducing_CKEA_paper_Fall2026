@@ -12,8 +12,8 @@ One run executed against `AGENTS_0b_full.md`. Sections 1–5.2 complete; MD (5.3
 | 1   | 3× from scratch, reproducibility | Anjal     | 1 of 3 run. Q2 and Q4 answered; reproducibility not measured |
 | 2   | Cheaper model comparison         | Sandugash | Research done; run not submitted — see note below    |
 | 3   | 10× GPU-hours                    | Anjal     | Not run. See finding 1                               |
-| 4   | K-Dense skills                   | Khushi    |                                                      |
-| 5   | Compute-budget estimation        | Khushi    |                   |
+| 4   | K-Dense skills                   | Khushi    | Not run — no access to connector repo. See note below                                                     |
+| 5   | Compute-budget estimation        | Khushi    | Not run — depends on a run. See note below                  |
 
 
 ## Task 1 & 3 — Agent Runs (Anjal)
