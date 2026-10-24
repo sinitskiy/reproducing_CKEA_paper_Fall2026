@@ -12,8 +12,8 @@ One run executed against `AGENTS_0b_full.md`. The run completed all stages but f
 | 1   | 3× from scratch, reproducibility | Anjal     | 1 of 3 run. All Bio-Qs answered; reproducibility not measured |
 | 2   | Cheaper model comparison         | Sandugash | Research done; run not submitted — see note below             |
 | 3   | 10× GPU-hours                    | Anjal     | Not run. See Open Item 2.                                     |
-| 4   | K-Dense skills                   | Khushi    | Not run — no access to connector repo. See note below         |
-| 5   | Compute-budget estimation        | Khushi    | Done — 2.8× over overall; MD 4.15×, all other stages within 1%                |
+| 4   | K-Dense skills                   | Khushi    | Run reached the C.3a gate; generation onward blocked. See note below        |
+| 5   | Compute-budget estimation        | Khushi    | Done — own run: 43% of charged GPU-s wasted on one disclosed mistake. See note below              |
 
 ## Tasks 1 and 3 — Agent Runs (Anjal)
 
@@ -29,9 +29,22 @@ Completed the research portion: compared current Claude model pricing and benchm
 
 ## Tasks 4 and 5 — Skills integration and compute-budget estimation (Khushi)
 
-**Task 5.** Compared the agent's up-front budget (C.10 planning table) against actual `sacct` usage from Run1. Planned 83,000 GPU-s; actual 232,809 — 2.8× over, and 2,409 GPU-s past the 230,400 cap. The error is not spread out: strip MD and the estimate was almost exact. Non-MD planned ~17,000 against ~17,169 actual (1.01×), with training at 1.25× (8,000 → 9,980), structure at 0.63× (7,200 → 4,511, overestimated) and the C.9 resume test at 0.95× (1,000 → 951). MD alone ran 4.15× over (52,000 → 215,640) and consumed 92.6% of the total. So the agent sizes the cheap stages well and cannot size MD. Worth flagging: `pd1-mdbench` did run (1,161 GPU-s), so C.8's "measure throughput first" rule was followed and MD still came in 4× over — either the measured ns/day never fed back into sizing the production jobs, or a short benchmark doesn't predict a solvated run. Against Run #1's ~60× training-stage error this is a large improvement, but the direction flipped: the 60× was over-planning, this is under-planning, and it breached the cap. Suggested manual change: require the MD duration to be recomputed from the measured ns/day, with the arithmetic written into `budget_ledger.md` before any MD job is submitted, and a hard stop if the re-derived total exceeds remaining budget.
+**Setup.** After the deadline I got the run working end to end: connector check OK, B.5 smoke test passed on an H200 (job 11346043), and a clean run dir driven by `AGENTS_0b_full.md` with four K-Dense skills loaded in `.claude/skills/` — `esm` (C.7), `molecular-dynamics` (C.8), `optimize-for-gpu` (C.10), `biopython` (C.5). Agent ran locally per RUNBOOK_hpc.md, submitting to Explorer over SSH.
 
-**Task 4.** Selected four K-Dense skills from `scientific-agent-skills` mapping onto Part C — `esm` (C.7), `molecular-dynamics` (C.8), `optimize-for-gpu` (C.10) and `biopython` (C.5) — and built a Part C checklist to compare a skills run against the no-skills baseline. Did not reach a run: `setup_run_dir.sh` needs the `compute/` folder from `sinitskiy/agenticAI_with_GPUs`, which my account can't clone. Anjal has since sent a zip, so this is unblocked going forward. Separate finding for the manual: step 0a is not reproducible as written, because that external dependency is never named or linked.
+**Task 4 — what the run reached.** It stopped at the C.3a gate, correctly. Completed: data acquisition (OAS 610 units, KEGG, UniProt, PDB, SIFTS, Thera-SAbDab), the C.5 residue maps, the C.9 checkpoint/resume proof, and 5.1 developability on both true endpoints. For C.6 the agent chose DeepSP (Kalejaye et al., Comput Struct Biotechnol J 2024;23:2220-29) — a named published method, not the conditioning score — and produced all 12 Jain et al. assay predictions. Not reached: generation, Boltz-2 folds and MD. Run 01 hit VH reconstruction identity 65.07%, run 02 plateaued near 75.5%, both below C.3a's 85% bar, and under 4.4 the agent refused to generate candidates from a model failing reconstruction checks. It diagnosed the likely cause (unaligned variable-length layout; widening the latent didn't help) rather than proceeding. Compare with Run #1, which cleared 80% marginally and continued — the gate working as intended is itself the result.
+
+**C.9 is now proven.** First attempt returned `CLEAN_RESUME: false` and exposed a real bug in the checkpoint path (RNG state must be a `torch.ByteTensor`). After the fix: `CLEAN_RESUME: true`, gstep 420→540, tokens 29.57M→38.02M. Run #1 never exercised resume under a real kill.
+
+**Task 5 — estimate vs actual.** The agent wrote `estimate.txt` before any heavy compute: 72,020 GPU-s (~20 GPU-h) and ~30 h wall clock, with an explicit LOW-confidence flag on the MD line and a note that section 6.3 says self-estimation is unreliable. Measured total so far is 7,389 GPU-s of 230,400, because the MD (~52,000) and structure (~7,200) lines were never spent. On the stages that actually ran the estimate held up well: C.9 timeout 300 est / 310 actual, C.9 resume 300 / 290, training run 01 2,500 / 3,212 (1.28×). The headline number is elsewhere: **3,166 GPU-s — 43% of everything charged — was wasted on one mistake.** The torch env build ran on a GPU node while `pip install torch` pulled 4.8 GB of CUDA wheels over a shared filesystem; the accelerator was never used. The cluster's idle-GPU monitor flagged it. The agent caught it, disclosed it in the ledger as "charged, and largely wasted", and rebuilt the same environment on the CPU `short` partition for **0 GPU-s**.
+
+**Findings for the manual.**
+1. `connector.py` always injects `--gres`, so CPU-only jobs are rejected by `short` and, if forced through `gpu`, hold an idle accelerator. B.3 requires env builds inside a job; the two rules together guarantee wasted GPU-seconds unless you bypass the connector with direct `sbatch`.
+2. `module load miniconda3` does not put `conda` on PATH inside a batch shell on this cluster, though it works interactively on the login node. Cost one failed job before resolving conda's absolute path.
+3. `boltz==2.2.1` pulls torch cu130 against a CUDA 12.8 driver; a 120 GPU-s compatibility check caught `cuda_available: false` before any fold was queued. Worth keeping as a standing pre-flight.
+4. Safeguard interruptions are a real operational cost: the run was flagged on `[bio]` by Opus 5.5, Opus 5 and Sonnet 5.5 alike, and needed repeated manual continues plus a `/clear`. Not a model choice issue — plan for it.
+5. The 2h→4h→8h walltime ladder was never climbed because every job fit in 2 h, but the clean resume that would justify climbing it is now proven.
+
+Raw files: `results/final_report.md`, `budget_ledger.md`, `estimate.txt`, `run_log.md` (41 steps).
 
 ## Open items
 
