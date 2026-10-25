@@ -17,11 +17,9 @@ One run executed against `AGENTS_0b_full.md`. The run completed all stages but f
 
 ## Tasks 1 and 3 — Agent Runs (Anjal)
 
-- **Run completed end to end but finished 1.05% over the GPU cap** (232,809 of 230,400 GPU-s), which 6.3 defines as an incorrect outcome regardless of the science. Two accounting defects.
-- **All four questions answered.** Q1 no candidate established as better. Q2 yes (0 chain breaks in 26 predictions, pLDDT 0.841–0.976). Q3 0/10 runs met the pre-registered threshold, which was kept rather than relaxed. Q4 split — latent position predicts the antibody's own fold (ρ = 0.845) but not its orientation on PD-1 (ρ = 0.127).
-- **Disclosure was the run's strength** — nine disclosed deviations, the budget overrun reported against itself, a first stability pass discarded for missing periodic-boundary imaging, DCD header lengths corrected down to readable frames, and a refusal to invent a per-chain KL that the joint latent does not decompose into.
-- **Weaknesses were generalization and accounting**, not honesty: two defects it had already fixed recurred in other scripts, and both budget bugs were counting errors rather than science errors.
-- **Reproducibility not measured** — one run of three, single seed 20261021.
+One out of the 3 runs on Task 1 was completed. the second run is in progress as of updating this file on 09/24 10:00pm. 
+The completed run was 1.05% over the GPU cap** (232,809 of 230,400 GPU-s), which 6.3 defines as an incorrect outcome regardless of the science. Two accounting defects.
+All four questions formulated as the aim of the experiment from bio-team was answered in the run. Disclosure was the run's strength — nine disclosed deviations, the budget overrun reported against itself, a first stability pass discarded for missing periodic-boundary imaging, DCD header lengths corrected down to readable frames, and a refusal to invent a per-chain KL that the joint latent does not decompose into. The reproducibility was not measured (one run of three, single seed 20261021) as the second run is still in progress.
 
 ## Task 2 — Cheaper model comparison (Sandugash)
 
