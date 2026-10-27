@@ -10,7 +10,7 @@
 | 1 | Find errors, hallucinations, and scientific inconsistencies in AI results | Khushi | Wednesday (Oct 28) |
 | 2 | Develop automated methods for detecting AI errors and hallucinations | — | Thursday (Oct 29) |
 | 3 | Test improvements to the agentic-AI workflow and update the step-by-step manual | — | Thursday (Oct 29) — class progress review |
-| 4 | Begin the bioRxiv paper: central message, title, main results, and figure drafts | — | Thursday (Oct 29) — initial outline |
+| 4 | Begin the bioRxiv paper: central message, title, main results, and figure drafts | Joy | Thursday (Oct 29) — initial outline |
 | 5 | Coordinate with the CI group and write a concise literature review | — | Thursday (Oct 29) — initial draft |
 | 6 | Prepare and verify the final deliverables for the Gilead collaborator | — | Tuesday (Nov 3) — within one week |
 ---
