@@ -2,15 +2,15 @@
 
 **Order of work:** 0 → (1, 2, 3 can run in parallel). Task 4 can begin immediately using existing results and be updated as new findings arrive. Task 5 starts with available literature and is completed after receiving the CI group's report. Task 6 consolidates the collaborator deliverables.
 
-| **#** | **Task** | **Waits for** | **Due** |
+| **#** | **Task** | **Claimed by** | **Due** |
 |---|---|---|---|
 | 0 | Identify and document the best agentic-AI variant found so far | — | Early Week 7 |
-| 1 | Find errors, hallucinations, and scientific inconsistencies in AI results | 0 | Week 7 |
-| 2 | Develop automated methods for detecting AI errors and hallucinations | 0 | Week 7 |
-| 3 | Test improvements to the agentic-AI workflow and update the step-by-step manual | 0; findings from 1–2 as available | Week 7 |
-| 4 | Begin the bioRxiv paper: central message, title, main results, and figure drafts | Existing results | Week 7 |
-| 5 | Coordinate with the CI group and write a concise literature review | CI report for final review | Week 7 |
-| 6 | Prepare and verify the final deliverables for the Gilead collaborator | 1, 3; available evidence from 2 | Within one week |
+| 1 | Find errors, hallucinations, and scientific inconsistencies in AI results | - | Week 7 |
+| 2 | Develop automated methods for detecting AI errors and hallucinations | -| Week 7 |
+| 3 | Test improvements to the agentic-AI workflow and update the step-by-step manual | - | Week 7 |
+| 4 | Begin the bioRxiv paper: central message, title, main results, and figure drafts | - | Week 7 |
+| 5 | Coordinate with the CI group and write a concise literature review | - | Week 7 |
+| 6 | Prepare and verify the final deliverables for the Gilead collaborator | - | Within one week |
 
 ---
 
