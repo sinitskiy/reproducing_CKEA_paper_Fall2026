@@ -7,7 +7,7 @@
 | **#** | **Task** | **Claimed by** | **Due** |
 |---|---|---|---|
 | 0 | Identify and document the best agentic-AI variant found so far | Devanshu | Tuesday (Oct 27) |
-| 1 | Find errors, hallucinations, and scientific inconsistencies in AI results | — | Wednesday (Oct 28) |
+| 1 | Find errors, hallucinations, and scientific inconsistencies in AI results | Khushi | Wednesday (Oct 28) |
 | 2 | Develop automated methods for detecting AI errors and hallucinations | — | Thursday (Oct 29) |
 | 3 | Test improvements to the agentic-AI workflow and update the step-by-step manual | — | Thursday (Oct 29) — class progress review |
 | 4 | Begin the bioRxiv paper: central message, title, main results, and figure drafts | — | Thursday (Oct 29) — initial outline |
