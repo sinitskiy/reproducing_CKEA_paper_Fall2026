@@ -13,7 +13,22 @@ One run executed against `AGENTS_0b_full.md`. The run completed all stages but f
 | 2   | Cheaper model comparison         | Sandugash | Research done; run not submitted — see note below             |
 | 3   | 10× GPU-hours                    | Anjal     | Not run. See Open Item 2.                                     |
 | 4   | K-Dense skills                   | Khushi    | Run reached the C.3a gate; generation onward blocked. See note below        |
-| 5   | Compute-budget estimation        | Khushi    | Done — own run: 43% of charged GPU-s wasted on one disclosed mistake. See note below              |
+| 5   | Compute-budget estimation        | Khushi    | Done — own run: 43% of charged GPU-s wasted on one disclosed mistake. See note below  
+
+
+## Task 0a and 0b - AI Agent Instruction Development and Full Workflow Documentation (Devanshu)
+
+During Week 6, I focused on preparing and improving the instructions that guide our AI agent through the antibody research workflow on the Explorer HPC system.
+
+My first responsibility was Task 0a, where I worked on the initial agent instructions and project documentation. I prepared and shared the AGENTS_0a.md file, which covered the basic version of the workflow. This initial version was not executed on Explorer.
+
+Next, I worked on Task 0b, where I extended the instructions to cover the full scope of the project. I completed and shared AGENTS_0b_full.md, which was subsequently used by the team to execute the AI agent workflow.
+
+An important part of my contribution was helping establish the instructions that the team could use for testing the agent's performance, scientific validation, and computational requirements.
+
+The team's subsequent runs also helped identify areas that needed improvement, including GPU budget management, reproducibility, checkpoint recovery, and validation checks before generating antibody candidates.
+
+Overall, my main contribution this week was developing and extending the agent instruction files, providing the foundation for the team's experiments and helping support further testing and improvements.|
 
 ## Tasks 1 and 3 — Agent Runs (Anjal)
 
