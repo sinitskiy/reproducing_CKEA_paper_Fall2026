@@ -1,0 +1,11 @@
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTNYYMHWVRQAPGQGLEWMGVINPSGGNTDY
+                  0 |||||.||..|..||.|....|||||.||.|..|||||||||.||||..||...|....|
+query             0 QVQLVESGGGVVQPGRSLRLDCKASGITFSNSGMHWVRQAPGKGLEWVAVIWYDGSKRYY
+
+target           60 AQKFQGRVTMTRDTSTSTVYMELSSLRSDDTAVYYCARRDYDDEIGQGTWGTVTSVTVS
+                 60 |....||.|..||.|..|......|||..||||||||..--||..||||..||.----|
+query            60 ADSVKGRFTISRDNSKNTLFLQMNSLRAEDTAVYYCATN--DDYWGQGTLVTVS----S
+
+target          119
+                119
+query           113

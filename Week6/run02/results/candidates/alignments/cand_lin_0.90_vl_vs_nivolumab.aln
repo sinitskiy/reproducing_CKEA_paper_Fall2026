@@ -1,0 +1,7 @@
+target            0 EIVLTQSPATLSLSPGERATLSCRASQSVSSNLNNYLAWPQQKPGQPPKLLIYRASTRAS
+                  0 |||||||||||||||||||||||||||||||----||||.||||||.|.||||.||.||.
+query             0 EIVLTQSPATLSLSPGERATLSCRASQSVSS----YLAWYQQKPGQAPRLLIYDASNRAT
+
+target           60 GVPDRFSGSGSGTDFTLTISRLEAEDVAVYYCQQYYGTPLTFGQGTKVEIK 111
+                 60 |.|.||||||||||||||||.||.||.|||||||....|.||||||||||| 111
+query            56 GIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQSSNWPRTFGQGTKVEIK 107

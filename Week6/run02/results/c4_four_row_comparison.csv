@@ -1,0 +1,14 @@
+row,is_reference_row,decode_status,deepsp_SAP_pos_Fv,deepsp_SCM_neg_Fv,deepsp_SCM_pos_Fv,deepsp_n_flagged_of_30,struct_fv_well_formed,struct_fv_plddt,struct_complex_well_formed,struct_complex_plddt,struct_complex_iptm,md_runs,md_rmsd_last_half_A,md_stable
+nivo_true,True,"n/a (true drug sequence, not a decode)",85.81525,881.62982,2241.07593,0,True,0.96642,True,0.88086,0.6319,[],not completed: no trajectory for this row,-
+pembro_true,True,"n/a (true drug sequence, not a decode)",98.66666,896.5271,2075.89526,0,True,0.9678,False,0.94533,0.9444,[],not completed: no trajectory for this row,-
+ctrl_0.0,True,valid,86.7142,861.7868,2335.40771,10,True,0.97182,False,0.91258,0.81331,[],not completed: no trajectory for this row,-
+ctrl_1.0,True,valid,82.80954,784.81311,2365.31299,13,True,0.96033,True,0.91262,0.86161,[],not completed: no trajectory for this row,-
+cand_lin_0.10,False,valid,87.18572,750.33862,2423.71021,13,False,0.98256,True,0.91836,0.81021,[],not completed: no trajectory for this row,-
+cand_lin_0.20,False,valid,88.82039,878.88007,2262.78223,8,True,0.98273,True,0.91775,0.86728,[],not completed: no trajectory for this row,-
+cand_lin_0.30,False,valid,81.61423,1064.46741,2150.82153,13,True,0.9658,False,0.89497,0.75531,[],not completed: no trajectory for this row,-
+cand_lin_0.40,False,invalid,excluded by AGENTS.md 5: decode status invalid,-,-,-,excluded by AGENTS.md 5: decode status invalid,-,excluded by AGENTS.md 5: decode status invalid,-,-,[],not completed: no trajectory for this row,-
+cand_lin_0.50,False,valid,84.54453,821.64771,2300.59399,12,True,0.97109,False,0.89408,0.57689,[],not completed: no trajectory for this row,-
+cand_lin_0.60,False,valid,79.4815,723.07184,2318.85205,19,False,0.95617,False,0.89414,0.72142,[],not completed: no trajectory for this row,-
+cand_lin_0.70,False,invalid,excluded by AGENTS.md 5: decode status invalid,-,-,-,excluded by AGENTS.md 5: decode status invalid,-,excluded by AGENTS.md 5: decode status invalid,-,-,[],not completed: no trajectory for this row,-
+cand_lin_0.80,False,valid,67.89051,794.3139,2215.60522,17,True,0.95698,False,0.87043,0.64336,[],not completed: no trajectory for this row,-
+cand_lin_0.90,False,valid,78.65884,562.55896,2533.90527,20,True,0.95564,True,0.90753,0.91566,[],not completed: no trajectory for this row,-

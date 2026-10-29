@@ -1,0 +1,47 @@
+{
+  "experiment": "md_tier_A_trajectory_length_rederived_from_measurement",
+  "section": "AGENTS.md 5.3, C.8 rule 1, C.10; disclosed deviation under 6.1",
+  "written": "2026-10-26, after the throughput benchmark and before any production MD job was submitted",
+  "measurement": {
+    "job_id": 11398978,
+    "measured_ns_per_day": 86.41,
+    "n_atoms": 252270,
+    "system": "nivo_true Fv + PD-1 ECD, solvated, the real production system (not a water box)",
+    "gpu": "NVIDIA A100, compute capability 8.0, OpenMM CUDA platform, mixed precision",
+    "setup_overhead_s_per_job": 476,
+    "setup_overhead_contents": "prep + minimisation to convergence (maxIterations=0) + 300 ps stepwise equilibration",
+    "source_files": ["logs/md_bench_11398978.log", "results/md/bench_nivo_true/bench_state.json",
+                     "results/md/bench_nivo_true/bench_openmm.csv"]
+  },
+  "assumption_that_measurement_falsified": {
+    "group_notes_assumed_ns_per_day": 400,
+    "basis_of_that_assumption": "an 877 ns/day water box, per AGENTS.md C.8",
+    "measured_over_assumed": 0.216,
+    "consequence": "the assumption was optimistic by 4.6x for this system"
+  },
+  "original_parameter": {"length_ns_per_trajectory": 40, "source": "AGENTS.md C.8 Tier A table and configs/03_md_5_3.json"},
+  "changed_parameter": {"length_ns_per_trajectory": 10},
+  "arithmetic": {
+    "trajectories": 10,
+    "composition": "5 states (cand_lin_0.20, cand_lin_0.50, cand_lin_0.80, nivo_true, pembro_true) x 2 poses",
+    "cost_of_40_ns_as_written_gpu_s": 404714,
+    "total_budget_cap_gpu_s": 230400,
+    "spent_before_md_gpu_s": 42248,
+    "remaining_before_md_gpu_s": 188152,
+    "ratio_40ns_to_total_cap": 1.76,
+    "ratio_40ns_to_remaining": 2.15,
+    "cost_of_10_ns_chosen_gpu_s": 104748,
+    "reserve_left_after_md_gpu_s": 83404,
+    "per_job_hours": 2.91
+  },
+  "reason": "Tier A at 40 ns costs 404,714 GPU-seconds, which is 1.76x the ENTIRE 230,400 GPU-second cap and 2.15x what remains. It is unaffordable, not merely over its planning allocation. AGENTS.md C.8 rule 1 directs that every duration be re-derived from this run's own measured ns/day, so trajectory length is the sanctioned parameter to change. Length was reduced rather than dropping states or poses, so that the Tier A design (3 interpolation positions + both endpoint rows, 2 poses each) is preserved intact.",
+  "what_was_NOT_changed": "state count, pose count, system definition (cubic box, 1.0 nm padding, TIP3P-FB, 0.15 M NaCl), minimisation to convergence, the stepwise equilibration protocol, and the stability metric and threshold pre-registered in configs/03_md_5_3.json.",
+  "walltime": {
+    "requested": "04:00:00",
+    "ladder_rung": "2 h -> 4 h, one rung, per AGENTS.md 6.3",
+    "justifying_clean_resume": "job 11348142 hit TIMEOUT under the signal trap and job 11348256 resumed from its checkpoint with a matching state hash and a continuing step counter (C.9)",
+    "shutdown_margin": "self-imposed in-loop deadline (--deadline_s) plus #SBATCH --signal=B:USR1@300"
+  },
+  "KNOWN_LIMITATION_TO_STATE_IN_THE_REPORT": "10 ns is short for assessing antibody-antigen binding-mode retention. The pre-registered metric averages over the final 50% of the trajectory, which here is the last 5 ns. A pose called STABLE over 10 ns has only been shown not to have departed within 10 ns; it is not evidence of long-timescale stability, and no binding claim is made from it (C.14).",
+  "tier_B": "not run: C.8 requires a separate allocation request for Tier B (~290 GPU-h) and none was made. The unallocated headroom under the cap is explicitly not authorised for Tier B (C.10)."
+}

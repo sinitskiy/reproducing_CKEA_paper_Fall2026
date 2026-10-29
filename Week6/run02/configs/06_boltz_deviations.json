@@ -1,0 +1,34 @@
+{
+  "section": "AGENTS.md 5.2 / C.7 - disclosed deviations and the failure chain behind them",
+  "tool": "Boltz-2 version 2.2.1",
+  "failure_chain": [
+    {"job": 11364183, "gpu_seconds": 35, "error": "No module named boltz.__main__",
+     "fix": "use the `boltz` console entry point, not `python -m boltz`"},
+    {"job": 11374840, "gpu_seconds": 3758,
+     "error": "RuntimeError: The NVIDIA driver on your system is too old (found version 12080)",
+     "cause": "`pip install boltz` resolved torch 2.14.1+cu130; Explorer GPU nodes run a CUDA 12.8 driver",
+     "fix": "job 11378999 reinstalled torch from the cu128 wheel index -> torch 2.11.0+cu128",
+     "process_note": "This cost 3,758 GPU-seconds because all 22 inputs were retried twice and each attempt loaded the model before failing. A single-input smoke test, which AGENTS.md B.5 already prescribes for GPU work, would have caught it in about two minutes. Recorded as an avoidable cost of this run."},
+    {"job": 11390292, "gpu_seconds": 0,
+     "error": "boltz 2.2.1 requires numpy<2.0 but env carried numpy 2.4.6",
+     "fix": "pinned numpy 1.26.4"},
+    {"job": 11390351, "gpu_seconds": 126,
+     "error": "ModuleNotFoundError: No module named 'cuequivariance_torch' in boltz/model/layers/triangular_mult.py",
+     "fix": "two paths tried in parallel: install cuequivariance-torch (job 11390406, installed 0.13.0, import OK) AND disable the accelerated kernels with --no_kernels (job 11390417)"}
+  ],
+  "DISCLOSED_DEVIATION_kernels": {
+    "parameter": "Boltz-2 accelerated triangular-multiplication kernels",
+    "ORIGINAL": "enabled (Boltz-2 default)",
+    "CHANGED": "--no_kernels (disabled)",
+    "reason": "The --no_kernels path was verified end to end on a real input (job 11390417, rc=0, 13 s for an Fv prediction, producing both the mmCIF and the confidence JSON). cuequivariance-torch also installed cleanly, but its kernel path was never verified on a GPU node, so the proven path was chosen over the unverified faster one.",
+    "expected_effect": "Numerically equivalent model, slower per prediction. At 13 s per Fv prediction the whole 22-prediction batch is a few minutes, so no schedule cost."
+  },
+  "DISCLOSED_DEVIATION_gpu_type": {
+    "parameter": "--gres",
+    "ORIGINAL": "gpu:h200:1 (AGENTS.md B.2 ladder rung 1)",
+    "CHANGED": "gpu:a100:1 (rung 2)",
+    "reason": "The `gpu` partition had 171 pending jobs and estimated an ~13 h start for an H200; A100 started immediately. Applies to training, mitigation, Boltz and MD jobs alike.",
+    "precision_note": "All reported numbers are fp32 on A100 (compute capability 8.0). No bf16 or TF32 autocast was enabled anywhere."
+  },
+  "msa": "--use_msa_server (Boltz's documented MMseqs2 route), verified working in job 11390417"
+}

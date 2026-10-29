@@ -1,0 +1,40 @@
+[
+  {
+    "pdb_id": "5GGS",
+    "pd1_struct_asym_ids": [
+      "E",
+      "F"
+    ],
+    "rows": 246,
+    "ok": 218,
+    "mismatch": 2,
+    "no_uniprot_counterpart": 26,
+    "in_extracellular": 220,
+    "file": "data/pd1_residue_map_5GGS.csv"
+  },
+  {
+    "pdb_id": "5JXE",
+    "pd1_struct_asym_ids": [
+      "A",
+      "B"
+    ],
+    "rows": 228,
+    "ok": 204,
+    "mismatch": 2,
+    "no_uniprot_counterpart": 22,
+    "in_extracellular": 206,
+    "file": "data/pd1_residue_map_5JXE.csv"
+  },
+  {
+    "pdb_id": "5WT9",
+    "pd1_struct_asym_ids": [
+      "C"
+    ],
+    "rows": 173,
+    "ok": 160,
+    "mismatch": 0,
+    "no_uniprot_counterpart": 13,
+    "in_extracellular": 136,
+    "file": "data/pd1_residue_map_5WT9.csv"
+  }
+]

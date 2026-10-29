@@ -1,0 +1,13 @@
+{
+  "question": "AGENTS.md C.14 question 4 - how does position along the latent path relate to the candidates' structure and pose (latent proximity versus binding orientation)?",
+  "WRITTEN_BEFORE_ANY_CANDIDATE_OR_STRUCTURE_EXISTED": true,
+  "note": "Written while the training job was still in its first epochs, i.e. before any candidate was decoded and before any structure was predicted. C.14 says the metric must be defined in configs before computing it.",
+  "metric_definition": {
+    "latent_axis": "d_lat(c) = ||z_c - z_nivo||_2 / ||z_pembro - z_nivo||_2. For the linear path this equals the fractional position t exactly, which is the point: it gives a common axis for both the linear and the spherical sets, where slerp positions are NOT equal to t.",
+    "structure_axis": "d_str(c) = backbone RMSD (N, CA, C, O) in Angstrom between the Fv-only predicted structure of candidate c and the Fv-only predicted structure of the ctrl_0.0 (decoded nivolumab) reference, computed after least-squares superposition on the Fv backbone. Computed with MDTraj.",
+    "pose_axis": "d_pose(c) = the angle in degrees between the Fv->PD-1 approach vectors, defined as follows. For each Fv+PD-1(ECD) complex prediction, superpose on the PD-1 ECD backbone only; the approach vector is (centroid of Fv backbone) - (centroid of PD-1 ECD backbone). d_pose(c) is the angle between candidate c's approach vector and ctrl_0.0's. This measures change in binding ORIENTATION with the antigen held fixed.",
+    "relationship_reported": "Spearman rank correlation of d_lat against d_str, and of d_lat against d_pose, across the interior linear candidates plus the two decoded controls, with n and the p-value. Spearman (not Pearson) because no linear relationship is assumed."
+  },
+  "declared_in_advance": true,
+  "fallback": "If structures or complexes are missing for enough candidates that n < 5, the correlation is reported as '-' 'not completed: fewer than 5 structures available', per AGENTS.md 6.1."
+}

@@ -1,0 +1,12 @@
+{
+  "experiment": "cvae_mitigation_vl_weight",
+  "section": "AGENTS.md C.3a - the one documented mitigation attempt the gate requires",
+  "why_this_lever": "The investigation (results/model/c3a_investigation.json) shows the light chain is NOT frozen: VL latent sensitivity 0.3444 is slightly HIGHER than VH 0.334, and the linear path yields 10 distinct VL. The gate fires only on its second condition - VL identity to pembrolizumab never exceeds VL identity to nivolumab. The bottleneck is therefore VL RECONSTRUCTION FIDELITY at the pembrolizumab end (ctrl_1.0 reaches only 75.68% VL identity to pembrolizumab while scoring 83.18% to nivolumab), not VL plasticity. C.3a names a per-chain loss weight as an acceptable lever, so the per-chain weighting is REVERSED to put the pressure on VL.",
+  "ORIGINAL_values": {"w_vh": 2.0, "w_vl": 1.0},
+  "CHANGED_values": {"w_vh": 1.0, "w_vl": 3.0},
+  "everything_else_identical_to": "configs/01_cvae_main.json",
+  "seed": 20251023,
+  "tag": "mitig",
+  "success_criterion_declared_now": "the gate's condition 2 clears, i.e. at least one position on the linear path has VL identity to pembrolizumab greater than VL identity to nivolumab",
+  "disposition": "This is an investigation of the gate, not a replacement for the pre-registered candidate set. The primary candidate set stays the one produced by configs/01_cvae_main.json. The mitigation outcome is reported either way, per AGENTS.md 6.1."
+}

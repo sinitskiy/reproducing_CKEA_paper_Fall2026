@@ -1,0 +1,30 @@
+{
+  "experiment": "binding_pose_stability",
+  "section": "AGENTS.md 5.3 + C.8",
+  "WRITTEN_BEFORE_ANY_5_1_OR_5_2_RESULT_EXISTED": true,
+  "note": "This file is written while the training job is still PENDING, i.e. before any candidate exists and before any developability or structure result exists. That is what makes the state selection and the stability threshold below pre-registered rather than post-hoc.",
+  "tier": "Tier A (the only tier the 64 GPU-hour cap admits; Tier B needs ~290 GPU-h and a separate allocation, which has not been requested - C.8)",
+  "tool": "OpenMM, conda-forge, with cuda-version=12.8 pinned (AGENTS.md B.3)",
+  "not_used": ["NAMD (registration-walled, AGENTS.md 5.3)"],
+  "states_selected_how": "The 3 interpolation positions are 0.3, 0.5 and 0.7: the evenly spaced interior triple that is maximally spread along the linear path and symmetric about the midpoint. Chosen on geometry of the path alone, fixed in this file before any candidate was generated or scored.",
+  "states": ["cand_lin_0.30", "cand_lin_0.50", "cand_lin_0.70", "nivo_true", "pembro_true"],
+  "poses_per_state": 2,
+  "pose_definition": "pose 1 = the Boltz-2 Fv+PD-1(ECD) complex prediction; pose 2 = a second, independently seeded Boltz-2 prediction of the same complex (different --seed). Which one each trajectory used is recorded per run.",
+  "length_ns_per_trajectory": 40,
+  "length_basis": "to be RE-DERIVED from this run's own measured ns/day benchmark before any production run (C.8 rule 1). The 400 ns/day figure in the group notes is an assumption borrowed from a water box and is NOT used.",
+  "minimisation": "OpenMM LocalEnergyMinimizer with tolerance=10 kJ/mol/nm and maxIterations=0 (= no cap, run to convergence). AGENTS.md 5.3 forbids a fixed iteration cap; if a cap is ever applied it is recorded here and in the report.",
+  "equilibration": "stepwise: (1) NVT 100 ps at 300 K with 1000 kJ/mol/nm2 restraints on all protein heavy atoms, (2) NPT 100 ps at 300 K / 1 bar with restraints relaxed to 100, (3) NPT 100 ps unrestrained",
+  "system": {"forcefield": "amber14-all.xml + amber14/tip3pfb.xml", "water": "TIP3P-FB",
+             "box": "cubic, 1.0 nm padding", "ions": "0.15 M NaCl, neutralised",
+             "nonbonded": "PME, 1.0 nm cutoff", "constraints": "HBonds",
+             "timestep_fs": 2, "thermostat": "LangevinMiddleIntegrator, 1/ps, 300 K",
+             "barostat": "MonteCarloBarostat 1 bar, 300 K, every 25 steps"},
+  "STABILITY_METRIC_DECLARED_IN_ADVANCE": {
+    "primary": "backbone (N, CA, C, O) RMSD of the antibody Fv after least-squares alignment on the PD-1 ECD backbone, as a function of time",
+    "threshold": "a pose is called STABLE if the Fv backbone RMSD over the final 50% of the trajectory has a mean <= 5.0 A and the linear drift over that window is <= 1.0 A; otherwise UNSTABLE. 5.0 A is the conventional cut-off for 'the binding mode is retained' at this system size.",
+    "secondary": "interface heavy-atom contact count (any Fv heavy atom within 4.5 A of any PD-1 heavy atom), reported as mean over the final 50% of the trajectory and as a fraction of the t=0 value",
+    "no_binding_claim": "AGENTS.md C.14 - no claim of PD-1 binding is made from computed stability alone"
+  },
+  "checkpointing": "OpenMM state checkpoint written every 15 minutes of wall time and at exit; each trajectory is a chain of 2 h jobs on the `gpu` partition (gpu-short's 2 h and the possible 30 min QOS cap make it unsuitable - C.8 rule 6)",
+  "disk": "/scratch free space and trajectory size recorded before each production run; results copied off /scratch (monthly purge)"
+}

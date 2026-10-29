@@ -1,0 +1,26 @@
+{
+  "generated_by": "scripts/21_env_attestation.py",
+  "generated_utc": "2026-10-27T03:22:53.747693+00:00",
+  "laptop": {
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "python": "3.10.12",
+    "torch": "2.6.0",
+    "numpy": "2.1.3",
+    "mdtraj": "1.10.3",
+    "scipy": "1.15.3",
+    "openmm": "8.6.1",
+    "Bio": "1.88"
+  },
+  "cluster": {
+    "host": "login.explorer.northeastern.edu (NEU Explorer, Slurm)",
+    "gpu_models_actually_used": "22 NVIDIA \n     27 NVIDIA A100-SXM4-80GB",
+    "gpu_alloc_tres": "70 gres/gpu=1",
+    "train_env_python": "Python 3.11.17",
+    "train_env_packages": "biopython                1.88\nnumpy                    2.4.6\ntorch                    2.6.0+cu126",
+    "train_env_attestation_written_on_compute_node": "{\n  \"python\": \"3.11.17 (main, Oct 13 2026, 16:45:47) [GCC 15.3.0]\",\n  \"platform\": \"Linux-5.14.0-362.13.1.el9_3.x86_64-x86_64-with-glibc2.34\",\n  \"torch\": \"2.6.0+cu126\",\n  \"torch_cuda_build\": \"12.6\",\n  \"numpy\": \"2.4.6\",\n  \"biopython\": \"1.88\",\n  \"cuda_available_on_this_node\": false\n}",
+    "boltz_env_packages": "boltz                         2.2.1\ncuequivariance                0.13.0\ncuequivariance-ops-cu12       0.13.0\ncuequivariance-ops-torch-cu12 0.13.0\ncuequivariance-torch          0.13.0\nnumpy                         1.26.4\npytorch-lightning             2.5.0\ntorch                         2.11.0+cu128\ntorchaudio                    2.11.0+cu128\ntorchmetrics                  1.9.0\ntorchvision                   0.26.0+cu128",
+    "openmm_env_packages": "",
+    "openmm_cuda_pin": "/scratch/anjal.m/envs/openmm/conda-meta/cuda-version-12.8-h5d125a7_3.json"
+  },
+  "precision_note": "All GPU work ran on NVIDIA A100 (compute capability 8.0); the exact board model per job is in gpu_models_actually_used above, read from the nvidia-smi line each job printed. fp32/tf32 throughout; no bf16. Boltz-2 ran with --no_kernels (cuequivariance kernels disabled); see configs/06_boltz_deviations.json. Precision as run is recorded per job in logs/telemetry_*.csv and the job logs."
+}

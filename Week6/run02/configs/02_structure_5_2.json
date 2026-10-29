@@ -1,0 +1,23 @@
+{
+  "experiment": "structural_plausibility",
+  "section": "AGENTS.md 5.2 + C.7",
+  "tool": "Boltz-2 (pip install boltz)",
+  "not_used": ["AlphaFold3", "OpenFold", "Chai-1", "ESMFold web API"],
+  "predictions_per_system": {
+    "fv": "VH + VL as TWO chains in ONE prediction (C.7)",
+    "complex": "Fv (2 chains) + PD-1 extracellular domain Q15116 25-170 (1 chain) for 5.3"
+  },
+  "systems": "the 4 C.4 reference rows (nivo_true, pembro_true, ctrl_0.0, ctrl_1.0) FIRST, then the 9 interior LINEAR candidates",
+  "msa": "--use_msa_server (Boltz's documented MSA route). If it fails twice, single-sequence mode is used and recorded as a disclosed deviation.",
+  "retry_policy": "a failed fold is retried once, then recorded as 'not completed' with the exact error (C.7)",
+  "well_formedness_thresholds_CHOSEN_BEFORE_SEEING_RESULTS": {
+    "expected_chain_count": {"fv": 2, "complex": 3},
+    "chain_break": "any consecutive Ca-Ca distance > 4.2 A within a chain (ideal peptide Ca-Ca = 3.8 A)",
+    "clash": "any heavy-atom pair < 2.0 A between residues separated by >= 2 in sequence or on different chains",
+    "plddt_confident": ">= 70 mean pLDDT",
+    "plddt_low": "< 50 mean pLDDT",
+    "iptm_acceptable_interface": ">= 0.6 (complex predictions only)"
+  },
+  "precision": "to be read from the job log; H200, compute capability 9.0",
+  "partition": "gpu", "gres": "gpu:h200:1", "walltime_rung": "2 h"
+}

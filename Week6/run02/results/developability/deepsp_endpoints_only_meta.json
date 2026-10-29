@@ -1,0 +1,161 @@
+{
+  "method": "DeepSP (Kalejaye et al., CSBJ 23:2220-2229, 2024)",
+  "code": "data/tools/DeepSP-main (GitHub Lailabcode/DeepSP)",
+  "numbering_backend": "ANARCII (DeepSP README-sanctioned replacement for ANARCI)",
+  "input_required": "sequence only (paired VH + VL)",
+  "criterion": "approved-drug reference interval: [min,max] over nivo_true and pembro_true per descriptor, widened by 25% of width each side; declared before scoring; this run's own criterion, not a DeepSP published threshold (DeepSP publishes none)",
+  "reference_intervals": {
+    "SAP_pos_CDRH1": [
+      2.049966335296631,
+      3.452315330505371
+    ],
+    "SAP_pos_CDRH2": [
+      -0.6850735992193222,
+      5.576263949275017
+    ],
+    "SAP_pos_CDRH3": [
+      0.1750103235244751,
+      13.602230906486511
+    ],
+    "SAP_pos_CDRL1": [
+      1.4888091683387756,
+      6.564765632152557
+    ],
+    "SAP_pos_CDRL2": [
+      -1.3713377267122269,
+      10.603060498833656
+    ],
+    "SAP_pos_CDRL3": [
+      5.072075128555298,
+      7.674113988876343
+    ],
+    "SAP_pos_CDR": [
+      14.46725606918335,
+      40.324223041534424
+    ],
+    "SAP_pos_Hv": [
+      45.64068412780762,
+      48.196115493774414
+    ],
+    "SAP_pos_Lv": [
+      35.10746192932129,
+      56.892995834350586
+    ],
+    "SAP_pos_Fv": [
+      82.60240364074707,
+      101.87950706481934
+    ],
+    "SCM_neg_CDRH1": [
+      25.08797788619995,
+      44.139681339263916
+    ],
+    "SCM_neg_CDRH2": [
+      3.0429792404174805,
+      28.14816379547119
+    ],
+    "SCM_neg_CDRH3": [
+      62.68516159057617,
+      125.0460090637207
+    ],
+    "SCM_neg_CDRL1": [
+      30.62358283996582,
+      101.19095420837402
+    ],
+    "SCM_neg_CDRL2": [
+      32.14657688140869,
+      33.802096366882324
+    ],
+    "SCM_neg_CDRL3": [
+      62.74353790283203,
+      83.0452651977539
+    ],
+    "SCM_neg_CDR": [
+      323.8513412475586,
+      341.39856719970703
+    ],
+    "SCM_neg_Hv": [
+      385.8316116333008,
+      474.6717758178711
+    ],
+    "SCM_neg_Lv": [
+      402.65723419189453,
+      501.7987289428711
+    ],
+    "SCM_neg_Fv": [
+      877.9055023193359,
+      900.2514190673828
+    ],
+    "SCM_pos_CDRH1": [
+      14.251577854156494,
+      50.8801531791687
+    ],
+    "SCM_pos_CDRH2": [
+      28.25535297393799,
+      44.931769371032715
+    ],
+    "SCM_pos_CDRH3": [
+      4.223053216934204,
+      61.86385798454285
+    ],
+    "SCM_pos_CDRL1": [
+      -5.520660400390625,
+      146.78028869628906
+    ],
+    "SCM_pos_CDRL2": [
+      27.75193214416504,
+      60.257558822631836
+    ],
+    "SCM_pos_CDRL3": [
+      53.051812171936035,
+      61.13030529022217
+    ],
+    "SCM_pos_CDR": [
+      178.0406494140625,
+      378.89398193359375
+    ],
+    "SCM_pos_Hv": [
+      1023.8565979003906,
+      1218.5216979980469
+    ],
+    "SCM_pos_Lv": [
+      1019.2176208496094,
+      1090.8083801269531
+    ],
+    "SCM_pos_Fv": [
+      2034.60009765625,
+      2282.37109375
+    ]
+  },
+  "run_utc": "2026-10-24T18:25:20.665000+00:00",
+  "script": "scripts/10_deepsp_developability.py",
+  "per_sequence_numbering_diagnostics": {
+    "nivo_true": {
+      "heavy": {
+        "chain_type": "H",
+        "positions_outside_deepsp_layout": [],
+        "numbered": true
+      },
+      "light": {
+        "chain_type": "K",
+        "positions_outside_deepsp_layout": [],
+        "numbered": true
+      },
+      "aligned_len": 272,
+      "status": "ok"
+    },
+    "pembro_true": {
+      "heavy": {
+        "chain_type": "H",
+        "positions_outside_deepsp_layout": [],
+        "numbered": true
+      },
+      "light": {
+        "chain_type": "K",
+        "positions_outside_deepsp_layout": [],
+        "numbered": true
+      },
+      "aligned_len": 272,
+      "status": "ok"
+    }
+  }
+}

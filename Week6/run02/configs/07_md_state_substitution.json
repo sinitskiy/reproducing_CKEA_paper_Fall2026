@@ -1,0 +1,12 @@
+{
+  "experiment": "binding_pose_stability_state_substitution",
+  "section": "AGENTS.md 5.3 + C.8, amending configs/03_md_5_3.json",
+  "written": "2026-10-26, after candidate generation and before any MD job was submitted",
+  "disclosed_deviation_under": "AGENTS.md 6.1",
+  "original_states": ["cand_lin_0.30", "cand_lin_0.50", "cand_lin_0.70", "nivo_true", "pembro_true"],
+  "changed_states":  ["cand_lin_0.20", "cand_lin_0.50", "cand_lin_0.80", "nivo_true", "pembro_true"],
+  "reason": "cand_lin_0.70 decoded INVALID (results/candidates/candidates.json, results/candidates/candidates_summary.csv). AGENTS.md 5 evaluates only candidates with decode status = valid, so the pre-registered triple {0.30, 0.50, 0.70} cannot be run as written. cand_lin_0.40 is also invalid.",
+  "substitution_rule_stated_before_applying": "configs/03_md_5_3.json selected the triple on path geometry alone: the evenly spaced interior triple maximally spread about the midpoint. That rule is preserved by taking the widest VALID evenly-spaced symmetric interior triple, which is {0.20, 0.50, 0.80}. The two candidates equidistant from the lost 0.70 (0.60 and 0.80) were not chosen by inspecting any 5.1 or 5.2 result; the symmetric-triple rule picks 0.80 without reference to scores.",
+  "valid_interior_linear_positions": [0.10, 0.20, 0.30, 0.50, 0.60, 0.80, 0.90],
+  "unchanged": "poses per state (2), trajectory length basis (re-derived from this run's own ns/day benchmark), minimisation to convergence, equilibration protocol, and the stability metric and threshold declared in configs/03_md_5_3.json. None of those are altered here."
+}

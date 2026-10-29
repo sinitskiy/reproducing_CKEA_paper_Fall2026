@@ -1,0 +1,11 @@
+target            0 QVQLVQSGAEVKKPGASVKVSCKASGYTFTSYYMHWVRQAPGQGLEWMGRINPNGGSTTY
+                  0 ||||||||.|||||||||||||||||||||.|||.||||||||||||||.|||..|.|..
+query             0 QVQLVQSGVEVKKPGASVKVSCKASGYTFTNYYMYWVRQAPGQGLEWMGGINPSNGGTNF
+
+target           60 AQKFQGRVTMTRDTSTSTVYMELSSLRSDDTAVYYCAR-----DGGGGYYDYWGQGQGTT
+                 60 ..||..|||.|.|.||.|.||||.||..||||||||||-----|.|---.|||--|||||
+query            60 NEKFKNRVTLTTDSSTTTAYMELKSLQFDDTAVYYCARRDYRFDMG---FDYW--GQGTT
+
+target          115 VTV-S 119
+                120 |||-| 125
+query           115 VTVSS 120

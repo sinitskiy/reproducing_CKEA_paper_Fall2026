@@ -1,0 +1,2 @@
+nivolumab: TheraSAbDab VH 113aa prefix-of-KEGG-H=True; VL 107aa prefix-of-KEGG-L=True; target=PDCD1/CD279/PD1
+pembrolizumab: TheraSAbDab VH 120aa prefix-of-KEGG-H=True; VL 111aa prefix-of-KEGG-L=True; target=PDCD1/CD279/PD1

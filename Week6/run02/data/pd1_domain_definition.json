@@ -1,0 +1,23 @@
+{
+  "accession": "Q15116",
+  "length": 288,
+  "extracellular_domain": {
+    "start": 25,
+    "end": 170,
+    "source": "UniProt feature 'Topological domain' description 'Extracellular'",
+    "file": "data/raw/uniprot_Q15116.json"
+  },
+  "signal_peptide": [
+    1,
+    24
+  ],
+  "transmembrane": [
+    171,
+    191
+  ],
+  "cytoplasmic": [
+    192,
+    288
+  ],
+  "ecd_sequence": "LDSPDRPWNPPTFSPALLVVTEGDNATFTCSFSNTSESFVLNWYRMSPSNQTDKLAAFPEDRSQPGQDCRFRVTQLPNGRDFHMSVVRARRNDSGTYLCGAISLAPKAQIKESLRAELRVTERRAEVPTAHPSPSPRPAGQFQTLV"
+}

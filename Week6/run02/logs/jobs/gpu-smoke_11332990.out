@@ -1,0 +1,64 @@
+===== ALLOCATION =====
+job:       11332990 on d4053
+partition: gpu
+gres:      unset   CUDA_VISIBLE_DEVICES=0
+started:   2026-10-23T16:31:37-04:00
+
+===== NVIDIA-SMI =====
+Fri Oct 23 16:31:37 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.86.15              Driver Version: 570.86.15      CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:9B:00.0 Off |                    0 |
+| N/A   50C    P0             83W /  700W |       1MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+--- machine-readable ---
+name, memory.total [MiB], driver_version, compute_cap
+NVIDIA H200, 143771 MiB, 570.86.15, 9.0
+telemetry -> /home/anjal.m/hpcjobs/logs/telemetry_11332990.csv (sampler pid 641390, 2s cadence)
+
+===== COMPUTE-NODE EGRESS =====
+  https://huggingface.co -> 200
+  https://github.com -> 200
+  https://pypi.org -> 200
+
+===== STORAGE VISIBLE FROM THE COMPUTE NODE =====
+/home/anjal.m  vast1-mghpcc-eth.neu.edu:/discovery/home  255T  151T  105T  59% /home
+/scratch       vast1-mghpcc-eth.neu.edu:/discovery/scratch  1.5P  1.3P  293T  81% /scratch
+/tmp           /dev/nvme0n1p11  298G  2.2G  296G   1% /tmp
+/dev/shm       tmpfs           756G  5.1M  756G   1% /dev/shm
+
+===== PROGRESS =====
+PROGRESS step=1/5 t=0s
+PROGRESS step=2/5 t=3s
+PROGRESS step=3/5 t=6s
+PROGRESS step=4/5 t=9s
+PROGRESS step=5/5 t=12s
+
+===== PYTORCH 4096x4096 MATMUL =====
+  PYTORCH: NOT IMPORTABLE in this environment -> No module named 'torch'
+  PYTORCH: skipping matmul benchmark (no fallback attempted)
+
+===== TELEMETRY SUMMARY =====
+rows: 9
+timestamp,gpu_idx,util_gpu_pct,util_mem_pct,mem_used_mib,mem_total_mib,temp_c,power_w
+2026-10-23T16:31:37-04:00,0, 0, 0, 1, 143771, 50, 83.93
+2026-10-23T16:31:39-04:00,0, 0, 0, 1, 143771, 50, 83.82
+2026-10-23T16:31:41-04:00,0, 0, 0, 1, 143771, 50, 83.68
+2026-10-23T16:31:43-04:00,0, 0, 0, 1, 143771, 50, 83.66
+
+finished: 2026-10-23T16:31:52-04:00  elapsed=15s
+===== SMOKE TEST COMPLETE =====

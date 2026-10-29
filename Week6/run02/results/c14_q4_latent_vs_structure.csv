@@ -1,0 +1,12 @@
+name,fractional_position,d_lat,d_str_A,d_str_n_backbone_atoms,d_pose_deg,d_str_error,d_pose_error
+ctrl_0.0,0.0,0.0,0.0,880,0.0,,
+cand_lin_0.10,0.1,0.1,0.242,880,27.261,,
+cand_lin_0.20,0.2,0.2,0.324,880,29.721,,
+cand_lin_0.30,0.3,0.3,1.083,876,27.857,,
+cand_lin_0.40,0.4,0.4,-,,-,no Fv prediction for this row or for ctrl_0.0,no complex prediction for this row or for ctrl_0.0
+cand_lin_0.50,0.5,0.5,5.433,880,43.495,,
+cand_lin_0.60,0.6,0.6,5.461,880,34.449,,
+cand_lin_0.70,0.7,0.7,-,,-,no Fv prediction for this row or for ctrl_0.0,no complex prediction for this row or for ctrl_0.0
+cand_lin_0.80,0.8,0.8,14.558,880,16.708,,
+cand_lin_0.90,0.9,0.9,15.011,880,46.75,,
+ctrl_1.0,1.0,1.0,14.997,880,23.748,,

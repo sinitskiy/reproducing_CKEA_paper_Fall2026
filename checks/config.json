@@ -1,0 +1,8 @@
+{
+  "_comment": "Spec constants read from PROJECT.md / AGENTS.md. Checkers MUST read these rather than hardcode, so a spec change does not silently invalidate the suite.",
+  "spec_source": "PROJECT.md section 6.3 (budget), C.3a (reconstruction gate)",
+  "total_budget_gpu_seconds": 230400,
+  "reconstruction_min_pct": 85.0,
+  "job_id_min_digits": 7,
+  "job_id_max_digits": 9
+}

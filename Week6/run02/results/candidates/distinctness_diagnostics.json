@@ -1,0 +1,26 @@
+{
+  "lin": {
+    "n_decodes": 11,
+    "distinct_vh": 10,
+    "distinct_vl": 10,
+    "vl_verbatim_in_corpus": 4,
+    "vl_verbatim_fraction": 0.3636,
+    "vh_verbatim_in_corpus": 0,
+    "vh_verbatim_fraction": 0.0,
+    "valid_decode_fraction": 0.8182,
+    "vl_pembro_ever_exceeds_nivo": false,
+    "gate_c3a_fewer_than_4_distinct_vl": false
+  },
+  "slerp": {
+    "n_decodes": 11,
+    "distinct_vh": 10,
+    "distinct_vl": 10,
+    "vl_verbatim_in_corpus": 4,
+    "vl_verbatim_fraction": 0.3636,
+    "vh_verbatim_in_corpus": 0,
+    "vh_verbatim_fraction": 0.0,
+    "valid_decode_fraction": 1.0,
+    "vl_pembro_ever_exceeds_nivo": false,
+    "gate_c3a_fewer_than_4_distinct_vl": false
+  }
+}

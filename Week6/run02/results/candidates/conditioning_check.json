@@ -1,0 +1,32 @@
+{
+  "section": "AGENTS.md 4.3.4 / 4.6",
+  "latent_position_on_linear_path": 0.5,
+  "checkpoint": "ckpt_main.pt",
+  "state_hash": "e033865ded66a45f",
+  "low_target": {
+    "target_score": 0.87,
+    "vh": "QVQLVESGGGVVQPGRSLRLSCAASGFTFRNYGMHWVRQAPGKGLEWVALIWYDGSNKFYADSVKGRFTISRDNSNNTLYLQMNSLRAEDTAVYYCAKRDYDERWGQGTQVTVSS",
+    "vl": "EIVLTQSPATLSLSPGERATLSCRASQSVNNHLAWYQQKPGQAPRLLIYDASTRATGIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQYNNWFTFGPGTKVDIK",
+    "vh_len": 115,
+    "vl_len": 106,
+    "realised_sls": 0.917619,
+    "bad_tokens_vh": 0,
+    "bad_tokens_vl": 0
+  },
+  "high_target": {
+    "target_score": 0.99,
+    "vh": "QVQLQESGPGLVKPSQTLSLTCTVSGGSISTGYYYWSWIRQHPGLGLEWIGYISGSGSTYYNPSLKSRVSISLDTSKNQFSLKLSSVTAAAVAVYYCVRDYDERKGQGTLVTVVSV",
+    "vl": "EIVLTQSPATLSLSPGERATLSCRASQSVSSYLAWYQQKPGQAPRLLIYDASNRATGIPARFSGSGSGTDFTLTISSLEPEDFAVYYCQQRSNWPTFGGGPKVDIK",
+    "vh_len": 116,
+    "vl_len": 106,
+    "realised_sls": 0.984358,
+    "bad_tokens_vh": 0,
+    "bad_tokens_vl": 0
+  },
+  "outputs_identical_vh": false,
+  "outputs_identical_vl": false,
+  "residue_differences_vh": 79,
+  "residue_differences_vl": 9,
+  "conditioning_has_an_effect": true,
+  "differs_in_expected_direction_realised_sls_higher_at_higher_target": true
+}

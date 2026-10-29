@@ -1,0 +1,43 @@
+11332990 smoke_001 B.5 smoke test
+11347992 env_build B.3 conda env on CPU partition
+11348031 c9_timeout_test C.9 deliberate timeout
+11348075 train_main_001 4.4 CVAE training rung1
+11348142 c9_timeout_test_v2 C.9 kill test (clean ckpt @step137)
+11348256 c9_resume_test C.9 resume
+11348284 boltz_env 5.2 boltz env CPU
+11348249 c9_resume_test DUPLICATE (sbatch reported 'Unexpected message received' but the job WAS created); cancelled
+11348411 openmm_env 5.3 openmm env CPU
+11348648 train_main_a100 4.4 CVAE training (A100, rung 2 of GPU-type ladder)
+11348612 openmm_env_v2 5.3 openmm env CPU retry
+11348899 boltz_weights 5.2 weight prefetch CPU
+11352045 train_main_a100_002 4.4 training continuation (resume from epoch 61)
+11354428 train_main_a100_003 4.4 training continuation (RNG fix)
+11358155 train_main_a100_004 4.4 training final chunk
+11364159 mitig_002 C.3a mitigation continuation
+11364183 boltz_001 5.2 structure prediction
+11374840 boltz_002 5.2 structure prediction (entry-point fix)
+11374849 mitig_003 C.3a mitigation final chunk
+11390351 boltz_smoke 5.2 single-input smoke
+11390406 boltz_env_fix3 5.2 cuequivariance install
+11390417 boltz_smoke_nokernels 5.2 no-kernels smoke
+11393207 boltz_003_seed1 5.2 full batch (--no_kernels)
+11393292 boltz_004_seed1 5.2 full batch (skip-guard fix)
+11398800 boltz_pose2_seed2 5.2 pose-2 complexes (seed 2, C.8)
+11398831 md_bench_001 5.3 throughput benchmark (C.8 rule 1)
+11398800 boltz_pose2 CANCELLED (defaulted to h200, ~177 pending in gpu partition)
+11398831 md_bench CANCELLED (same reason)
+11398952 boltz_pose2_seed2_a100 5.2/C.8 pose-2 complexes, seed 2
+11398978 md_bench_001_a100 5.3/C.8 rule 1 throughput benchmark
+11398962 md_bench DUPLICATE (the backgrounded submit had already created it before its 120s wrapper timeout); cancelled, 11398978 is the live one
+11399880 md_nivo_true__pose1 5.3 Tier A MD 10 ns
+11399898 md_nivo_true__pose2 5.3 Tier A MD 10 ns
+11399918 md_pembro_true__pose1 5.3 Tier A MD 10 ns
+11399931 md_pembro_true__pose2 5.3 Tier A MD 10 ns
+11401011 md_cand_lin_0.20__pose1 5.3 Tier A MD 10 ns (queued, QOSMaxJobsPerUserLimit = 4-running cap, benign)
+11401016 md_cand_lin_0.20__pose2 5.3 Tier A MD 10 ns (queued)
+11401017 md_cand_lin_0.50__pose1 5.3 Tier A MD 10 ns (queued)
+11401019 md_cand_lin_0.50__pose2 5.3 Tier A MD 10 ns (queued)
+11413070 md_cand_lin_0.20__pose1_r2 5.3 rebuild via mmCIF after HOH template failure
+11413092 md_nivo_true__pose2_r2 5.3 resume from 3.40 ns
+11413124 md_pembro_true__pose2_r2 5.3 resume from 3.30 ns
+11413161 md_cand_lin_0.20__pose2_r2 5.3 resume from 4.05 ns

@@ -1,0 +1,45 @@
+{
+  "section": "AGENTS.md 4.4 minimum evidence",
+  "checkpoint": "ckpt_main.pt",
+  "epoch": 149,
+  "best_val_loss": 97.6062,
+  "state_hash": "e033865ded66a45f",
+  "seed": 20251023,
+  "reconstruction": {
+    "n_held_out": 1000,
+    "note": "encode->decode, NO interpolation; deterministic (z = mu)",
+    "vh_per_residue_identity_mean_pct": 94.83,
+    "vl_per_residue_identity_mean_pct": 95.571,
+    "pair_per_residue_identity_mean_pct": 95.2,
+    "exact_pair_reconstructions": 117,
+    "vh_pass_bar_85pct_C3a": true
+  },
+  "endpoint_encoding": {
+    "l2_distance": 10.037871,
+    "cosine": 0.131312,
+    "norm_z_nivolumab": 7.997929,
+    "norm_z_pembrolizumab": 7.20611,
+    "distinct": true,
+    "encoding_deterministic_max_abs_diff_on_reencode": 0.0,
+    "sls_nivolumab": 0.938346,
+    "sls_pembrolizumab": 0.953497
+  },
+  "continuity_spot_check": {
+    "position": 0.5,
+    "target_conditioning_score": 0.943044,
+    "vh_length": 115,
+    "vl_length": 106,
+    "vh_identity_vs_nivolumab_quick": 80.0,
+    "vh_identity_vs_pembrolizumab_quick": 45.0,
+    "valid": true,
+    "reasons": [],
+    "equals_an_endpoint_verbatim": false
+  },
+  "gates": {
+    "reconstruction_vh_ge_85": true,
+    "endpoints_distinct": true,
+    "midpoint_valid": true,
+    "midpoint_is_not_an_endpoint_verbatim": true
+  },
+  "all_gates_passed": true
+}
