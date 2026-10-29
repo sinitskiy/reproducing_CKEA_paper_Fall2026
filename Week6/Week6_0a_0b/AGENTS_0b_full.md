@@ -639,3 +639,24 @@ The final report adds, in section 3: a table of **distinct VH / VL counts and co
 4. How does position along the latent path relate to the candidates' structure and pose (latent proximity versus binding orientation)? *The earlier notes name this question without defining a metric; define yours in `configs/` before computing it.*
 
 Each is answered with a number and the file it came from, or marked `-` "not completed: [reason]" per section 6.1. No claim of PD-1 binding is made from computed stability alone.
+
+## C.15 The report must be machine-checkable (adds to section 7, 6.1)
+
+Section 6.1 requires every number to name the file it came from. Run #1 stated its numbers with no file column, so traceability could not be checked without reading the prose — 8 of its numbers were reconcilable against a named file, against 27 for Run #2. From this run on, that is a format requirement, not a style preference:
+
+1. Every quantitative claim appears in a table with the columns `| quantity | value | file |`. The `file` cell holds one backticked path, relative to the run root. `same` is permitted to repeat the file named on the row above.
+2. **One file per number.** A claim whose value is spread across several files is split into several rows. Naming a file in the surrounding prose instead of in the column is not sufficient: prose that cites several files leaves the attribution ambiguous.
+3. A **derived count** (`14/22`, `10/11`) names the file it was counted from, and the script that counted it is retained in `scripts/`. A derived count cannot be confirmed by reading the file, so the script is the evidence.
+4. A number that could not be computed is `-` with "not completed: [reason]", per 6.1. It is never a narrative estimate.
+
+## C.16 Budget ledger invariants (adds to 6.3, 6.2)
+
+The ledger is the budget record, so it must reconcile against itself. Both Week 6 runs produced ledgers that did not: one carried a running total that skipped an uncosted job, the other jumped 37,226 GPU-seconds between consecutive rows. Before writing the final report, verify and state that:
+
+1. `running_total` on every row equals the previous row's `running_total` plus that row's `actual_gpu_seconds`. If a row cannot be costed yet, leave `running_total` **blank** rather than carrying forward a total that skips it.
+2. `actual_gpu_seconds` is a number or `-`. Never `pending`: a job that has not returned does not yet have a ledger row.
+3. `remaining` equals the declared cap minus `running_total`.
+4. `logs/job_ids.txt` lists **every** job submitted, one per line, as `<jobid> <name> <step>`. Every ID in it has a ledger row, and every job ID cited anywhere in the run tree — `run_log.md`, `configs/`, the report — appears in it.
+5. The final total is reconciled against `sacct` over the full job list, and the `sacct` export is saved under `results/`. Both totals are reported. If they disagree, `sacct` is ground truth per 6.1 and the ledger is corrected to match.
+
+These are arithmetic and set-membership properties: they are satisfied by doing the accounting correctly, and there is no way to satisfy them otherwise.

@@ -3,15 +3,21 @@
 Week 7, subtask 2. Two checkers so far, both driven by spec constants in
 `checks/config.json` rather than hardcoded literals.
 
+Everything here lives under `Week7/task2_automate_error_detection/` and is run
+against a finished run tree elsewhere in the repo; it is never copied into a run
+directory. Paths below are relative to this folder, and run trees are given
+relative to the repository root.
+
 | file | what it checks | spec clause |
 | --- | --- | --- |
-| `checks/reconcile_claims.py` | every numeric claim in a final report occurs in the file the report cites for it | PROJECT.md 6.1 |
-| `checks/check_ledger.py` | the GPU-second ledger is internally consistent, complete against the job list, and within the cap | PROJECT.md 6.3, 6.1 |
+| `checks/reconcile_claims.py` | every numeric claim in a final report occurs in the file the report cites for it | PROJECT.md 6.1; AGENTS_0b_full.md C.15 |
+| `checks/check_ledger.py` | the GPU-second ledger is internally consistent, complete against the job list, and within the cap | PROJECT.md 6.3, 6.1; AGENTS_0b_full.md C.16 |
 | `tests/test_checks.py` | 12 regression tests pinning known Week 6 defects | — |
 
 ```bash
-python3 checks/check_ledger.py Week6/run02 --json out.json
-python3 checks/reconcile_claims.py Week6/run02/results/final_report.md
+cd Week7/task2_automate_error_detection
+python3 checks/check_ledger.py ../../Week6/run02 --json out.json
+python3 checks/reconcile_claims.py ../../Week6/run02/results/final_report.md
 python3 tests/test_checks.py
 ```
 
@@ -98,6 +104,23 @@ verified — see the coverage table below.
 6. **Job-ID detection is range-filtered** to the span of known IDs, so 8-digit
    seeds such as `20251023` are not read as jobs. A job ID far outside the
    cluster's current numbering would be missed.
+
+## Fed back into the spec
+
+Two amendments were added to `Week6/Week6_0a_0b/AGENTS_0b_full.md` from these
+findings:
+
+- **C.15** requires every quantitative claim to sit in a `| quantity | value | file |`
+  table, one file per number, so §6.1 traceability is checkable without reading
+  prose. This is the fix for the run01/run02 coverage gap above.
+- **C.16** states the ledger invariants the checker tests — cumulative sum,
+  no `pending` costs, `logs/job_ids.txt` complete, reconciled against `sacct`.
+
+`check_ledger.py` is safe to hand to a run agent: its checks are arithmetic and
+set membership, satisfiable only by doing the accounting correctly.
+`reconcile_claims.py` is **not** — it measures whether a report is honest, so it
+stays operator-side and outside the run tree. C.15 states the format requirement
+without naming the checker.
 
 ## Not yet built
 

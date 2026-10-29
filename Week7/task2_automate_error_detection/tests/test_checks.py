@@ -24,9 +24,10 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUN01 = os.path.join(ROOT, "Week6", "run01")
-RUN02 = os.path.join(ROOT, "Week6", "run02")
+SUITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(SUITE))
+RUN01 = os.path.join(REPO, "Week6", "run01")
+RUN02 = os.path.join(REPO, "Week6", "run02")
 
 
 def run_checker(script, *args):
@@ -34,7 +35,7 @@ def run_checker(script, *args):
     fd, out = tempfile.mkstemp(suffix=".json")
     os.close(fd)
     try:
-        subprocess.run([sys.executable, "-I", os.path.join(ROOT, "checks", script),
+        subprocess.run([sys.executable, "-I", os.path.join(SUITE, "checks", script),
                         *args, "--json", out, "--quiet"],
                        capture_output=True, text=True, timeout=300)
         with open(out) as fh:
@@ -103,7 +104,7 @@ def test_run01_ledger_disagrees_with_sacct():
 
 def test_cap_comes_from_config_not_a_literal():
     """Raising the cap in config must silence the overrun, proving it is read."""
-    with open(os.path.join(ROOT, "checks", "config.json")) as fh:
+    with open(os.path.join(SUITE, "checks", "config.json")) as fh:
         cfg = json.load(fh)
     cfg["total_budget_gpu_seconds"] = 500000
     fd, tmp = tempfile.mkstemp(suffix=".json")
@@ -158,7 +159,7 @@ def test_no_false_positives_on_either_report():
 
 def test_identifier_numbers_are_not_claims():
     """'PD-1' and 'C.3a' must not be read as the numbers 1 and 3."""
-    sys.path.insert(0, os.path.join(ROOT, "checks"))
+    sys.path.insert(0, os.path.join(SUITE, "checks"))
     from reconcile_claims import claim_numbers
     assert claim_numbers("**94.83%** — clears the C.3a ≥85% bar") == \
         [n for n in claim_numbers("**94.83%**")], "annotation leaked into the claim"
