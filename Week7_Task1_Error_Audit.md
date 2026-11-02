@@ -1,8 +1,8 @@
-Week 7 — Task 1: Errors, hallucinations and scientific inconsistencies
+***Week 7 — Task 1: Errors, hallucinations and scientific inconsistencies***
 
-Auditor: Khushi Primary subjects: Week6/run01 and Week6/run02 — the two completed full-scope runs. Secondary: my own Week 6 skills-enabled run, which stopped at the C.3a gate. Documents audited: both results/final_report.md, both budget_ledger.md, Week6/Week6_0a_0b/AGENTS_0b_full.md (including C.15/C.16), and Week7/task2_automate_error_detection/CHECKS.md. Revision: v2, 2026-11-01. Supersedes v1 — S1 is withdrawn, three findings added.
+***Auditor:*** Khushi Primary subjects: Week6/run01 and Week6/run02 — the two completed full-scope runs. Secondary: my own Week 6 skills-enabled run, which stopped at the C.3a gate. Documents audited: both results/final_report.md, both budget_ledger.md, Week6/Week6_0a_0b/AGENTS_0b_full.md (including C.15/C.16), and Week7/task2_automate_error_detection/CHECKS.md. Revision: v2, 2026-11-01. Supersedes v1 — S1 is withdrawn, three findings added.
 
-How to read this
+***How to read this***
 CONFIRMED — I opened the evidence and the contradiction is in the files themselves.
 SUSPECTED — does not add up, but settling it needs a file I have not opened or an answer only the run's author has.
 INCOMPLETE — a stage that was never run. Not an error. §4.
