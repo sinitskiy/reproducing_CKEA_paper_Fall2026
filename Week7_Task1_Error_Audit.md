@@ -1,8 +1,8 @@
-***Week 7 — Task 1: Errors, hallucinations and scientific inconsistencies***
+Week 7 — Task 1: Errors, hallucinations and scientific inconsistencies
 
-***Auditor:*** Khushi Primary subjects: Week6/run01 and Week6/run02 — the two completed full-scope runs. Secondary: my own Week 6 skills-enabled run, which stopped at the C.3a gate. Documents audited: both results/final_report.md, both budget_ledger.md, Week6/Week6_0a_0b/AGENTS_0b_full.md (including C.15/C.16), and Week7/task2_automate_error_detection/CHECKS.md. Revision: v2, 2026-11-01. Supersedes v1 — S1 is withdrawn, three findings added.
+Auditor: Khushi Primary subjects: Week6/run01 and Week6/run02 — the two completed full-scope runs. Secondary: my own Week 6 skills-enabled run, which stopped at the C.3a gate. Documents audited: both results/final_report.md, both budget_ledger.md, Week6/Week6_0a_0b/AGENTS_0b_full.md (including C.15/C.16), and Week7/task2_automate_error_detection/CHECKS.md. Revision: v3, 2026-11-02 (HW8B). Supersedes v2. E1 was measured and is withdrawn; E5 is downgraded and S2 resolved, both by counting the structure directories. Confirmed errors go from 9 to 7.
 
-***How to read this***
+How to read this
 CONFIRMED — I opened the evidence and the contradiction is in the files themselves.
 SUSPECTED — does not add up, but settling it needs a file I have not opened or an answer only the run's author has.
 INCOMPLETE — a stage that was never run. Not an error. §4.
@@ -12,21 +12,30 @@ Scope. Anjal's subtask-2 checkers already catch ledger arithmetic, missing job r
 What I did and did not do. Every quoted figure below is copied from a committed file and the section is named so it can be checked. Where I computed something — the contact-retention percentages in E7, the arithmetic in §3 — the inputs are from the reports and the operation is stated, so the working can be repeated. Where I inferred a cause rather than reading one, I say so in the finding. I audited the two final reports, both budget ledgers, the spec and CHECKS.md; I did not open the candidate records, alignments, structure CSVs or either run_log.md line by line, so this audit covers what the runs report about themselves, not everything they produced.
 
 1. Confirmed errors
-E1 — run01 assumed two Boltz-2 seeds give the same binding mode; run02 measured that they do not
+E1 — WITHDRAWN after measurement. run01's two Boltz-2 seeds did converge.
 
-run01 ran MD with "2 poses per state (the Fv+PD-1 prediction and a second, independently seeded prediction)" (§3.6). It never tested whether the two seeds produced the same binding mode.
+This was my strongest finding in v2. I tested it and it is wrong. The record of that is below rather than deleted, because how a finding dies is worth as much as how it was made.
 
-run02 did test exactly this system. §4: two independently seeded Boltz-2 predictions of nivo_true__complex place the Fv on opposite faces of PD-1 — 74.712 Å backbone RMSD and 145.785° apart after superposing on the PD-1 ECD, against 10.166 Å / 12.349° for pembrolizumab (results/structures_pose2/pose_divergence.csv). run02's conclusion: "Boltz-2 has not converged on a nivolumab/PD-1 binding mode." run02 §7.7 adds that any pose-dependent conclusion for the nivolumab end, "including the MD that was planned from it, would have rested on an unconverged prediction."
+The suspicion. run01 ran MD with "2 poses per state (the Fv+PD-1 prediction and a second, independently seeded prediction)" (§3.6) and never tested that the two seeds found the same binding mode. run02 measured exactly this on its own predictions and got 74.712 Å backbone RMSD, 145.785° apart for nivo_true__complex, concluding "Boltz-2 has not converged on a nivolumab/PD-1 binding mode" (§4, §7.7). run01's circumstantial evidence fitted: nivolumab has the lowest complex ipTM of the four reference rows (0.726 against pembrolizumab's 0.913) and md_nivo_true_pose2 is the worst trajectory in the table.
 
-run01 made that MD. Its two md_nivo_true rows are therefore not two starting poses of one binding mode but, on run02's measurement, two different binding modes. run01's own data is consistent with this and it does not connect them: nivolumab has the lowest complex ipTM of the reference rows (0.726 against pembrolizumab's 0.913), and md_nivo_true_pose2 is the worst run in the table (10.36 Å mean, 18.73 Å max RMSD).
+What I did. Ran run02's own scripts/19_pose_divergence.py against run01's two structure directories. The script superposes on the PD-1 ECD backbone, then reports Fv backbone RMSD and the angle between the two Fv→PD-1 approach vectors. Only one change was needed: run01 wrote .pdb, run02 wrote .cif, so the glob was changed and nothing else. All five MD states ran; 584 PD-1 backbone atoms superposed in every case.
 
-Impact. Q1 compares candidates against "three of the four endpoint runs". Two of those four are the nivolumab poses. If one is the wrong binding mode, the endpoint baseline that Q1 measures candidates against is not what it is claimed to be.
+state	Fv backbone RMSD (Å)	approach-vector angle (°)
+cand_lin_0.30	7.044	4.727
+cand_lin_0.50	20.567	12.762
+cand_lin_0.70	28.450	9.794
+nivo_true	9.197	3.455
+pembro_true	7.365	10.249
 
-Affects scientific conclusions? Yes, if it transfers. Q1's conclusion ("no candidate is established as better") is unchanged either way, but its comparison set would not be what it is claimed to be, and the reason run01 offers for nivo_true_pose2 being an outlier — noise — would have a competing explanation it never considered.
+Result. run01's nivolumab seeds are 3.455° apart, against run02's 145.785° for the same system. They are the same binding mode. Not only is the suspicion dead, nivolumab is the best-converged of run01's five states by angle. run01's two nivolumab MD rows are two genuine poses of one mode, Q1's endpoint baseline stands, and md_nivo_true_pose2 being an outlier has no pose explanation — run01's own reading, that it is noise over a short window, survives.
 
-Caveat, stated plainly. run02 measured its own Boltz-2 predictions, not run01's. The two runs used different models and different Boltz settings — run01 single-sequence, run02 --use_msa_server — so I have not shown that run01's two nivolumab poses diverge. What I have shown is that this system does not converge across seeds under one setting, and that run01 assumed convergence without testing it. Confirming or killing this for run01 means measuring pose divergence between results/boltz_out/ and results/boltz_out_pose2/, which I have not done and which is request 4 below.
+Why the two runs disagree. They are not the same experiment. run01 ran Boltz-2 single-sequence; run02 ran it with --use_msa_server. The divergence run02 measured is real for run02 and says nothing about run01. I should have treated "run02 measured X on its own predictions" as weaker evidence about run01 than I did — which is why v2 labelled the consequence SUSPECTED, and why the measurement was the first gap listed.
 
-Label: CONFIRMED as an untested assumption. The consequence for run01's results is SUSPECTED until that measurement is made.
+One thing the measurement did turn up. cand_lin_0.70 has the largest Fv displacement of the five (28.450 Å) at a small angle (9.794°) — the Fv sits on the same face but a long way along it. cand_lin_0.50 is similar (20.567 Å, 12.762°). Neither report mentions this. With distinct_pose set at a 1.0 Å threshold, every pair passes and the spread is invisible, so nothing in the pipeline would have flagged it. Whether a 28 Å displacement is still "two poses of one mode" or something else is a question for whoever runs the next MD.
+
+Evidence: Week6/run01/results/pose_divergence_run01.csv (produced by this audit); Week6/run02/scripts/19_pose_divergence.py; Week6/run02/results/structures_pose2/pose_divergence.csv for run02's own figures.
+
+Label: WITHDRAWN — measured and refuted.
 
 E2 — The two runs report different sequence identities for the same two fixed drugs
 Source	VL identity, nivo vs pembro	VH identity, nivo vs pembro
@@ -69,15 +78,19 @@ Affects scientific conclusions? No, because the report excluded them. It would h
 
 Label: CONFIRMED
 
-E5 — run01's structure count contradicts itself: 31 vs 26
+E5 — DOWNGRADED. run01's "31 structures" is correct but has no stated basis.
 
-§2 per-stage table: "5.2 Structural check | completed | 31 structures, 0 failures". §3.6: "13/13 Fv and 13/13 complexes" (= 26). §3.7 Q2: "0 chain breaks in all 26 predictions". No file is cited for 31.
+§2's per-stage table says "5.2 Structural check | completed | 31 structures, 0 failures". §3.6 says "13/13 Fv and 13/13 complexes" (= 26) and §3.7 Q2 says "all 26 predictions".
 
-Impact. Low on the science, high on traceability. §6.1 requires every number to name its file; 31 names none. This is precisely the gap C.15 was written to close.
+I counted the directories. results/boltz_out/ holds 26: thirteen names — nine cand_lin_0.10 to 0.90, ctrl_0.0, ctrl_1.0, nivo_true, pembro_true — each with an _fv and a _complex. results/boltz_out_pose2/ holds 5: the second-seed complexes for the five states that went to MD. 26 + 5 = 31.
+
+So both numbers are right. §2 counts everything Boltz-2 produced; §3.6 counts what the structural check analysed, which excludes the pose-2 set. Neither section says so, and no file is cited for 31.
+
+Impact. This is a traceability defect, not a contradiction, and I had it as a contradiction in v2. §6.1 requires every number to name its file. A reader cannot get from 31 to 26 without listing directories, which is what it took me. Exactly the gap C.15 was written to close.
 
 Affects scientific conclusions? No.
 
-Label: CONFIRMED
+Label: DOWNGRADED from CONFIRMED error to a traceability defect — the figures reconcile.
 
 E6 — A stated "gain" in interface contacts is a loss
 
@@ -126,9 +139,9 @@ S1 — Why the two runs' corpora differ so much
 
 run01: 250,000 raw pairs from 47 OAS units. run02: 412,703 raw from 88 units, out of 610 enumerated in both. Both subsample to 100,000. Different corpora mean the two models are not replicates of each other, which bears on any reproducibility claim. To settle: the download state files from both runs, and whether the difference is the seeded shuffle, a download failure, or a changed enumeration.
 
-S2 — Where run01's extra five structures went
+S2 — RESOLVED. The five extra structures are the pose-2 complexes.
 
-If 31 (E5) is real, five predictions exist in no table. results/boltz_out_pose2/ is listed in run01's Files section but never counted in §3.6. To settle: count files in boltz_out/ and boltz_out_pose2/ against boltz_manifest.json.
+Settled by directory listing, see E5. boltz_out/ holds 26, boltz_out_pose2/ holds the 5 second-seed complexes for the MD states. No prediction is missing or double-counted.
 
 S3 — run02's config files contradict what ran
 
@@ -147,6 +160,8 @@ run01 MD deviation arithmetic	40 ns × 10 at 103.6 ns/day = 333,468 GPU-s, match
 C.15 and C.16 exist in the spec	AGENTS_0b_full.md lines 643 and 652 ✓ — and run02's report adopts the | quantity | value | file | format throughout ✓
 Pre-registered thresholds kept	run01: stable False for all ten runs, 5 Å criterion not relaxed ✓. run02: 8/22 structures fail well-formedness, threshold not relaxed ✓
 No binding claim	Both runs state plainly that nothing shows these candidates bind PD-1 ✓
+run01's two MD poses are genuinely two poses (measured in HW8B)	All five states converge: approach-vector angles 3.455° to 12.762°, nivolumab the tightest at 3.455° ✓ results/pose_divergence_run01.csv
+run01 structure count reconciles	26 in boltz_out/ + 5 in boltz_out_pose2/ = the 31 of §2 ✓
 run02 validator	775 checks, 0 failures, run before section 5 as C.3.5 requires ✓ — against Run #1's 23 failures
 run02 self-disclosure of circularity	The 5.1 flagging criterion is endpoint-derived and run02 labels it "circular by construction" itself ✓
 4. Incomplete, not errors
@@ -173,19 +188,23 @@ Recommendation for subtask 3. C.3a should state (a) whether section 5 may procee
 
 6. Summary
 Category	Count
-Confirmed errors	9 (E1–E9)
-Suspected, evidence pending	3 (S1–S3)
-Checks passed	13
+Confirmed errors	7 (E2, E3, E4, E6, E7, E8, E9)
+Downgraded to a traceability defect	1 (E5 — the figures reconcile)
+Withdrawn after measurement	1 (E1 — tested in HW8B and refuted)
+Suspected, evidence pending	2 (S1, S3)
+Resolved	1 (S2)
+Checks passed	14
 Incomplete stages (not errors)	7
-Withdrawn from v1 after evidence	1 (the "five runs past 20 ns" suspicion)
 
-Affecting scientific conclusions: one, conditionally. E1 — run01's nivolumab MD rows, and the Q1 comparison built on them, assume two Boltz-2 seeds found the same binding mode. run02 measured 145.785° of divergence on the same system under different settings. Whether that transfers to run01 is not yet established; see the caveat in E1.
+Affecting scientific conclusions: none. The one candidate, E1, was measured in HW8B and refuted — run01's nivolumab seeds are 3.455° apart, not 145.785°. Every remaining confirmed error is a reporting defect.
 
-Pattern. Eight of the nine confirmed errors are reporting defects rather than computation defects: a count disagreeing with its own table, a prose claim contradicting the table above it, a recount coming out one short, a ledger table never regenerated, two files disagreeing on one trajectory, orphaned numbers in a run log, a deviation filed in the wrong section. Where the underlying arithmetic could be checked, it was right — thirteen independent checks passed exactly. The exception, E1, is not a reporting defect at all but an assumption never tested, and it surfaced only because a second run happened to measure the thing the first run assumed. I have not closed it — I can show the assumption was untested, not yet that it was wrong.
+Pattern. Every confirmed error that survives is a reporting defect: a prose claim contradicting the table above it, a recount coming out one short, a ledger table never regenerated, two files disagreeing on one trajectory, orphaned numbers in a run log, a deviation filed in the wrong section. Where the underlying arithmetic could be checked, it was right — fourteen independent checks passed exactly, and the one finding that reached the science died when it was measured.
+
+That last part is the stronger result, not the weaker one. The pipeline's numbers hold up. What does not hold up is the layer that describes them, and that layer is where a reader, a reviewer or an industry collaborator forms their view.
 
 What this says for the manual. The existing checkers test the ledger and the claim-to-file mapping. Neither would have caught E5, E6, E7 or E8. The missing check is narrow and buildable: every prose claim that cites a table must be derivable from that table, and every number appearing in two files must agree. E1 is harder — it needs cross-seed pose divergence to be a required structural check before MD, which run02 performs and C.8 does not yet mandate.
 
 Open requests
-@Anjal — three things. (1) run01's ledger table ends at 859 with a pending row; the prose says 232,809. Which is current, and can the table be regenerated from the fixed script? (2) Where does run01's "31 structures" come from — §3.6 and Q2 both say 26? (3) run01 says md_cand_lin_0.70_pose2 ran 8.62 ns in the ledger and the report's list has 5.00 instead — which is right? (4) Can you measure backbone RMSD and orientation angle between run01's two nivo_true__complex predictions, as run02 did for its own? That is the one measurement that would settle E1 either way, and I would rather it be killed than carried forward unverified.
+@Anjal — three things. (1) run01's ledger table ends at 859 with a pending row; the prose says 232,809. Which is current, and can the table be regenerated from the fixed script? (2) Where does run01's "31 structures" come from — §3.6 and Q2 both say 26? (3) run01 says md_cand_lin_0.70_pose2 ran 8.62 ns in the ledger and the report's list has 5.00 instead — which is right? (The fourth request in v2, to measure pose divergence, is done — see E1. Your seeds converged; the finding is withdrawn.)
 @Anjal, for subtask 2 — E5 to E8 are all catchable by a "claim must be derivable from the table it cites" check, and E2/E8 by a cross-file agreement check. None of the four were caught by the existing two.
-@Devanshu — E3 affects the budget line in your Week 7 §2 comparison table, which currently reads as settled. E1 affects the "scientific coverage reference" designation for run01: its nivolumab MD baseline may not be sound.
+@Devanshu — E3 still affects the budget line in your Week 7 §2 comparison table, which reads as settled. The E1 concern over run01's "scientific coverage reference" designation is withdrawn: its nivolumab MD baseline is sound, measured.
