@@ -2,7 +2,7 @@
 
 2. Did my run (ref0_2026-11-08) reproduce the reference paper? Claimed by:
 
-3. Analyze errors from my run (ref0_2026-11-08) and improve instructions for AI. Claimed by:
+3. Analyze errors from my run (ref0_2026-11-08) and improve instructions for AI. Claimed by: Devanshu
 
 4. Run with Scientific Agent Skills from K-Dense. Claimed by:
 
