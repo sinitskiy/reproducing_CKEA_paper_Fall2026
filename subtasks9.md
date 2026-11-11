@@ -4,6 +4,6 @@
 
 3. Analyze errors from my run (ref0_2026-11-08) and improve instructions for AI. Claimed by: Devanshu
 
-4. Run with Scientific Agent Skills from K-Dense. Claimed by:
+4. Run with Scientific Agent Skills from K-Dense. Claimed by:Khushi
 
 5. *to be published later*.  Claimed by:
