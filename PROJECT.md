@@ -62,3 +62,10 @@ Simulation length is set by the compute ceiling, not by a fixed number of nanose
 **Ceiling: 64 GPU-hours total** (230,400 GPU-seconds) of allocated GPU time, including setup inside the allocation, failed attempts and retries, all charged in full.  The run stops at the ceiling and reports where it got to.  No extension is requested inside the run.
 
 Before the first GPU job, a plan allocates the ceiling across the stages above, and it is updated as jobs finish.  A stage that cannot get a fair share is reported as under-resourced.
+
+## Antibody-specific validation safeguards
+
+- Verify the identities and spatial contacts of the antibody and PD-1 chains in both reference structures before superposition. Reject zero-contact pairings.
+- Check each starting antibody–PD-1 complex for severe atomic clashes before molecular dynamics.
+- Confirm that trajectory topology and atom counts agree, and reconstruct molecules across periodic boundaries before calculating RMSD and interface-contact retention.
+- Report developability scores as computational screening results, including cases where the reference drugs fail a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
