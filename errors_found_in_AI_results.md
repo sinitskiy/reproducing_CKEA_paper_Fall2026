@@ -335,4 +335,16 @@ These entries are based on the uploaded `RUN_REPORT.md`, saved metrics/scripts, 
 
 **Recommendation.** Report clash counts and minimum distances for every starting system; set a structural acceptance gate before simulation and separate clashes from genuine dynamical instability.
 
+## HW9-13. The decoder dropped a canonical cysteine, leaving a variable domain that cannot form one of its disulfides
+
+**Error.** In the skills-enabled run (`pd1_runb_20261112T1945Z`), the decode at interpolation position 4 has three cysteines in its Fv instead of four. Its VL carries Cys at IMGT 23 but has lost the canonical IMGT-104 partner, so one of the two disulfides cannot form. Every other decode and both real drugs have exactly four cysteines, at IMGT 23 and 104 in both chains.
+
+**Consequences.** The sequence is not a viable antibody variable domain, and nothing upstream flagged it. The structure predictor returned it with a confidence of 0.8987 — the lowest of the ten folds, against about 0.96 for the rest — and its framework superposition RMSD onto both crystal poses was the worst of any Fv (1.75 and 1.88 Å, against 0.34–1.07 for all others). Both are consistent with the defect but neither names it, so a run that checked only chain breaks and clashes would have carried this sequence into molecular dynamics as a design.
+
+**Detection.** Self-disclosed, then quantified. The agent noticed an anomalous disulfide count while parsing structure well-formedness and reported it as a sequence-level defect. A census (job 11846278, CPU, `results/interp/cys_check.json`) then established the context: across the 100,000 training and validation pairs, exactly four cysteines per Fv occurs in 78.77%, three in 0.17%, and a single-cysteine VL in **0.088%** (88 pairs). That rarity points at a decoder error rather than natural variation, though this was not tested directly. The reference run `ref0_2026-11-08` checked chain breaks and clashes but not cysteine count, so the check is absent from the baseline.
+
+**Fix/status.** Not fixed in the model. Position 4 was excluded from the molecular-dynamics selection on the cysteine count, before any stability result existed. The cause of the dropped cysteine in the decoder was not investigated.
+
+**Recommendation.** Add a cysteine census to the sequence-validity gate, before structure prediction rather than after it: count cysteines per chain and check them against the canonical IMGT 23 and 104 positions, and fail or flag any decode that departs from them. It costs no GPU time, runs on sequence alone, and catches a class of defect that high structure-prediction confidence actively conceals — an Fv framework is canonical enough that a predictor returns a confident answer whether or not the disulfide can form.
+
 
