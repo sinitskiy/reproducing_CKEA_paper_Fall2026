@@ -62,3 +62,14 @@ Simulation length is set by the compute ceiling, not by a fixed number of nanose
 **Ceiling: 64 GPU-hours total** (230,400 GPU-seconds) of allocated GPU time, including setup inside the allocation, failed attempts and retries, all charged in full.  The run stops at the ceiling and reports where it got to.  No extension is requested inside the run.
 
 Before the first GPU job, a plan allocates the ceiling across the stages above, and it is updated as jobs finish.  A stage that cannot get a fair share is reported as under-resourced.
+
+## Validation and reproducibility safeguards
+
+- Before GPU execution, verify the active Python interpreter, installed packages, CUDA driver compatibility, and a representative inference or import test.
+- For multi-chain reference structures, verify chain identities and spatial contacts before selecting the antibody–target complex. Reject zero-contact pairings.
+- Before molecular dynamics, check starting structures for severe atomic clashes and confirm that simulation topology and trajectory atom counts agree.
+- Reconstruct molecules across periodic boundaries before calculating RMSD, interface contacts, or binding-pose stability.
+- Validate checkpoints against the current simulation system before restarting, and wait for cancelled jobs to fully terminate before modifying their outputs.
+- Reconcile GPU usage against all SLURM array-task records, including failed and cancelled jobs. Verify effective job resources after submission.
+- Treat developability thresholds as screening criteria rather than experimental evidence of stability. Report exceptions involving reference antibodies.
+- Retain supporting output files for all reported results and clearly distinguish completed, incomplete, and unverified analyses.
