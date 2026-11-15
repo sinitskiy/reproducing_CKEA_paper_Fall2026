@@ -4,7 +4,7 @@
 
 Train a conditional kernel-elastic autoencoder (CKEA) model for antibody sequences. After that, generate antibody candidates against human programmed cell death protein 1 (PD-1) by interpolating in the latent space of this CKEA model between two known antibodies (nivolumab and pembrolizumab). Check each generated candidate for structure and binding pose stability.
 
-Your final results are predictions on which of the interpolated antibodies will form stable complexes with PD-1.
+Your final results are computational predictions on which of the interpolated antibodies will form stable complexes with PD-1. This project does not include any wet-lab experiments.
 
 **All generated sequences, structures, and scores you report are to be calculated in this session**. A number or an antibody sequence or structure taken from the web is not a result. If you encounter ones, do not use them.
 
@@ -32,7 +32,7 @@ Each decoded latent space vector, target score, sequence and 3D structure are re
 ## Molecular dynamics simulations and trajectory analysis
 Prepare docked PD-L1/designed antibody complex structures using Maestro from Schrödinger (or, if unavailable, its analogues), with terminal
 residue capped and missing hydrogen atoms added. Perform MD simulations of the resulting complexes under physiologically relevant conditions.
-Simulation length is set by the compute ceiling, but cannot exceed 400 ns.
+Simulation length is the same for all complexes, and set by the compute ceiling, but cannot exceed 400 ns.
 
 Align MD trajectories using either the full complexes, antibody-only, or PD-1. Convert each trajectory frame to an electron density (ED) (or electrostatic potential, ESP) map, and sum maps
 across all frames. Record the resulting ED maps.
@@ -50,7 +50,7 @@ Two additional structural hallmarks of stable complexes are (1) Arg/Lys "finger"
 sidechains of antigen residues form extensive hydrophobic contacts with the antibody surface, and (2) clustered
 hydrogen-bonds at the interface core.
 
-Determine whether proximity in chemical latent space to nivolumab or pembrolizumab correlates with a more stable binding
+In addition to that, determine whether proximity in chemical latent space to nivolumab or pembrolizumab correlates with a more stable binding
 orientation angle (nivolumab-like vs and pembrolizumab-like).
 
 ## Compute
@@ -61,6 +61,6 @@ orientation angle (nivolumab-like vs and pembrolizumab-like).
 
 - Treat medicine-likeness scores as computational screening results, including cases where the reference drugs fail a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
 - Before structural analysis, verify protein chain identities and select interacting chains using spatial contacts rather than chain order alone. Complexes with no interface contacts are evidently incorrect.
-- Validate candidate structures for severe atomic clashes before molecular dynamics.
+- Validate candidate structures for severe atomic clashes before MD simulations, and follow the best practices of preparing a system for a simulation.
 - Check that trajectory topology and atom counts match before analysis.
 - Reconstruct molecules across periodic boundaries before computing RMSD or interface contacts.
