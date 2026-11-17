@@ -8,4 +8,4 @@ Suggest major improvements (not related to the ref1 errors) and check whether th
 
 Lower priority: writing the paper (literature review, and the rest). Claimed by:  [Joy]
 
-
+Review ref1 AI-generated reports and logs for unsupported claims, numerical inconsistencies, and missing evidence. Record confirmed findings with exact file paths and supporting evidence. Propose corresponding changes to AI instruction files through pull requests.. claimed by- Devanshu
