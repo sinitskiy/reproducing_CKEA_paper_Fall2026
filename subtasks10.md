@@ -1,6 +1,6 @@
 # Subtasks — Week 7
 
-
+|---|---|
 | 1.a.1 | Find errors in the output from the ref1 run                                                                                                                                                                                                                    | Anjal         |
 | 1.a.2 | Figure out why the AI results differ from what is in the reference paper                                                                                                                                                                                       | Sandugash   |
 | 1.b   | Suggest major improvements (not related to the ref1 errors) and check whether they work. Examples from the past: try pre-loading skills from K-Dense; try Sonnet 5.5 instead of Opus 5 (both already done). This implies a new agentic AI run, so start early. | [Khushi]   |
