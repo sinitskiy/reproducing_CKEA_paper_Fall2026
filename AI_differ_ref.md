@@ -17,6 +17,6 @@ The paper's conclusion is about the rotation angle: P2N_1 is nearest pembrolizum
 | latent position — the hypothesis | −0.83 | 0.013 |
 | **pose quality — the confounder** | **+0.95** | **0.0016** |
 
-Latent position predicts pose quality at −0.90, and the indicators correlate with it at 0.70–0.81. So the chain is: latent position → similarity to one drug → good fit on that drug's template → every indicator. The run lists this confounder in its limitations and does not test it. Tested, it accounts for the result, which means the run is silent on the paper's question rather than contradicting it. Script: `scripts/check_confound.py`.
+Latent position predicts pose quality at −0.90, and the indicators correlate with it at 0.70–0.81. So the chain is: latent position → similarity to one drug → good fit on that drug's template → every indicator. The run lists this confounder in its limitations and does not test it. Tested, it accounts for the result, which means the run is silent on the paper's question rather than contradicting it. 
 
 The remaining differences — 100 ns instead of 400 ns, a 10 Å box instead of 15 Å — come from the 64 GPU-hour ceiling. Production MD alone took 53.9 of them.
