@@ -1,41 +1,51 @@
-# HW10B — ref1 report and execution-log audit (draft)
+# HW10B — Ref1 Report and Execution-Log Audit
 
-**Run:** `ref1_2026-11-15`  
-**Scope:** Cross-checking the AI-generated `RUN_REPORT.md` against the saved GPU ledger, SLURM job-status snapshot, training summaries, and scoring aggregate. This is a report-and-log audit, not a structural or MD trajectory review.
+**Run:** `ref1_2026-11-15`
 
-## Finding 1 — Automated GPU ledger omits a completed GPU job (verified)
+**Scope:** I compared the AI-generated `RUN_REPORT.md` with the saved GPU accounting records, training summaries, and scoring results to identify discrepancies and evaluate whether the report's conclusions were supported by the available evidence.
 
-**Evidence**
-- `workspace/results/ledger/ledger_final.txt` reports **56.4708 GPU-hours across 234 runs** and contains no row for job **11894720**.
-- `workspace/results/ledger/status_final.txt` records `11894720|md_P2N_3__5GGS|COMPLETED|02:46:43|d4052`.
-- The elapsed time is **2.7786 hours**. At one allocated GPU, that is approximately **2.7786 GPU-hours**.
-- Reconciliation: **56.4708 + 2.7786 = 59.2494 GPU-hours**.
-- `workspace/RUN_REPORT.md`, **Budget and compute** and **Scheduler and bookkeeping**, already identifies the omitted job and reports the corrected **59.2494 GPU-hours**.
+## 1. GPU Accounting — One Completed Job Missing
 
-**Assessment:** Confirmed defect in the automated connector ledger; **not an uncorrected error in the final AI report**. The available final status establishes elapsed runtime and completion, while the one-GPU allocation is documented in the report; direct `sacct` allocation fields would provide an additional independent confirmation.
+The automated GPU ledger (`workspace/results/ledger/ledger_final.txt`) reports **56.4708 GPU-hours** but omits completed job **11894720**. The scheduler status file (`workspace/results/ledger/status_final.txt`) records this job as completed with a runtime of 2 hours, 46 minutes, and 43 seconds.
 
-**Suggested general/HPC instruction change (only if not already present):** Before finalizing resource totals, reconcile the connector ledger against scheduler job IDs and elapsed times; include concurrent submissions, retries, failures and cancellations; explicitly report omitted jobs and corrected totals. Check existing `AGENTS_hpc.md` and `AGENTS_general.md` to avoid duplicating existing instructions.
+Assuming one allocated GPU, the missing job accounts for approximately **2.7786 GPU-hours**, giving a corrected total of:
 
-## Cross-check 2 — Training gate failure is correctly disclosed (verified report consistency, not a new error)
+**56.4708 + 2.7786 = 59.2494 GPU-hours**
 
-- `workspace/results/train_ckea/artifacts/train_summary.json`: 200,000 steps; validation token accuracy **0.999718**; greedy exact reconstruction **0.90625**; MMD **1.0**.
-- `workspace/results/train_ckea/artifacts_400k/train_summary.json`: 400,000 steps; validation token accuracy **0.999804**; greedy exact reconstruction **0.917969**; MMD **1.0**.
-- `workspace/RUN_REPORT.md` reports rounded values consistent with both saved summaries and explicitly states that **G3 (exact reconstruction of both reference drugs) failed**.
+The important distinction is that the AI's final report already identified this discrepancy and used the corrected total. Therefore, this is a verified problem with the automated ledger, **not an undisclosed error in the final report**.
 
-**Assessment:** The report does not conceal the gate failure. The two saved training summaries corroborate its token-accuracy, greedy-reconstruction and MMD values. The drug-specific identity numbers require the separate gate-evaluation outputs for independent verification.
+My conclusion is that the automated accounting process needs a completeness check against the scheduler's job records. Otherwise, completed jobs could be excluded from future resource calculations without being noticed. The one-GPU allocation is documented in the report but has not been independently confirmed from the original `sacct` allocation fields.
 
-## Cross-check 3 — Scoring counts match saved aggregate (verified report consistency, not a new error)
+## 2. Training Results — High Accuracy Did Not Mean Successful Reconstruction
 
-- `workspace/results/mlpos_aggregate/artifacts/aggregate_summary.json`: **135,000 inputs; 134,997 successfully scored; 3 error rows** (2 refined-model errors, 1 prediction error).
-- `workspace/RUN_REPORT.md` reports the same counts.
+I compared the saved training summaries at 200,000 and 400,000 steps.
 
-**Assessment:** No numerical discrepancy found in these counts. Whether the substitute score reproduces the original reference-paper method is a separate scientific-validation question and outside this narrow audit.
+| Metric | 200,000 steps | 400,000 steps |
+|---|---|---|
+| Validation token accuracy | 99.9718% | 99.9804% |
+| Greedy exact reconstruction | 90.625% | 91.7969% |
+| MMD | 1.0 | 1.0 |
 
-## Remaining checks before final submission
+These values agree with the rounded figures in `RUN_REPORT.md`. The report also explicitly acknowledges that **G3, the reference-drug reconstruction gate, failed**.
 
-1. Inspect the original `jobs.jsonl` / scheduler `sacct` records, if available, to independently confirm the missing job's GPU allocation and diagnose why it was omitted.
-2. Compare report claims about final outputs and completed MD chunks with retained per-job logs and output manifests; do not claim verification based only on the report.
-3. Review the current agent instruction files before proposing any PR; do not add duplicate or project-specific language to general instructions.
-4. Keep the final audit scoped to report/log evidence, separate from teammates' paper-comparison and trajectory analyses.
+The key observation is that excellent token-level accuracy did not guarantee successful reconstruction of the complete reference sequences. I would therefore not consider the training successful based on token accuracy alone. The separate drug-specific gate outputs would still be needed to independently verify the reported identity results.
 
-**Status:** Evidence-based draft; further log review required before claiming a comprehensive audit.
+## 3. Scoring Results — No Numerical Discrepancy Found
+
+The saved scoring summary (`workspace/results/mlpos_aggregate/artifacts/aggregate_summary.json`) records:
+
+- **135,000** total inputs
+- **134,997** successfully scored
+- **3** errors (2 refined-model errors and 1 prediction error)
+
+These numbers match the final report.
+
+My conclusion is that the AI reported these counts consistently. However, matching numbers only confirms consistency between the report and its saved summary. It does not establish whether the scoring method accurately reproduces the scientific approach used in the reference paper.
+
+## Conclusion
+
+My audit identified **one confirmed defect in automated GPU accounting**, while the training and scoring figures I checked were reported consistently.
+
+The most useful improvement is to require the AI agent to reconcile GPU-hour totals against complete SLURM job records before reporting resource consumption. I proposed this safeguard in `AGENTS_hpc.md` through [PR #15](https://github.com/sinitskiy/agenticAI_with_GPUs/pull/15), which has now been merged.
+
+I have not independently verified every scheduler allocation or molecular dynamics output. Therefore, these conclusions are limited to the report and saved records examined here, rather than a complete validation of the ref1 experiment.
