@@ -1,0 +1,107 @@
+# Why the AI results differ from the reference paper
+
+**Files checked:** `RUN_REPORT.md`, `plan/{DECISIONS,TRAINING_PLAN,ANALYSIS_PLAN}.md`, `results/final/{system_table.tsv,designs.fasta}`, `results/indicators/*`, `eval400k/evaluation.json`.
+
+Causes are marked **confirmed** (written in a run file), **likely** (my conclusion from the files), or **unknown**.
+
+---
+
+A difference only means something once we ask where the information was supposed to come from:
+
+- **A** — the brief gave the value, the run ignored it. A real mistake.
+- **B** — the paper fixes something the brief leaves open. Any agent could land elsewhere.
+- **C** — the budget or the cluster made the paper's choice impossible.
+- **D** — not a difference.
+
+Most are type B. That list is the most useful output here: it says what `PROJECT.md` must contain next time.
+
+---
+
+## Summary
+
+The run finished every stage inside budget (59.25 of 64 GPU-hours). It is not a failed run. But its numbers cannot be compared design by design, and its main conclusion does not survive checking.
+
+1. **Before the model** — different training data, a different medicine-likeness score, a different conditioning schedule. These change the latent space, so the six P2N antibodies are **different molecules** from the paper's six.
+2. **The simulations** — shorter, cooler, smaller box. These change the stability numbers.
+3. **The analysis** — the run measured a different quantity. This, not the simulations, is why the conclusions look opposite.
+
+The first group matters most. Once the data and the score differ, nothing downstream can match.
+
+---
+
+## 1. What differs
+
+### Before the model
+
+| What | Paper | ref1 | Why | Type |
+|---|---|---|---|---|
+| Training data | ~130,000 from the **Feldhaus** library | 130,000 **OAS** naive B-cell pairs; only 31,771 distinct VL | declared substitution (B, confirmed) | B |
+| Medicine-likeness score | original MOE score; drugs at **−1.52 / −5.52** | own **MLP-OS**; drugs at **10.56 / 3.38** | `DECISIONS.md` D2: original formulas sit in a supplementary file the agent could not read, and need commercial software | B |
+| Inside that score | 5 descriptors × 3 conditions (pH **and salt**) | salt not modelled, so 3 of the terms are **counted three times** | the agent says the copies are not independent | B |
+| Target score | **one fixed value of 10** for all six | **interpolated** with the latent, 10.56 → 3.38 | the run's own choice | B |
+| Hardware, batch, steps | 4 × A100, batch 256, 200k steps | 1 × H200, batch **64**, 200k then **400k** | step count was worked out by arithmetic, not read | B / C |
+
+### The model did not reproduce the endpoints
+
+| What | Paper | ref1 | Type |
+|---|---|---|---|
+| Endpoint gate | not reported | **G3 failed twice**: pembrolizumab identity 0.836, nivolumab 0.986, neither exact | A |
+| What P2N_1 is | "the pembrolizumab latent position" | **38 edits away** from pembrolizumab, plus an unpaired cysteine in its VL | A |
+| Latent regularisation | λ = δ = 1 | **m-MMD read 1.0000 all run** (saturated kernel at 2σ² = 0.64, D = 2560); latent RMS **7.3** against 1.0 for the prior. Same at both checkpoints | A — numbers confirmed, mechanism likely |
+| The path | six designs spanning the drugs | **step-like**: identity to nivolumab jumps 0.70 → 0.97 between t = 0.4 and 0.6 | A, likely |
+
+### The simulations
+
+| What | Paper | ref1 | Why | Type |
+|---|---|---|---|---|
+| Software | **NAMD** + **Maestro** | AMBER `pmemd.cuda`, open tools. Schrödinger was installed but **its licence was not used** | a decision, not a missing tool | B |
+| Length | **400 ns** | **100 ns** × 17 systems | production MD already took 53.9 of 64 GPU-h | C |
+| Temperature | **310 K** (37 °C) | **300 K** | **nothing written anywhere** — see §4 | A |
+| Water box | rectangular **15 Å** | octahedron **10 Å**, 150 mM NaCl | fewer atoms, forced by budget | B |
+| Systems | nivolumab pose only for 3 antibodies | **all 17**, both poses for every antibody | the brief asked for both | D |
+
+### The analysis
+
+| What | Paper | ref1 | Type |
+|---|---|---|---|
+| Stability measure | ED map quality, H-bond counts, Arg/Lys fingers | four **self-defined** indicators I1–I4, all written down before any trajectory existed | B |
+| Orientation measure | the **rotation angle** vs the crystal pose (P2N_1 43.2°, P2N_2 28.4°) | **pose preference**: which starting pose scores better | B |
+| **Main conclusion** | latent proximity **does not** correlate with orientation | "yes in direction, weakly in evidence"; ρ −0.78 (n = 6), −0.83 (n = 8) | B |
+| Pembrolizumab-pose ranking | P2N_1–3 good, P2N_4–6 poor | pembro > P2N_1 > P2N_5 > P2N_6 > P2N_2 > P2N_4 > **P2N_3** > nivolumab | B |
+| P2N_3 | 11–12 H-bonds, ~30 RT, "may surpass pembrolizumab" | 7th of 8, **zero** clustered H-bonds | B, likely |
+| Nivolumab-pose ranking | **P2N_6 > nivolumab > P2N_5** | P2N_4 > P2N_6 > P2N_5 > nivolumab | B |
+| "Better than nivolumab" | P2N_6 stronger than nivolumab | the run **refuses the claim** — inside its own noise | D |
+| The 174° check | 173.6° measured | not shown anywhere | A, unknown |
+| Wet lab, numbering, glycans | 3 of 6 bound PD-1; 5GGS numbering | computational only; numbering and glycans agree | D |
+
+---
+
+## 2. What I found in the source tables
+
+**The indicators measure the starting pose.** The table has a column the report never correlates: `pose_native_pair_recovery`, how many template contacts the pose keeps before MD begins. Across all 16 systems it correlates with I1 at **+0.70**, interface motion at **−0.72**, buried surface at **+0.81**, final rank at **−0.71**. The five systems needing no adjustment have I1 of 0.40–0.60; ten of the eleven bad poses sit between 0.12 and 0.30. So the indicators mostly answer "did it fit the template?", not "is it stable?".
+
+**The confounder beats the hypothesis.** The run's headline is latent position vs orientation preference: ρ −0.78, p = 0.072. Using pose-quality difference instead:
+
+| predictor | ρ (n=6) | p | ρ (n=8) | p |
+|---|---|---|---|---|
+| latent position (the hypothesis) | −0.78 | 0.072 | −0.83 | 0.013 |
+| **pose quality** (the confounder) | **+0.93** | **0.017** | **+0.95** | **0.0016** |
+
+Latent position predicts pose quality at **−0.94**. The chain is: latent position → sequence similarity to one drug → good fit on that drug's crystal pose → every indicator. The run lists this confounder in its limitations and never tests it. Tested, it accounts for the whole result. That does not make the run wrong; it makes it uninformative about latent space.
+
+**Six designs are closer to three.** Edit distances along the path: 38, 24, 55, **69, 4, 1, 3**. P2N_4, P2N_5, P2N_6 and nivolumab lie within 4 edits of each other — one molecule sampled four times. Any n = 6 statistic, including the run's permutation test, is overstated. The ends are uneven too: P2N_6 reaches nivolumab in 3 edits, P2N_1 misses pembrolizumab by 38.
+
+**Most of the ranking is inside the noise.** Using the run's own half-to-half spread (median 0.022 in I1), positions 2 to 6 cannot be separated. The honest version is three groups: pembrolizumab, a five-way tie, then P2N_3 and nivolumab. P2N_3 is genuinely poor here, so its disagreement with the paper is real — but the molecules are not the same molecules. Also, nivolumab in the pembrolizumab pose has a half-to-half spread of **3.79 Å**, the largest in the set: that system is drifting, so its 6.11 Å is not a settled value.
+
+---
+
+## 3. Why the conclusions look opposite
+
+Not because of the shorter simulations. Four reasons stack:
+
+- **Different quantities.** The paper measures the rotation angle: P2N_1 is nearest pembrolizumab in latent space yet rotates 43.2°, while the more distant P2N_2 rotates only 28.4°. The run never calculates that angle. An antibody can prefer a starting pose and still settle far from it.
+- **Here, latent proximity is sequence similarity.** The step-like path makes "near pembrolizumab" mean "a pembrolizumab-like sequence". The run says this itself.
+- **The correlation is weak by its own standard.** Six designs are two groups; P2N_5 and P2N_6 differ by one residue; p = 0.072.
+- **The confounder is stronger** (§2). So the second point is the mechanism, not a caveat.
+
+**The accurate summary is not "the AI contradicted the paper".** It is: the AI measured a different quantity, on different molecules, with indicators dominated by a confounder it did not control. On the paper's actual question the run is silent.
