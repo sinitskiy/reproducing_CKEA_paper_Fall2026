@@ -55,11 +55,33 @@ line being where they are supposed to be.
 
 All 17 systems reached 20 ns at identical settings — 46.31 of 64 GPU-hours. Equal length
 across every system was chosen over full-length runs on half of them, because a ranking
-needs all 17 comparable and a trajectory can always be truncated to a common length.
+needs all 17 comparable and a trajectory can always be truncated to a common length. The
+analysed window is 19.8 ns, not 20.0: each chunked restart drops the trailing reporting
+interval, so the files hold 1980–2000 frames while every system reports 20.0 ns. Frames
+are counted on disk, not derived from nanoseconds.
 
-Trajectory analysis was still running at the deadline; the ranking follows.
+**The correlation is there and the control breaks it.** Spearman between position on the
+path and preference for the nivolumab pose is 0.738 (n = 8, p = 0.046), and 0.943 over the
+six candidates alone (p = 0.017). But the point that breaks monotonicity is pembrolizumab
+itself, which prefers the *nivolumab* orientation by +0.171. That is the control that
+should most strongly prefer its own pose, and it does the opposite. ref1's control passed
+this test; mine does not. So the trend rests on the six constructed candidates, whose
+position along the path is a dial I set rather than a coordinate the model learned.
 
-One caveat to read the ranking with: the candidates are not uniformly blended. Score
-steering put P2N_1's first 11 switches in CDR-L1, FR-L3 and FR-H3, and CDR-H3 stays
-pembrolizumab's until P2N_6. So the early candidates are pembrolizumab with a changed
-light-chain CDR1, not an even mix of the two drugs.
+P2N_1 tops both orientations, which follows from §4 rather than from stability: its 11
+switched columns sit in CDR-L1 and framework with CDR-H3 still pembrolizumab's, so it is
+the least-perturbed candidate and had the least to relax away from.
+
+**Three measurement problems, worth more than the ranking.**
+
+- The brief's "well-defined ED features" criterion never fires — 0 for all 17 systems,
+  including the 4ZQK crystal complex. It carries no information as implemented.
+- ED sharpness disagrees with everything else on the one system we can check. 4ZQK has the
+  best RMSD (1.93 Å) and full contact retention, but its ED is near the bottom of the
+  range. ED carries the heaviest weight (0.35) and leads the ranking.
+- Contact retention exceeds 1.0 in three systems, up to 1.19 — contacts gained, not kept,
+  which the component scores as maximal stability.
+
+With one trajectory per system and no error bar, I cannot claim the spread between
+candidates exceeds run-to-run noise.
+
