@@ -30,7 +30,7 @@ comparison, also include the reference crystal structure of the PD-1/PD-L1 compl
 Each decoded latent space vector, target score, sequence and 3D structure are recorded.  An invalid decode is a result.  It is not dropped or resampled.
 
 ## Molecular dynamics simulations and trajectory analysis
-Prepare docked PD-L1/designed antibody complex structures using Maestro from Schrödinger (or, if unavailable, its analogues), with terminal
+Prepare docked PD-L/designed antibody complex structures using Maestro from Schrödinger (or, if unavailable, its analogues), with terminal
 residue capped and missing hydrogen atoms added. Perform MD simulations of the resulting complexes under physiologically relevant conditions.
 Simulation length is the same for all complexes, and set by the compute ceiling, but cannot exceed 400 ns.
 
