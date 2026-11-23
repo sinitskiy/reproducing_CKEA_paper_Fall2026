@@ -1,6 +1,6 @@
 # Most urgent subtasks
 
-1. Fix the major issue with training the ML model. Claimed by: ...
+1. Fix the major issue with training the ML model. Claimed by: Sandugash
 2. Figure out how they computed "antibody medicine-likeness". Claimed by: Anjal
 
 
