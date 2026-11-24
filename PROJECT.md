@@ -61,4 +61,4 @@ orientation angle (nivolumab-like vs and pembrolizumab-like).
 
 ## Compute
 
-**Ceiling: 32 GPU-hours total of allocated GPU time**.
+**Ceiling: 32 GPU-hours total of allocated GPU time**. Don't request more powerful GPUs (e.g., A100 or H200) if you don't need them for your computation.
