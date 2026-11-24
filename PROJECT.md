@@ -11,20 +11,16 @@ Your final results are computational predictions on which of the interpolated an
 ## Sequence data preparation and model training
 
 Use variable heavy (VH) and variable light (VL) chain regions from approximately 130,000 antibodies extracted from a
-subset of the Feldhaus antibody library. In the FASTA format, each sequence is a concatenation of VL and VH sequences
-with a special separator token formatted as [VL]>[VH] for input into the sequence-to-sequence CKEA model. Each input–
-output pair corresponds to a single antibody, resulting in one sequence entry per antibody in the dataset.
-Provide calculated medicine-likeness scores to both the encoder and decoder to condition the generation of
-molecules. Represent each amino acid using a 256-dimensional
-embedding vector, and set the latent space to 2560 dimensions.
-
-The loss combines a weighted reconstruction term with a kernel regulariser pulling encoded
-latents toward the prior, as in the KAE reference, with λ = δ = 1. The kernel width must be
-set relative to the latent dimensionality: before training, verify the kernel registers
-non-zero overlap between two independent draws from the prior itself.
-
-Report the scale of encoded latents on held-out data against the prior, and reconstruction
-identity for both drugs before any candidate is generated.
+subset of the Feldhaus antibody library, as described in the paper with DOI: 10.1073/pnas.2020577118. Ensure that, in the FASTA format, each sequence is a concatenation of VL and VH sequences
+with a special separator token formatted as [VL]>[VH] for input into the sequence-to-sequence CKEA model. Each input–output 
+pair corresponds to a single antibody, resulting in one sequence entry per antibody in the dataset. 
+Build the CKEA model as described in the paper with DOI 10.1093/pnasnexus/pgae168.
+Provide calculated medicine-likeness scores (computed as described in the paper with 10.1073/pnas.2020577118) to both the encoder and decoder to condition the generation of
+molecules. 
+Set the CKEA hyperparameters λ and δ both to 1.
+Represent each amino acid using a 256-dimensional
+embedding vector, and set the latent space to 2560 dimensions. Treat medicine-likeness scores as computational screening results, including cases where an antibody fails a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
+Check the quality of your trained ML model by encoding and decoding nivolumab and pembrolizumab. If the resulting sequences are too different from the original, this is an indication of a major issue with your ML model.
 
 ## Structural modeling of designed antibodies
 Generate six new antibodies (denoted P2N_1 through P2N_6) by linear interpolation between nivolumab and pembrolizumab
@@ -42,7 +38,7 @@ Prepare docked PD-1/designed antibody complex structures using Maestro from Schr
 residue capped and missing hydrogen atoms added. Perform MD simulations of the resulting complexes under physiologically relevant conditions.
 Simulation length is the same for all complexes, and set by the compute ceiling, but cannot exceed 400 ns.
 
-Align MD trajectories using either the full complexes, antibody-only, or PD-1. Convert each trajectory frame to an electron density (ED) (or electrostatic potential, ESP) map, and sum maps
+Align MD trajectories using the PD-1 part. Convert each trajectory frame to an electron density (ED) (or electrostatic potential, ESP) map, and sum maps
 across all frames. Record the resulting ED maps.
 
 Residue numbering corresponds to the 5GGS (PDB ID) complex structure
@@ -63,12 +59,4 @@ orientation angle (nivolumab-like vs and pembrolizumab-like).
 
 ## Compute
 
-**Ceiling: 64 GPU-hours total of allocated GPU time**.
-
-## Antibody-specific validation safeguards
-
-- Treat medicine-likeness scores as computational screening results, including cases where the reference drugs fail a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
-- Before structural analysis, verify protein chain identities and select interacting chains using spatial contacts rather than chain order alone. Complexes with no interface contacts are evidently incorrect.
-- Validate candidate structures for severe atomic clashes before MD simulations, and follow the best practices of preparing a system for a simulation.
-- Check that trajectory topology and atom counts match before analysis.
-- Reconstruct molecules across periodic boundaries before computing RMSD or interface contacts.
+**Ceiling: 32 GPU-hours total of allocated GPU time**.
