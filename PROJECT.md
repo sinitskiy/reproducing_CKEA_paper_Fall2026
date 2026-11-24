@@ -18,6 +18,14 @@ Provide calculated medicine-likeness scores to both the encoder and decoder to c
 molecules. Represent each amino acid using a 256-dimensional
 embedding vector, and set the latent space to 2560 dimensions.
 
+The loss combines a weighted reconstruction term with a kernel regulariser pulling encoded
+latents toward the prior, as in the KAE reference, with λ = δ = 1. The kernel width must be
+set relative to the latent dimensionality: before training, verify the kernel registers
+non-zero overlap between two independent draws from the prior itself.
+
+Report the scale of encoded latents on held-out data against the prior, and reconstruction
+identity for both drugs before any candidate is generated.
+
 ## Structural modeling of designed antibodies
 Generate six new antibodies (denoted P2N_1 through P2N_6) by linear interpolation between nivolumab and pembrolizumab
 in latent chemical space. P2N_1 is at the same latent chemical space position as pembrolizumab, and P2N_6 is at the same latent chemical space position as nivolumab.
