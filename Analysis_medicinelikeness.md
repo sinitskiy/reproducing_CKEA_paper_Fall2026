@@ -24,6 +24,8 @@ Per-descriptor terms:
 
 No term hit the ±3 clamp.
 
+The paper describes medicine-likeness as "a set of six criteria" on "a scale ranging from −15 to +13" (both citing ref. 22). `structure_score` is five descriptors on −15 to +9. The lower bound matches; the count and the upper bound do not. So the published number is not this quantity as `med-lp` defines it, independently of the descriptor problems below.
+
 ## The scoring is right; the descriptors are not
 
 The 122-antibody reference panel re-normalises to its own bundled scores to within 4.4e-16. So the normalisation, clamping and sign rules are exactly correct, and the gap is upstream in the descriptor values. Three reasons:
@@ -44,4 +46,4 @@ Open question: whether MOE's pI for these two drugs falls below 8.5. If it does,
 
 ## Separately
 
-Running the full `PROJECT.md` stopped before training: the ~130,000-sequence Feldhaus corpus has no reachable source. The paper distributes only a pretrained model behind an API, and the reference it cites for that sentence contains no such library. The run declined to substitute OAS or PLAbDab.
+Running the full `PROJECT.md` stopped before training: the ~130,000-sequence Feldhaus corpus has no reachable source. The paper distributes only a pretrained model behind an API. The reference it cites for the Feldhaus sentence is ref. 22 — Ahmed et al. 2021, *PNAS* 118(37), the medicine-likeness paper — which describes no sequence library. The run declined to substitute OAS or PLAbDab.
