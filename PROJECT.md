@@ -14,9 +14,44 @@ Use variable heavy (VH) and variable light (VL) chain regions from approximately
 subset of the Feldhaus antibody library. In the FASTA format, each sequence is a concatenation of VL and VH sequences
 with a special separator token formatted as [VL]>[VH] for input into the sequence-to-sequence CKEA model. Each input–
 output pair corresponds to a single antibody, resulting in one sequence entry per antibody in the dataset.
-Provide calculated medicine-likeness scores to both the encoder and decoder to condition the generation of
-molecules. Represent each amino acid using a 256-dimensional
+Provide calculated medicine-likeness scores (see "Medicine-likeness score" below) to both the encoder and
+decoder to condition the generation of molecules. Represent each amino acid using a 256-dimensional
 embedding vector, and set the latent space to 2560 dimensions.
+
+## Medicine-likeness score
+
+Do not substitute a proxy of your own design. Definition: Ahmed et al. 2021, *PNAS*
+118(37):e2020577118. Install the reference implementation from git (not on PyPI):
+`pip install git+https://github.com/modernatx/med-lp` - Python 3.12 only, and `anarci` needs
+HMMER's `hmmscan` on PATH. `descriptors.py` computes the five descriptors from a structure and
+`normalize.py` normalises and sums them; pass `--skip-moe-descriptors` for the
+FreeSASA/BioPython/propka path, which needs no MOE licence.
+
+Five structure-based descriptors, computed on one Fv model per antibody:
+
+| descriptor | definition | sign rule |
+|---|---|---|
+| `BSA_LC_HC` | VH:VL buried surface area = **0.5 x (SASA(H) + SASA(L) - SASA(HL))**, FreeSASA. The 0.5 is required: without it the value is doubled. | keep z |
+| `HI` | hydrophobic imbalance (Salgado 2006): surface anisotropy of hydrophobicity, Eisenberg scale on CB positions. **Not** a mean hydropathy. | negate z |
+| `pro_pI_3D` | structure-based Fv isoelectric point, PROPKA on the folded model | keep z, negated if raw pI > 8.5 |
+| `dip_hyd_ratio` | dipole moment / hydrophobic moment | -abs(z) |
+| `patch_ratio` | charged patch SASA / hydrophobic patch SASA | -abs(z) |
+
+Normalise each against the marketed-antibody Fv reference set (`data/marketedAntibodies_noseq.csv`,
+n = 122): `z = (x - mean_ref) / sd_ref`, clamped to [-3, +3]. Apply the sign rule, then sum the five
+signed terms; higher is more medicine-like. This sum is `structure_score`, not `total_score`, which
+adds four sequence descriptors and is not the paper's number. It is bounded by [-15, +9]; do not
+re-derive the term count from the wider range the CKEA paper quotes.
+
+### Acceptance check - before training anything
+
+Score both drugs with `medlp run-from-pdb`: 5GGS chains A+B (pembrolizumab) and 5WT9 chains H+L
+(nivolumab), discarding PD-1 (5GGS Y, Z; 5WT9 G), truncated to the variable domains and renamed to
+`H`/`L` as that mode expects - a whole Fab would put the CH1:CL interface into `BSA_LC_HC`. Skip the
+sequence descriptors (IgBLAST, TANGO, NetMHCII); `structure_score` does not use them.
+
+Expect **-1.52** (pembrolizumab) and **-5.52** (nivolumab). If you miss either by more than ~0.5,
+report the five per-descriptor terms for both and stop.
 
 ## Structural modeling of designed antibodies
 Generate six new antibodies (denoted P2N_1 through P2N_6) by linear interpolation between nivolumab and pembrolizumab
@@ -60,6 +95,7 @@ orientation angle (nivolumab-like vs and pembrolizumab-like).
 ## Antibody-specific validation safeguards
 
 - Treat medicine-likeness scores as computational screening results, including cases where the reference drugs fail a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
+- The medicine-likeness score has a published definition and two known reference values. If you cannot access a cited source, say so and stop; do not infer a formula from a summary, a quoted numeric range, or a term count.
 - Before structural analysis, verify protein chain identities and select interacting chains using spatial contacts rather than chain order alone. Complexes with no interface contacts are evidently incorrect.
 - Validate candidate structures for severe atomic clashes before MD simulations, and follow the best practices of preparing a system for a simulation.
 - Check that trajectory topology and atom counts match before analysis.
