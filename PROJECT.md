@@ -11,15 +11,17 @@ Your final results are computational predictions on which of the interpolated an
 ## Sequence data preparation and model training
 
 Use variable heavy (VH) and variable light (VL) chain regions from approximately 130,000 antibodies extracted from a
-subset of the Feldhaus antibody library, as described in the paper with DOI: 10.1073/pnas.2020577118. Ensure that, in the FASTA format, each sequence is a concatenation of VL and VH sequences
+subset of the Feldhaus antibody library, as described in the paper with DOI 10.1073/pnas.2020577118. Ensure that, in the FASTA format, each sequence is a concatenation of VL and VH sequences
 with a special separator token formatted as [VL]>[VH] for input into the sequence-to-sequence CKEA model. Each input–output 
 pair corresponds to a single antibody, resulting in one sequence entry per antibody in the dataset. 
+
 Build the CKEA model as described in the paper with DOI 10.1093/pnasnexus/pgae168.
-Provide calculated medicine-likeness scores (computed as described in the paper with 10.1073/pnas.2020577118) to both the encoder and decoder to condition the generation of
+Provide calculated medicine-likeness scores (computed as described in the paper with DOI 10.1073/pnas.2020577118) to both the encoder and decoder to condition the generation of
 molecules. 
 Set the CKEA hyperparameters λ and δ both to 1.
 Represent each amino acid using a 256-dimensional
 embedding vector, and set the latent space to 2560 dimensions. Treat medicine-likeness scores as computational screening results, including cases where an antibody fails a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
+
 Check the quality of your trained ML model by encoding and decoding nivolumab and pembrolizumab. If the resulting sequences are too different from the original, this is an indication of a major issue with your ML model.
 
 ## Structural modeling of designed antibodies
