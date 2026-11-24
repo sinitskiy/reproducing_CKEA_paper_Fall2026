@@ -32,7 +32,9 @@ Normalise each against the marketed-antibody Fv reference set (`data/marketedAnt
 
 Score both drugs with `medlp run-from-pdb`: 5GGS chains A+B (pembrolizumab) and 5WT9 chains H+L (nivolumab), discarding PD-1 (5GGS Y, Z; 5WT9 G), truncated to the variable domains and renamed to `H`/`L` as that mode expects - a whole Fab would put the CH1:CL interface into `BSA_LC_HC`. Skip the sequence descriptors (IgBLAST, TANGO, NetMHCII); `structure_score` does not use them.
 
-Expect **-1.52** (pembrolizumab) and **-5.52** (nivolumab). If you miss either by more than ~0.5, report the five per-descriptor terms for both and stop.
+**(1)** The reference panel's own raw descriptors must reproduce its bundled `structure_score` column to < 1e-12. **(2)** At commit `a14fedf`, expect **-3.14** (pembrolizumab) and **-4.99** (nivolumab). Anything else: stop and report the five per-descriptor terms for both.
+
+The paper's **-1.52** and **-5.52** are MOE-footing and not reproducible here. Report the difference; do not tune to close it.
 
 ## Structural modeling of designed antibodies
 
