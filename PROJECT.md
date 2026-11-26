@@ -18,7 +18,7 @@ pair corresponds to a single antibody, resulting in one sequence entry per antib
 Build the CKEA model as described in the paper with DOI 10.1093/pnasnexus/pgae168.
 Provide calculated medicine-likeness scores (computed as described in the paper with DOI 10.1073/pnas.2020577118) to both the encoder and decoder to condition the generation of
 molecules. 
-Set the CKEA hyperparameters λ and δ both to 1.
+Set the CKEA hyperparameters λ and δ both to 1. Ensure that the m-MMD term is active during training; adjust the m-MMD weight or latent scaling (report the value used) if the gradient of m-MMD disappears at later epochs.
 Represent each amino acid using a 256-dimensional
 embedding vector, and set the latent space to 2560 dimensions. Treat medicine-likeness scores as computational screening results, including cases where an antibody fails a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
 
@@ -27,7 +27,7 @@ Check the quality of your trained ML model by encoding and decoding nivolumab an
 ## Structural modeling of designed antibodies
 Generate six new antibodies (denoted P2N_1 through P2N_6) by linear interpolation between nivolumab and pembrolizumab
 in latent chemical space. P2N_1 is at the same latent chemical space position as pembrolizumab, and P2N_6 is at the same latent chemical space position as nivolumab.
-Predict 3D structures of all these antibodies using AlphaFold2 (or, if unavailable, its analogues). To assess binding stability, evaluate
+Predict 3D structures of all these antibodies using AlphaFold2 (or, if unavailable, its newest highly accurate analogues). To assess binding stability, evaluate
 two docking poses for each antibody–PD-1 complex using molecular dynamics (MD) simulations: one based
 on the pembrolizumab binding mode (PDB ID: 5GGS) and the other on the nivolumab binding mode (PDB ID: 5WT9),
 which represent the most distantly related orientation, differing by 174°. For
@@ -61,4 +61,4 @@ orientation angle (nivolumab-like vs and pembrolizumab-like).
 
 ## Compute
 
-**Ceiling: 32 GPU-hours total of allocated GPU time**. Don't request more powerful GPUs (e.g., A100 or H200) if you don't need them for your computation.
+**Ceiling: 512 GPU-hours total of allocated GPU time**. Don't request more powerful GPUs (e.g., A100 or H200) if you don't need them for your computation. Remember to check for licensed software available via `module load`.
