@@ -13,7 +13,7 @@ Your final results are computational predictions on which of the interpolated an
 Use variable heavy (VH) and variable light (VL) chain regions from approximately 130,000 antibodies extracted from a
 subset of the Feldhaus antibody library, as described in the paper with DOI 10.1073/pnas.2020577118. Ensure that, in the FASTA format, each sequence is a concatenation of VL and VH sequences
 with a special separator token formatted as [VL]>[VH] for input into the sequence-to-sequence CKEA model. Each input–output 
-pair corresponds to a single antibody, resulting in one sequence entry per antibody in the dataset. 
+pair corresponds to a single antibody, resulting in one sequence entry per antibody in the dataset. Make sure that you do not include nivolumab or pembrolizumab in the training set.
 
 Build the CKEA model as described in the paper with DOI 10.1093/pnasnexus/pgae168.
 Provide calculated medicine-likeness scores (computed as described in the paper with DOI 10.1073/pnas.2020577118) to both the encoder and decoder to condition the generation of
