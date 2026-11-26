@@ -27,7 +27,7 @@ Check the quality of your trained ML model by encoding and decoding nivolumab an
 ## Structural modeling of designed antibodies
 Generate six new antibodies (denoted P2N_1 through P2N_6) by linear interpolation between nivolumab and pembrolizumab
 in latent chemical space. P2N_1 is at the same latent chemical space position as pembrolizumab, and P2N_6 is at the same latent chemical space position as nivolumab.
-Predict 3D structures of all these antibodies using AlphaFold2 (or, if unavailable, its newest highly accurate analogues). To assess binding stability, evaluate
+Predict 3D structures of all these antibodies using AlphaFold2 (or, if unavailable, its recent highly accurate analogue). To assess binding stability, evaluate
 two docking poses for each antibody–PD-1 complex using molecular dynamics (MD) simulations: one based
 on the pembrolizumab binding mode (PDB ID: 5GGS) and the other on the nivolumab binding mode (PDB ID: 5WT9),
 which represent the most distantly related orientation, differing by 174°. For
@@ -61,4 +61,4 @@ orientation angle (nivolumab-like vs and pembrolizumab-like).
 
 ## Compute
 
-**Ceiling: 512 GPU-hours total of allocated GPU time**. Don't request more powerful GPUs (e.g., A100 or H200) if you don't need them for your computation. Remember to check for licensed software available via `module load`.
+**Ceiling: 512 GPU-hours total of allocated GPU time**. Don't request more powerful GPUs (e.g., A100 or H200) if you don't need them for your computation. Remember to check for installed software (including licensed software) available via `module load`.
