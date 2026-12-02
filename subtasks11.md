@@ -6,5 +6,5 @@
 
 # Less urgent subtasks
 3. Rerun with other settings, trying to make ML training and interpolation work properly. Claimed by: Sandugash Yertayeva
-
-*to be added later, after all most urgent tasks are completed*
+4. Bibliography and brief content of each paper. Claimed by: ...
+5. *to be added shortly*
