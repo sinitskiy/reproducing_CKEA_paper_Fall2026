@@ -49,3 +49,592 @@
 	eprint = {https://www.biorxiv.org/content/early/2026/09/07/2026.09.03.749176.full.pdf},
 	journal = {bioRxiv}
 }
+
+
+@article {Hossain2026.04.18.716776,
+	author = {Hossain, Delower and Abir, Fuad Al and Zhang, Sixue and Chen, Jake Y.},
+	title = {sdAbs-LLM: Generative Large Language Models For de novo Antibody Design and Agentic Evaluation},
+	elocation-id = {2026.04.18.716776},
+	year = {2026},
+	doi = {10.64898/2026.04.18.716776},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Despite major advances in computational antibody engineering, no systematic comparison of modern open-source LLM backbone families for antibody sequence generation exists, nor is it known whether architectural differences matter at compact model scales. In this study, five compact transformer variants inspired by prominent open-source LLM families (Llama-4, Gemma-3, DeepSeek-V3, Mistral 7B, and NVIDIA Nemotron-3) were customized and trained from scratch for de novo VH single-domain antibody (sdAb) design. All five models were pretrained from scratch on 15 million sequences from the Observed Antibody Space (OAS) database. Pretraining yielded uniformly high generative fidelity across architectures: sequence diversity 0.507{\textendash}0.516 (CV=0.8\%), uniqueness approaching 1.0, and novelty 0.925{\textendash}0.977 (CV=2.2\%). The models were subsequently fine-tuned on disease-stratified repertoires spanning SARS-CoV-2 (n=4,688), HIV (n=430), HER2 (n=22,778), and Ebola virus (n=2,868). Structural assessment of top-ranked candidates of those case studies via AlphaFold-2, Boltz-2, RoseTTAFold-2, and ESMFold produced mean pLDDT scores of 92.88{\textpm}1.54 to 93.77{\textpm}2.16, with no statistically significant inter-model differences (Kruskal{\textendash}Wallis H=2.06, p\&gt;0.05; N=100), indicating no statistically detectable difference was observed across architectures at this compressed scale in a single-seed experiment, suggesting that generative capacity at this parameter regime is primarily determined by training data and model scale rather than family-specific design elements at this scale. Computational docking yielded predicted binding free energies of -36.34 to -65.60 kcal/mol; independent biological rigor validation through IMGT-defined CDR-H3 extraction, BLASTp novelty assessment, and NetMHCIIpan 4.3 MHC-II immunogenicity profiling collectively confirmed antigen-binding loop novelty (CDR-H3 identity 0{\textendash}29\% to closest database hits), germline-consistent humanness (77{\textendash}90\% VH germline content), and immunogenically silent antigen-binding surfaces with no strong MHC-II binders detected across CDR regions in any candidate. We further introduce a proof-of-concept agentic evaluation pipeline leveraging the Model Context Protocol (MCP) with Claude Sonnet 4.6, enabling automated structural profiling and candidate prioritization across disease targets.Competing Interest StatementThe authors have declared no competing interest.},
+	URL = {https://www.biorxiv.org/content/early/2026/04/21/2026.04.18.716776},
+	eprint = {https://www.biorxiv.org/content/early/2026/04/21/2026.04.18.716776.full.pdf},
+	journal = {bioRxiv}
+}
+@article {AnewLabs2026AnewDDE,
+	author = {Anew Labs Team and Liu, Kai},
+	title = {AnewDDE: An Agentic Drug Discovery Engine for Biomolecular Interaction Modelling and Closed-Loop Design},
+	elocation-id = {2026.09.20.752967},
+	year = {2026},
+	doi = {10.64898/2026.09.20.752967},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Accurate modelling of biomolecular interactions is fundamental to drug discovery, yet current artificial intelligence (AI) workflows remain fragmented across structure prediction, affinity estimation, molecular design, and experimental decision-making. We introduce AnewDDE, an agentic Drug Discovery Engine that connects these capabilities into a closed-loop system for biomolecular interaction modelling and design. We demonstrate several components of this system: AnewFold delivers superior performance on challenging targets, including antibody{\textendash}antigen complexes and molecular glues, providing more reliable structural hypotheses together with pocket identification and conformational analysis; AnewDesign achieves a 10.7\% success rate in identifying binders with single-digit-nanomolar affinities measured by surface plasmon resonance (SPR) in a representative nanobody discovery campaign, substantially reducing the experimental search burden; AnewAffinity combines accuracy approaching that of free-energy perturbation (FEP) methods with the speed required for high-throughput screening and prioritizes promising transformations; and AnewMind, a large language model (LLM) at the hundred-billion-parameter scale that underwent in-house full-parameter post-training, provides scientific reasoning and absorption, distribution, metabolism, excretion, and toxicity (ADMET) prediction for pharmaceutical research and development (R\&amp;D). To systematically evaluate AnewMind, we introduce PharmBench, an internal benchmark designed by pharmaceutical R\&amp;D experts to evaluate long-horizon decision-making in drug discovery. Evaluations on ADMET tasks and PharmBench show that AnewMind performs competitively with leading frontier models. Together, these capabilities establish AnewDDE as an integrated engine for addressing challenging therapeutic targets and translating molecular insights into experimentally validated candidates at scale.Competing Interest StatementThe authors have declared no competing interest.},
+	URL = {https://www.biorxiv.org/content/early/2026/09/25/2026.09.20.752967},
+	eprint = {https://www.biorxiv.org/content/early/2026/09/25/2026.09.20.752967.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article{MilleFragoso2026Germinal,
+  author = {Mille-Fragoso, Luis S. and Driscoll, Claudia L. and Wang, John N. and Dai, Haoyu and Widatalla, Talal and Zhang, Jim L. and Zhang, Xiaowei and Rao, Bing and Feng, Liang and Hie, Brian L. and Gao, Xiaojing J.},
+  title = {Efficient generation of epitope-targeted antibodies with Germinal},
+  journal = {Nature Biotechnology},
+  year = {2026},
+  doi = {10.1038/s41587-026-03187-0},
+  url = {https://doi.org/10.1038/s41587-026-03187-0},
+  abstract = {Obtaining antibodies to specific protein targets is a widely important yet experimentally laborious process. Meanwhile, computational methods for antibody design have been limited by low success rates that require resource-intensive screening. Here we introduce Germinal, a broadly enabling generative pipeline that designs antibodies against specific epitopes with nanomolar binding affinities while requiring only low-n experimental testing. Our method co-optimizes antibody structure and sequence by integrating a structure predictor with an antibody-specific protein language model to perform de novo design of functional complementarity-determining regions onto a user-specified structural framework. When tested against four diverse protein targets, Germinal designed functional antibodies across all targets and binder formats, testing only 43–101 designs for each antigen. Validated designs also exhibited robust expression in mammalian cells and high sequence and structural novelty. We provide open-source code and full computational and experimental protocols to facilitate wide adoption.}
+}
+
+@article {Levine2026.01.14.699389,
+	author = {Levine, Simon and King, Jonathan Edward and Stern, Jacob and Grayson, David and Wang, Raymond and Yin, Rui and Lupo, Umberto and Kulyte, Paulina and Brand, Ryan Matthew and Bertin, Tristan and Pfingsten, Robert and Cejovic, Jovan and Chung, Chelsea and Luton, Breanna K. and Hagemann, Andrew and Haile, Robel and Medina, Elliot and Panwar, Pankaj and Dubrovskyi, Oleksii and LaCombe, Chase and Anderson, Zahra and Mildh, Derrik and Benjamin, Scott and Kaiser, Joe and Ferron, Joseph and Sarrico, Marta and Kershner, Alexandria and Mishra, Apurva and Ejan, Kai R. and Marsh, Emily K. and Bringas, Paul and Vilaychack, Phetsamay and Chapman, Kyra and Ripley, Jacob and Gowda, Muttappa and Collins, Kathryn M. and McCloskey, Cailen M. and Joseph, Jeremiah S. and Ripley, Rylee and Abdulhaqq, Shaheed A. and Spencer, David and DeVine, Tiffany and Feltner, Audree and Guerin, Michael and Goby, Jeffrey and Hendricks, Jesse and Castillo, Danielle and McClain, Sean and Ganini, Douglas and Shpiel, Derek and Mategko, James and Garcia, Eder Cruz and Zabet-Moghaddam, Masoud and Sutton, John M. and Guo, Zheyuan and West, Sean M. and Iyer, Janani S. and Shanehsazzadeh, Amir},
+	title = {Origin-1: a generative AI platform for de novo antibody design against novel epitopes},
+	elocation-id = {2026.01.14.699389},
+	year = {2026},
+	doi = {10.64898/2026.01.14.699389},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Generative artificial intelligence has advanced antibody discovery, yet de novo design of therapeutic antibodies against targets with {\textquotedblleft}zero-prior{\textquotedblright} epitopes remains a fundamental challenge. We define {\textquotedblleft}zero-prior{\textquotedblright} epitopes as target sites lacking structural data from any reported antibody-antigen or protein-protein complex involving the target. Here we present Origin-1, a generative AI platform that overcomes this by integrating epitope-conditioned all-atom structure generation, paired complementarity determining region sequence design, and a specialized co-folding-based scoring protocol to select antibody designs predicted to be high-confidence, specific binders with favorable developability. We evaluated Origin-1 on a panel of ten targets selected to have no available protein{\textendash}protein complex structures and minimal homology (<=60\% sequence identity) to proteins with known complexes, creating stringent design conditions. In fewer than one hundred design attempts per target, we identified developable, specific antibodies, validated across multiple biophysical and developability assays, for four targets: COL6A3, AZGP1, CHI3L2, and IL36RA, with functional inhibition demonstrated for IL36RA. Cryogenic electron microscopy confirmed the atomic accuracy of our designs, revealing complexes that closely matched the computational models with high structural fidelity (3.0-3.3 {\r A} resolution; 0.83-0.91 DockQ). Furthermore, we employed AI-guided affinity maturation to optimize a de novo antibody binder against IL36RA, producing functional antagonists with sub-nanomolar affinities and a top EC50 of 12.3 nM. These results demonstrate a framework for targeting epitopes without structural precedent, expanding the programmable therapeutic antibody landscape.Competing Interest StatementThe authors are current or former employees, contractors, interns, or executives of Absci Corporation and may hold shares in Absci Corporation.},
+	URL = {https://www.biorxiv.org/content/early/2026/05/05/2026.01.14.699389},
+	eprint = {https://www.biorxiv.org/content/early/2026/05/05/2026.01.14.699389.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Abanades2026.09.24.753155,
+	author = {Abanades, Brennan and Roncoli, Andrea and Bhagawati, Maniraj and Kessel, Pan and Imhof-Jung, Sabine and Doerr, Dominique and Schilz, Jonas and Vasilaki, Stefania and Seeger, Franziska and Bonvin, Alexandre M.J.J. and Bonneau, Richard and Gligorijevic, Vladimir and Vangone, Anna},
+	title = {MIMOSA: Guiding De Novo Antibody Design with Natural Interaction Fingerprints},
+	elocation-id = {2026.09.24.753155},
+	year = {2026},
+	doi = {10.64898/2026.09.24.753155},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {De novo antibody design promises to transform therapeutic antibody and nanobody discovery. Yet, success remains inconsistent across targets, with generative models often yielding no experimentally validated binders. Here we introduce MIMOSA (MIMic-Oriented Structural Antibody generation), a model-agnostic, inference-time framework that constrains diffusion-based antibody design pipelines to reproduce the interaction geometry and chemistry of a target{\textquoteright}s known cognate binder interface. Rather than searching for a productive interface from scratch, MIMOSA constrains generation around residue identities and geometries already known to support binding, while allowing the generative model to complete the surrounding antibody interface. We test MIMOSA on different interface topologies: contiguous motifs that fit within a single CDR loop and spatially dispersed hotspots distributed across the paratope. Applied without retraining to two architecturally distinct generators (RFAntibody and BoltzGen), this framework delivers experimentally validated binders{\textendash}achieving sub-micromolar to single-digit nanomolar affinities{\textendash}at 20{\textendash}26\% hit rates on three targets on which unconstrained methods produce zero or near-zero binders: KEAP1, uPA, and IL-8. By turning any target with a structurally characterised cognate binder into an accessible de novo design problem, this framework broadens the practical reach of generative antibody design to targets where unconstrained approaches currently fail.Competing Interest StatementThe authors have declared no competing interest.},
+	URL = {https://www.biorxiv.org/content/early/2026/09/29/2026.09.24.753155},
+	eprint = {https://www.biorxiv.org/content/early/2026/09/29/2026.09.24.753155.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {GonzalezHernandez2026.09.06.749721,
+	author = {Gonzalez Hernandez, Ferran and Turnbull, Oliver M and Sultana, Maliha and Rold{\'a}n-Mart{\'\i}n, Lorena and Kumar, Rohan J and Diethe, Tom and Croasdale-Wood, Rebecca and Deane, Charlotte and Oglic, Dino},
+	title = {Generative Language Modeling for Antibody CDR Grafting and Alignment-driven De Novo Design},
+	elocation-id = {2026.09.06.749721},
+	year = {2026},
+	doi = {10.64898/2026.09.06.749721},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Antibodies recognise their targets through hypervariable complementarity-determining regions (CDRs), which are interleaved with conserved frameworks in sequence space, making de novo CDR design an infilling problem. Autoregressive models generate residues left-to-right, which precludes full framework context during CDR generation and conflates framework and CDR likelihoods, leaving no natural prompt{\textendash}response interface for feedback to steer generation. We present GenCDR, a family of LLaMa-based autoregressive language models that read all frameworks as a conditioning prompt and generate all CDRs jointly as a variable-length response, making CDR likelihoods a clean, separable target for reward attribution. The family comprises IgGenCDR, p-IgGenCDR, and NanoGenCDR, trained on unpaired, paired, and nanobody chains, respectively. GenCDR achieves the highest CDR recovery among autoregressive models and produces natural, diverse, human-like CDRs whose likelihoods correlate with fitness and developability assays. The prompt{\textendash}response boundary also enables principled alignment: reward signals for binding affinity, expression, or developability can be composed to steer CDR generation. Over four rounds of alignment against antibody{\textendash}antigen co-folding and developability objectives, we find that NanoGenCDR, which uses no explicit antigen encoding, can reach in silico structural interface metrics competitive with those of a structure-conditioned diffusion pipeline at roughly half the sampling budget, with more natural, developable designs. The same interface can be extended to integrate experimental feedback, opening a path to closed-loop antibody de novo design.Code and pre-trained models for GenCDR are available at https://github.com/AstraZeneca/GenCDR.Competing Interest StatementThe authors have declared no competing interest.},
+	URL = {https://www.biorxiv.org/content/early/2026/09/10/2026.09.06.749721},
+	eprint = {https://www.biorxiv.org/content/early/2026/09/10/2026.09.06.749721.full.pdf},
+	journal = {bioRxiv}
+}
+@article{10.1093/bib/bbag436,
+    author = {Kohout, Pavel and Lacko, David and Musil, Milos and Borko, Simeon and Stepanek, Martin and Velecky, Jan and Kabourek, Petr and Khan, Rayyan Tariq and Rosinska, Monika and Damborsky, Jiri and Mazurenko, Stanislav and Bednar, David},
+    title = {FireProtASR 2.0: evolution-guided Design of Protein Ancestors and Successors with phylogenetics and machine learning},
+    journal = {Briefings in Bioinformatics},
+    volume = {27},
+    number = {4},
+    pages = {bbag436},
+    year = {2026},
+    month = {07},
+    abstract = {Evolution-guided protein design remains one of the most effective strategies for engineering proteins with enhanced stability, activity, or specificity. To make these approaches more accessible, we previously developed FireProtASR—a fully automated pipeline for ancestral sequence reconstruction (ASR). Here, we present FireProtASR 2.0, a significantly enhanced version that extends the design space beyond ancestral inference by integrating a successor sequence predictor (SSP) and a generative model based on variational autoencoders (VAEs). These new modules enable both ‘prospective’ and ‘retrospective’ evolutionary design strategies. The SSP module predicts likely future mutations based on site-wise evolutionary trends, and the method was previously validated through in silico benchmarks, demonstrating improvements in thermostability and activity. The VAE module captures global evolutionary constraints in a low-dimensional latent space, from which novel functional ancestral-like variants can be sampled. The VAE-based design strategy was previously validated experimentally on the haloalkane dehalogenase family, yielding variants with enhanced thermostability while maintaining catalytic activity. Both these modules are newly available in FireProtASR in a fully automated pipeline, guiding the users via an interactive graphical user interface. With expanded functionality, modernized user interface, and a more robust backend, FireProtASR 2.0 provides a comprehensive, accessible, and fully automated platform for evolutionary-based protein engineering (https://loschmidt.chemi.muni.cz/fireprotasr/).},
+    issn = {1477-4054},
+    doi = {10.1093/bib/bbag436},
+    url = {https://doi.org/10.1093/bib/bbag436},
+    eprint = {https://academic.oup.com/bib/article-pdf/27/4/bbag436/70811774/bbag436.pdf},
+}
+
+@article{
+doi:10.1073/pnas.2536965123,
+author = {Divyanshu Shukla  and Jonathan Martin  and Faruck Morcos  and Davit A. Potoyan },
+title = {A structure-aware generative AI framework for revealing functional relationships in protein families},
+journal = {Proceedings of the National Academy of Sciences},
+volume = {123},
+number = {40},
+pages = {e2536965123},
+year = {2026},
+doi = {10.1073/pnas.2536965123},
+URL = {https://www.pnas.org/doi/abs/10.1073/pnas.2536965123},
+eprint = {https://www.pnas.org/doi/pdf/10.1073/pnas.2536965123},
+abstract = {Proteins can be studied through their sequence statistics or structural properties. These represent complementary views that are useful but lack a quantitative framework to tell, family by family, which is most informative and how to combine them. We introduce a framework that builds both views in parallel: amino acid (AA) alignments are translated into parallel alignments over a 3D interaction (3Di) structure-informed alphabet. Variational autoencoders compress each into a two-dimensional map, and direct coupling analysis places a shared coevolutionary energy on both maps, turning them into latent generative landscapes. On these landscapes, we define information-theoretic distance metrics that quantify how sequence changes drive structural and functional variation in protein families. We demonstrate the framework on five families: in malate dehydrogenases, the 3Di landscape identifies the structurally conserved scaffold that this family uses to encode thermal adaptation via sequence variability revealed in the AA landscape. In globins and transient receptor potential melastatin (TRPM), the 3Di landscape recovers known functional subfamilies. In the Flaviviridae E1 and E2 glycoproteins, structure reveals evolutionary relationships invisible at the sequence level. Because many sequences encode the same fold, our framework lets us disentangle family-sequence variability from structural and functional variation. These generative landscapes allow sampling near functional regions, and we show they can help us gain mechanistic insight into the evolutionary forces shaping sequence–structure–function variation and guide the design of new proteins.}
+
+@article{Didi2026LatentGenerativeSearch,
+  author = {Didi, Kieran and Reidenbach, Danny and Penner, Matthew and Ravichandran, Supriya and Case, Marshall and Nichols, Mike and Swanson, Erik and Reis, Alex and Prescott, Maggie and Qian, Yue and Qian, Dongming and Yang, Jingjing and Li, Weiji and Li, Le and Shonai, Daichi and Gay, Sean and Mallik, Bhoomika Basu and Chim, Ho Yeung and Chen, Liurong and Juanatey, Miguel Atienza and Klein, Hubert and Rieger, Dominic and Schlegel, Phillip and Macintyre, Anna U and Secor, Maxim and Granata, Daniele and Cha, Sooyoung and Cao, Zhonglin and Zhou, Guoqing and Geffner, Tomas and Chen, Xi and Livne, Micha and Zhang, Zuobai and Zhang, Tianjing and Gion, Kyle and Bronstein, Michael M and Steinegger, Martin and Deibler, Kristine and Soderling, Scott and Schoeder, Clara T and Khmelinskaia, Alena and Hollfelder, Florian and Dallago, Christian and Kucukbenli, Emine and Vahdat, Arash and Ogden, Pierce and Kreis, Karsten},
+  title = {Latent generative search unlocks de novo design of untapped biomolecular interactions at scale},
+  journal = {bioRxiv},
+  year = {2026},
+  doi = {10.64898/2026.09.12.751118},
+  url = {https://doi.org/10.64898/2026.09.12.751118},
+  abstract = {De novo protein design has advanced rapidly, yet designing binders to polar, solvent-exposed epitopes and small, flexible ligands remains challenging. Such hydrated surfaces and flexible molecules, including carbohydrates, provide few of the hydrophobic contacts favoured by current methods and have largely resisted de novo binders. To address this challenge, here we introduce latent generative search for binder design, a novel framework that uses reward-guided search at inference time to steer the Proteína-Complexa generative model. The model codesigns sequence and structure - generating them together in a continuous latent space - and thereby removes the inverse-folding step on which current methods rely. In a screen of more than one million designs by multiplexed phage display, latent generative search produced more validated binders than every other method tested, its codesigned sequences surpassing post hoc redesign. It delivered high-affinity binders across therapeutic receptors, a viral attachment protein and intracellular signalling targets. Our approach also accessed previously untapped biology, generating the first de novo proteins that bind a free carbohydrate, including one that discriminates between blood-group antigens - a polar, flexible target class beyond the reach of current design methods.}
+}
+
+
+@article{Campbell_2026,
+doi = {10.1088/2632-2153/ae4b07},
+url = {https://doi.org/10.1088/2632-2153/ae4b07},
+year = {2026},
+month = {mar},
+publisher = {IOP Publishing},
+volume = {7},
+number = {2},
+pages = {025037},
+author = {Campbell, Quintina and Cox, Sam and Medina, Jorge and Watterson, Brittany and White, Andrew D},
+title = {MDCrow: automating molecular dynamics workflows with large language models},
+journal = {Machine Learning: Science and Technology},
+abstract = {Molecular dynamics (MD) simulations are essential for understanding biomolecular systems but remain challenging to automate. Recent advances in large language models (LLMs) have demonstrated success in automating complex scientific tasks using LLM-based agents. In this paper, we introduce MDCrow, an agentic LLM assistant capable of automating MD workflows for proteins. MDCrow uses chain-of-thought over 40 expert-designed tools for handling and processing files, setting up simulations, analyzing the simulation outputs, and retrieving relevant information from literature and databases. We assess MDCrow’s performance across 25 common tasks of varying complexity, and we evaluate the agent’s robustness to difficulty and prompt style. gpt-4o is able to complete increasingly complex tasks with low variance, followed closely by llama3-405b, a compelling open-source model. While prompt style does not influence the best models’ performance, it has significant effects on smaller models.}
+}
+
+@inproceedings{wang-etal-2026-mdforge,
+    title = "{MDF}orge: Agentic Molecular Dynamics Pipeline Design under Sparse Simulator Feedback",
+    author = "Wang, Zehong  and
+      Ma, Yijun  and
+      Schmidt, Connor R.  and
+      Ma, Tianyi  and
+      Sun, Weixiang  and
+      Li, Ziming  and
+      Guo, Xiaoguang  and
+      Zhang, Chuxu  and
+      Webber, Matthew J.  and
+      Ye, Yanfang",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond",
+    booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.emnlp-main.672/",
+    doi = "10.18653/2026.emnlp-main.672",
+    pages = "15482--15507",
+    ISBN = "979-8-89176-459-0",
+    abstract = "Molecular dynamics (MD) is the canonical in-silico method for atomistic molecular science, simulating molecular behavior from first-principles physics. Designing an MD pipeline for a new system requires substantial expert knowledge: running it on even one molecule is expensive, ruling out trial-and-error. We automate this expert pipeline-design process with an LLM agent. Unlike existing MD agents that orchestrate a predefined tool set, we treat pipeline design as open-ended code generation in which the agent{'}s behavior is reshaped online by verbal reward. Specifically, we build MDForge, an LLM agent whose in-context update rule densifies the sparse reward via a multi-agent debate among physics experts. On three SAMPL host{--}guest binding free-energy benchmarks (CB[7], OAH, CBClip), MDForge automatically designs MD pipelines competitive with human experts. Deployed on a library of unseen candidate guests, its CB[7] pipeline discovers a novel binder that wet-lab competition NMR confirms is a high-affinity, picomolar CB[7] binder ($K_a \approx 8 \times 10^{12}${~}M$^{-1}$). Our data and code are available at \url{https://github.com/Zehong-Wang/MDForge}."
+}
+
+@misc{mohanty2026chatatommultiagentllmmolecular,
+  title={ChatAtom: A Multi-Agent LLM System for Molecular Dynamics Simulation and Visualization},
+  author={Trupti Mohanty and Ming Du and Mitchell A. Wood and Brad L. Boyce and Remi Dingreville and Mathew J. Cherukara},
+  year={2026},
+  eprint={2611.26782},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  doi={10.48550/arXiv.2611.26782},
+  url={https://arxiv.org/abs/2611.26782}
+}
+@article{Amini31122026,
+author = {Amini, Samad and Huang, Yimin and Julian, Mark and Palmer, Christina and Sciabola, Simone and Wang, Ye},
+title = {Application of protein language models for antibody developability prediction},
+journal = {mAbs},
+volume = {18},
+number = {1},
+pages = {2647489},
+year = {2026},
+publisher = {Taylor \& Francis},
+doi = {10.1080/19420862.2026.2647489},
+
+    note ={PMID: 41860336},
+
+
+URL = { 
+    
+        https://doi.org/10.1080/19420862.2026.2647489
+    
+    
+
+},
+eprint = { 
+    
+        https://doi.org/10.1080/19420862.2026.2647489
+    
+    
+
+}
+
+}
+
+@article{Chungyoun2026,
+  author = {Chungyoun, Michael and Gray, Jeffrey J.},
+  title = {FLAb2: Benchmarking reveals that protein AI models cannot yet consistently predict developability properties},
+  journal = {Patterns},
+  year = {2026},
+  volume = {7},
+  number = {11},
+  doi = {10.1016/j.patter.2026.101713},
+  url = {https://doi.org/10.1016/j.patter.2026.101713},
+  abstract = {We introduce the Fitness Landscape for Antibodies (FLAb2), the largest public benchmark for therapeutic antibody design, comprising developability data for over 4 million antibodies across 32 studies and covering 7 properties: thermostability, expression, aggregation, binding affinity, pharmacokinetics, polyreactivity, and immunogenicity. Evaluating 30 AI and biophysical models, we find that most (80%) fail to produce statistically significant correlations. No model performs well across all properties. Some pretrained models (IgLM, ProGen2, Chai-1, ESM2, ISM, and IgFold) show significant zero-shot correlations for select properties. Fine-tuning with ≥102 points helps for thermostability, aggregation, and binding though polyreactivity and pharmacokinetics lack sufficient data. With enough data (103 points), a fine-tuned one-hot encoding model matches billion-parameter models. Training data matters more than architecture, and intrinsic properties (thermostability) are predicted more readily than extrinsic ones (immunogenicity and pharmacokinetics). Partial correlation analysis shows that germline distance accounts for ?37% of language models? apparent predictive power.}
+}
+
+@article{Erasmus2026,
+  author = {Erasmus, M. Frank and Bedinger, Daniel and Hopkins, Elizabeth and Ferguson, Ginger and Strickler, Justine and Graff, Christilyn P. and Summers, Samantha R. and Capehart, Stacy L. and Slocum, Joshua D. and Richardson, Crystal and Kumar, Sumit and Sun, Zhifei and Shang, Yujie and Zhang, Jixian and Gu, Ming and Yi, Lixia and Wellner, Alon and Zheng, Shuangjia and Lu, Wei and Sormanni, Pietro and Greenig, Matthew and Zhang, Haiping and Mann, Brendan T. and Baghbanzadeh, Mahdi and Rahnavard, Ali and Moore, Gregory L. and Sun, Huaiyu and Ding, Ying and Nisthal, Alex and Kanodia, Jitendra and Bernett, Matthew J. and Pélissier, Aurélien and Shao, Yanjun and Rodriguez Martinez, Maria and Ramesh, Karthik and Nastri, Horacio and Evers, Andreas and Abdelatif, Anhar and Bordner, Andrew J. and Bordyuh, Mykola and Heo, Lim and Kidd, Brian A. and Serhat Tetikol, H. and Wei, Shuai and Shin, Jung-Eun and Peckner, Ryan and Manley, Leigh and Lunge, Ajitesh and Devasurmutt, Yashas and Guloglu, Bora and Copoiu, Liviu and McGibbon, Miles and Fernandez-Quintero, Monica L. and Mishra, Nitesh and Callaghan, Sean M. and Swanson, Olivia M. and Bader, Daniel L. V. and Ferguson, James A. and Raghavan, Sai S. R. and Nemoz, Benjamin and Maillie, Colleen A. and Bowman, Charles and Briney, Bryan and Ward, Andrew B. and Marcatili, Paolo and Akbar, Rahmad and He, Bing and Wu, Fandi and Yao, Jianhua and Hu, Bin and Kucer, Michal and Gibson, Kaetlyn Rose and Somasundaram, Rahul and Hung, Li-Wei and Kaszuba, Tomasz and Fremont, Daved H. and Jeong, Hyeongsun and Kurella, Vinodh Babu and Malhotra, Shipra and Kumar, Satyendra and Liu, Yanyun and Xu, Lingling and Misa, Joshua and John, Alexander Nicholas St. and Vogt, Jeff and Dávila-Hernández, Fátima A. and Xu, Da and Chungyoun, Michael and Huggan, Zyaja D. and Gray, Jeffrey J. and Parkinson, Jonathan and Ko, Young Su and Wang, Wei and Geiger, Franziska and Ziegler, Jonathon D. and Haas, Nikhil and Challacombe, Chance and Qamar, Ahmad and Singh, Akshita and Tang, Yi-Ching and An, Zhiqiang and Jiang, Xiaoqian and Kim, Yejin and Zhao, Xinyan and Swanson, Erik and Klattig, Jürgen and Winkler, Karsten and Bataa, Tschimegma and Sandig, Volker and Denzler, Lilian and Liu, Chunan and Brezski, Randall J. and Spector, Laura and Perea-Schmittle, Katheryn and D’Angelo, Sara and Ferrara, Fortunato and Bradbury, Andrew R. M.},
+  title = {A blinded, prospective benchmark of in silico antibody discovery anchored to experimental affinity and developability},
+  journal = {Nature Biotechnology},
+  year = {2026},
+  doi = {10.1038/s41587-026-03238-6},
+  url = {https://doi.org/10.1038/s41587-026-03238-6},
+  abstract = {Experimentally validated prospective, blinded benchmarks are needed to separate durable advances from hype in computational antibody design. Here AIntibody, a challenge inspired by the Critical Assessment of Structure Prediction, tests 511 artificial intelligence (AI)-designed or predicted antibodies from 29 organizations on three tasks: in silico affinity maturation from phase 1 sequencing outputs, affinity ranking within heavy-chain complementarity-determining region 3 (HCDR3) clusters of a selection output and CDR design of proteins not included in a selection output. Validated with diverse experimental assays, several groups produced developable antibodies with affinities <100 pM. However, these successes were exceptions that did not transfer across tasks. Affinity-matured antibodies were modeled effectively. Except for one model, predicting high-affinity clones from clustered HCDR3 datasets was worse than random clone picking. Out-of-library design was highly variable for most method submissions, with many failing to outperform standard selections. The AIntibody challenge shows that AI can optimize antibodies in defined, biologically grounded regimes, in addition to highlighting critical gaps including affinity prediction and library-inspired antibody design and cross-task generalization.}
+}
+
+@article{10.1093/abt/tbag039,
+    author = {Jiang, Qianhui and Guan, Jiahui and Yu, Dan and Singh, Pradeep and Pelekos, George and Lo, Edward Chin Man and Wang, Junwen},
+    title = {Beyond affinity: AI-supported developability assessment and multi-objective optimization in antibody development},
+    journal = {Antibody Therapeutics},
+    volume = {9},
+    number = {4},
+    pages = {508-520},
+    year = {2026},
+    month = {10},
+    abstract = {Therapeutic antibodies are a major class of medicines, but high target affinity alone does not ensure manufacturability, stability, safety, or clinical success. Developability has therefore become a central constraint in antibody engineering and has pushed the field beyond affinity-first screening toward multi-objective decision-making. Machine-learning-based models increasingly integrate antibody sequence, structure, interaction, and assay data to estimate properties such as affinity, specificity, aggregation, viscosity, solubility, stability, immunogenicity, and pharmacokinetics before experimental testing. In practice, these models are most useful when they help prioritize experiments rather than replace empirical evaluation. Here, we review the data resources used for antibody developability modeling, the main classes of property predictors, and optimization frameworks that balance competing design objectives. We cover Pareto optimization, Bayesian optimization, active learning, and conditional generative modeling, and discuss how these approaches are being adapted to bispecific antibodies and nanobodies. We argue that AI is most useful when model outputs are interpreted in the context of assay design, uncertainty, and antibody format, and when they are used to guide candidate selection and experimental design rather than serve as stand-alone surrogates for developability.},
+    issn = {2516-4236},
+    doi = {10.1093/abt/tbag039},
+    url = {https://doi.org/10.1093/abt/tbag039},
+    eprint = {https://academic.oup.com/abt/article-pdf/9/4/508/70410162/tbag039.pdf},
+}
+
+@article{Kuo2026,
+  author = {Kuo, Yun-Huai and Brown, Chloe N. and Akin, Ece and Xie, Yunxuan and Tessier, Peter M.},
+  title = {Multi-objective antibody design and optimization using machine learning},
+  journal = {Nature Reviews Bioengineering},
+  year = {2026},
+  volume = {4},
+  number = {8},
+  pages = {778--792},
+  doi = {10.1038/s44222-026-00444-4},
+  url = {https://doi.org/10.1038/s44222-026-00444-4},
+  abstract = {Antibodies, ranging from conventional immunoglobulins to single-domain and bispecific antibodies, are developed for a wide spectrum of therapeutic and diagnostic applications. However, lead antibodies are commonly engineered to optimize one or more key properties, including affinity, specificity, polyreactivity, stability, aggregation and immunogenicity, and trade-offs among these attributes frequently hinder the development of variants suitable for clinical use. Furthermore, identifying lead candidates with desirable properties typically requires multiple rounds of experimental screening and evaluation, particularly when targeting pre-selected epitopes or challenging, high-value targets such as G protein-coupled receptors (GPCRs), ion channels and multipass membrane proteins. Artificial intelligence (AI) and machine learning (ML) methods can streamline experimental screening and antibody generation methods. In this Review, we discuss both computational multi-objective optimization of existing antibodies and de novo antibody design. The application of AI and ML methods has the potential to overcome current bottlenecks in antibody development and accelerate the generation of improved therapeutics for human health.}
+}
+@article {Zhu2026.02.02.703197,
+	author = {Zhu, Yiheng and Ma, Jian and Yin, Mingze and Wu, Jialu and Tang, Lin and Zhang, Zhiyun and Li, Qiuyi and Feng, Shikun and Liu, Haiguang and Qin, Tao and Yan, Junchi and Hsieh, Chang-Yu and Hou, Tingjun},
+	title = {Ophiuchus-Ab: A Versatile Generative Foundation Model for Advanced Antibody-Based Immunotherapy},
+	elocation-id = {2026.02.02.703197},
+	year = {2026},
+	doi = {10.64898/2026.02.02.703197},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Antibodies exhibit extraordinary specificity and diversity in antigen recognition and have become a central class of therapeutics across a wide range of diseases. Despite this clinical success, antibody design remains fundamentally challenging. Antibody function emerges from intricate and highly coupled interactions between heavy and light chains, which complicate sequence-function relationships and limit the rational design of developable antibodies. Here, we reveal that modeling antibody sequence space at the level of paired heavy and light chains is essential to faithfully capture inter-chain dependencies, enabling a deeper understanding of antibody function and facilitating antibody discovery. We present Ophiuchus-Ab, a generative foundation model pre-trained on largescale paired antibody repertoires within a diffusion language modeling framework, unifying antibody generation and representation learning in a single probabilistic formulation. This framework excels diverse antibody design tasks, including CDR infilling, antibody humanization, and light-chain pairing. Beyond generation, diffusion-based pre-training yields transferable representations that enable accurate prediction of antibody properties, including developability, binding affinity, and specificity, even in low-data regimes. Together, these results establish Ophiuchus-Ab as a versatile foundation model for modeling antibodies, providing a foundation for next-generation antibody-based immunotherapy.Competing Interest StatementThe authors have declared no competing interest.},
+	URL = {https://www.biorxiv.org/content/early/2026/02/04/2026.02.02.703197},
+	eprint = {https://www.biorxiv.org/content/early/2026/02/04/2026.02.02.703197.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Aglietti2026.10.21.760573,
+	author = {Aglietti, Robin A. and Ansari, Ramin and Bowers, Peter M. and Buelles, Tim-Henrik and Chauvin, Hadrien and Duplay, Thibault M. and El Hibouri, Mohamed and Jorda, Julien and Laniado, Joshua and Malago, Matthias M. A. and Meador, Kyle and Polovina, Anya and Polyak, Katty and Sosna, Justyna and Tacke, Robert and Yeates, Todd O. and Zanini, Lucas},
+	title = {Design of full-length agonist and antagonist antibodies for hard targets},
+	elocation-id = {2026.10.21.760573},
+	year = {2026},
+	doi = {10.64898/2026.10.21.760573},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Therapeutic antibodies have transformed modern medicine, yet conventional discovery relies on lengthy experimental workflows, offers limited control over how antibodies engage their targets, and struggles to deliver candidates across many important target classes. Despite recent advances in computational protein design, generating full-length antibodies with desired functional activity and favorable developability profiles remains challenging. Here we present an end-to-end computational design pipeline built around Pythia-1, an all-atom generative model that reasons jointly over amino acid sequence and three-dimensional atomic structure under explicit design constraints. We generated candidates in full-length human immunoglobulin G (IgG) format across 22 therapeutic targets spanning receptor ectodomains, cytokines, growth factors, and G protein-coupled receptors (GPCRs), a particularly challenging target class for antibody discovery. Following a single computational design round, experimental screening of at most 48 candidates per target identified antibodies with single-digit nanomolar affinities for soluble proteins and single-digit nanomolar cell-binding EC50 values for GPCRs. The pipeline{\textquoteright}s ability to target specified epitopes and conformational states enabled the design of antibodies with agonist and antagonist activity. In vitro characterization demonstrated target-specific engagement and potent functional modulation, with single-digit nanomolar inhibitory potency in functional assays for a range of targets, including multiple GPCRs. To our knowledge, this study provides the first demonstration of both GPCR agonism and antagonism by de novo designed full-length IgG antibodies. We incorporated key developability and manufacturability requirements into the initial designs by conditioning generation on human germline frameworks and applying sequence constraints to limit known liabilities. The resulting antibody designs exhibited biophysical profiles comparable to or better than those of clinical-stage therapeutic controls. We provide the complete sequences of all lead candidates to support independent experimental validation and further development. Together, these findings demonstrate that our technology can deliver antibodies with programmable function and key properties expected of lead candidates, opening opportunities for first-in-class therapeutics against hard-to-drug targets.Competing Interest StatementThis work was conducted by employees of Pythia Labs.},
+	URL = {https://www.biorxiv.org/content/early/2026/10/26/2026.10.21.760573},
+	eprint = {https://www.biorxiv.org/content/early/2026/10/26/2026.10.21.760573.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Peer2026.08.03.742397,
+	author = {Peer, Michael and Amit, Inbar and Diesendruck, Yael and Erlich, Ziv and Ben David, Yonit and Gadrich, Meital and Oren, Nino and Hartman, Tzvika and Fischman, Sharon and Nimrod, Guy and Strajbl, Marek and Haleva, Avi and Shilon, Reshef and Sasson, Yehezkel and Barak-Fuchs, Reut and Meir, Itzhak and Danielpur, Liron and Mor-Scheerer, Yuval and Dubovski, Nitzan and Vana, Tal and Hadar, Dagan and Voropaev, Anna and Fastman, Yair and Ofran, Yanay},
+	title = {Dual-Specific Antibody Design Using Artificial Intelligence},
+	elocation-id = {2026.08.03.742397},
+	year = {2026},
+	doi = {10.64898/2026.08.03.742397},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Multibodies, or {\textquotedblleft}two-in-one{\textquotedblright} Immunoglobulin G (IgG) antibodies, are standard symmetrical IgG molecules engineered to competitively bind more than one antigen within a single variable fragment (Fv) binding surface. This format merges the functional advantages of bispecifics, such as multi-target binding and dynamic adaptation to target concentrations, with the superior manufacturing, developability, pharmacokinetics, and avidity of monospecific IgGs. Moreover, the co-accommodation of multiple paratopes on a single set of 6 CDRs introduces new functional possibilities that can improve efficacy and safety. Multibodies can, therefore, be thought of as force multipliers: for any format of antibodies, or fragments thereof, multibodies can bind double the number of epitopes compared to standard antibodies. While these advantages were recognized more than 15 years ago, the systematic design of multibodies has been intractable due to the challenge of optimizing two binding specificities into one Fv region, without having one of them compromising the other and without inducing poly-reactivity. To overcome this engineering barrier, we have developed an artificial intelligence (AI)-assisted computational platform that enables the design of functional multibodies against virtually any pair of targets. We applied the platform to design nine multibodies combining 15 different unrelated targets. We obtained therapeutic-grade multibodies that bind each desired pair of targets. We demonstrate that the generated multibodies possess excellent developability, high affinity, and stringent specificity, comparing favorably to clinical monospecific benchmarks. Critically, we show that these multibodies exhibit superior functional activity across a diverse range of mechanisms of action (MOAs), including internalization, T-cell engagement, and immune system modulation. This capability to reliably engineer versatile multibodies opens a new domain in antibody therapeutics, enabling complex multipharmacology and novel functions within a natural, cost-effective, and highly developable format. Two of these multibodies are currently in IND enabling studies, with first in human studies expected in 2026. The timeline from idea to a fully optimized, developable, lead candidate, ready for IND enabling studies, is 9 months.Competing Interest StatementThe authors are current or former employees of Biolojic Design.},
+	URL = {https://www.biorxiv.org/content/early/2026/08/05/2026.08.03.742397},
+	eprint = {https://www.biorxiv.org/content/early/2026/08/05/2026.08.03.742397.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Altieri2026.04.17.719295,
+	author = {Altieri, Nicholas and Harman, Joseph L. and Noble, David and Murakowska, Natasha and Eng, Alexander and McGowan, Kerry L. and Goodnight, Davis and DiPeso, Lucian and Shikany, Colleen and Engelhart, Emily and Homad, Leah J. and Lahman, Miranda C. and Gandhi, Shyam and Goodwin, Mackenzie and Herbst, Kendrick and Lin, Charles and McMurray, Margot and Barrett, Juliana and Agarwal, Aditya A. and Harrang, James and Emerson, Ryan O. and Lopez, Randolph M. and Younger, David A. and Lange, Adrian W.},
+	title = {The Synthetic Epitope Atlas: High-Throughput Design and Validation of De Novo Antibody-Antigen Complexes},
+	elocation-id = {2026.04.17.719295},
+	year = {2026},
+	doi = {10.64898/2026.04.17.719295},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {De novo antibody design models lack sufficient training data to reliably generalize. We demonstrate scalable generation of structural training data for machine learning-driven antibody design by linking in silico designs of antibody-antigen complexes to high-throughput experimental binding validation. Using AlphaSeq, a yeast-based platform for measuring protein binding affinities, we measure the affinity and specificity of thousands of de novo {\textquotedblleft}synthetic epitope proteins{\textquotedblright} (SEPs) designed to bind to VHHs. The resulting Synthetic Epitope Atlas (SEPIA) pairs over 26 million on- and off-target affinity measurements with computationally designed VHH{\textendash}SEP {\textquotedblleft}pseudo-structures.{\textquotedblright} We validate strong, specific binding for 1,161 pseudo-structures and \&gt;75,000 VHH and SEP mutational variants. We show that these pseudo-structures complement existing structural databases and enable ML models to outperform confidence metrics commonly used to rank de novo antibody designs. Taken together, SEPIA establishes a scalable framework for improving de novo antibody design by augmenting sparse structural data with large-scale experimental binding data.Competing Interest StatementAll A-Alpha Bio-affiliated authors were employees of A-Alpha Bio, Inc. (A-Alpha Bio) at the time the research was performed, and own stock/stock options of A-Alpha Bio. A-Alpha Bio has a patent application relating to certain research described in this article.},
+	URL = {https://www.biorxiv.org/content/early/2026/04/19/2026.04.17.719295},
+	eprint = {https://www.biorxiv.org/content/early/2026/04/19/2026.04.17.719295.full.pdf},
+	journal = {bioRxiv}
+}
+
+@misc{indiciaea7920f0b4b14,
+  title = {An interpretable open platform for sequence-based antibody developability prediction},
+  author = {Nguyen, H. N. and Kothiwal, D. and Su, Y. and Kieu, M. A. and Cao, R. and Zhu, H. and Teixeira, A. A. R.},
+  year = {2026},
+  doi = {10.64898/2026.09.16.750421},
+  url = {https://searchbiorxiv.org/record/biorxiv\%3A10.64898\%2F2026.09.16.750421/an-interpretable-open-platform-for-sequence-based-antibody-developability-prediction},
+  note = {Source identifier: 10.64898/2026.09.16.750421}
+}
+
+@article{10.1093/bib/bbag459,
+    author = {Zhao, Jianxiong and Yan, Xiaoyun and Han, Junhai and Xie, Hao},
+    title = {Evidence-aware comparison of sequence-centric machine learning for antibody discovery and optimization},
+    journal = {Briefings in Bioinformatics},
+    volume = {27},
+    number = {4},
+    pages = {bbag459},
+    year = {2026},
+    month = {07},
+    abstract = {Sequence-centric machine learning is increasingly used across antibody discovery and optimization, from repertoire-scale representation learning to target-aware scoring and generative design. Cross-study comparison remains difficult because methods differ in target conditioning, molecular output, dataset construction, benchmark design, and validation evidence. We therefore conducted a structured mapping of primary antibody machine-learning studies reported from 2020 to 30 June 2026 and organized the literature using a three-layer functional stack—foundation priors, scorer–rankers, and generator–optimizers—and three analytical axes: conditioning interface, output granularity, and validation evidence profile. A standardized method-level synthesis is complemented by representative anchor cases and four framework-guided audits showing how split units, recovery metrics, computational proxies, and sequence novelty can change the interpretation of headline results. The framework separates training supervision and internal evaluation from complementary domains of independent validation and links increasing molecular commitment to broader evaluation needs. We also provide an operational reporting checklist for auditing datasets, splits, negative construction, generative evaluation, experimental attrition, and resource availability. The framework is intended as a comparative audit scaffold for evidence-aware interpretation rather than as a universal performance ranking or formal benchmarking standard.},
+    issn = {1477-4054},
+    doi = {10.1093/bib/bbag459},
+    url = {https://doi.org/10.1093/bib/bbag459},
+    eprint = {https://academic.oup.com/bib/article-pdf/27/4/bbag459/70783309/bbag459.pdf},
+}
+
+@Article{antib15050081,
+AUTHOR = {Szataniak, Ida and Packi, Kacper},
+TITLE = {The Evolution of Artificial Intelligence in Antibody Design: From Structure-Based Engineering to Generative Models},
+JOURNAL = {Antibodies},
+VOLUME = {15},
+YEAR = {2026},
+NUMBER = {5},
+ARTICLE-NUMBER = {81},
+URL = {https://www.mdpi.com/2073-4468/15/5/81},
+PubMedID = {42776794},
+ISSN = {2073-4468},
+ABSTRACT = {Background/Objectives: Artificial intelligence (AI) has transformed computational antibody engineering by enabling accurate prediction of antibody structures, rational optimization of therapeutic properties, and de novo antibody design. Recent advances in deep learning, protein language models, and generative AI have fundamentally changed the way antibodies are discovered and engineered. This review aims to present the historical evolution of computational antibody engineering, from early structure-based design strategies to modern AI-driven approaches, while highlighting the major computational tools, publicly available databases, current limitations, and future directions of the field. Methods: A comprehensive narrative review of the literature was conducted using PubMed, Scopus, Web of Science, and Google Scholar. Original research articles, methodological studies, and review papers published between 1985 and 2026 were evaluated. Publications were selected according to their scientific relevance, methodological quality, and contribution to the historical development of computational antibody engineering. Results: The review describes the progression of antibody engineering from phage display and structure-based computational methods to machine learning, deep learning, protein language models, and generative artificial intelligence. It summarizes key public databases supporting antibody research, discusses advances in antibody structure prediction and developability assessment, and reviews recent generative models capable of designing antibody sequences and structures. Current challenges, including limited experimental validation, dataset bias, prediction of highly flexible regions, model interpretability, and clinical translation, are also discussed. Conclusions: Artificial intelligence has fundamentally reshaped computational antibody engineering by integrating sequence, structural, and functional information into increasingly accurate predictive and generative frameworks. Although important challenges remain, recent developments indicate that AI-driven approaches will play an increasingly central role in the discovery and optimization of next-generation therapeutic antibodies.},
+DOI = {10.3390/antib15050081}
+}
+
+@article{Zhu2026ControllableProtein,
+  author = {Zhu, Yiheng and Kong, Zitai and Wu, Jialu and Yin, Mingze and Liu, Weize and Han, Yuqiang and Xu, Hongxia and Hsieh, Chang-Yu and Hou, Tingjun and Wu, Jian},
+  title = {Generative AI for controllable protein sequence design: A survey},
+  journal = {npj Drug Discovery},
+  year = {2026},
+  volume = {3},
+  number = {1},
+  pages = {19},
+  doi = {10.1038/s44386-026-00054-5},
+  url = {https://doi.org/10.1038/s44386-026-00054-5},
+  abstract = {The design of novel protein sequences with targeted functionalities underpins a central theme in protein engineering, impacting diverse fields such as drug discovery and enzymatic engineering. However, navigating this vast combinatorial search space remains a severe challenge due to time and financial constraints. This scenario is rapidly evolving as the transformative advancements in AI have been propelling the protein design field into a new era. In this survey, we systematically review recent advances in generative AI for controllable protein sequence design. To set the stage, we first outline the foundational tasks in protein sequence design in terms of the constraints involved and present key generative models and optimization algorithms. We then offer in-depth reviews of each design task and discuss the in silico evaluation approaches and pertinent applications. Finally, we identify the unresolved challenges and highlight research opportunities that merit deeper exploration.}
+}
+
+@article{10.1039/d5dd00435g,
+    author = {Vriza, Aikaterini and Kornu, Uma and Koneru, Aditya and Chan, Henry and Sankaranarayanan, Subramanian K. R. S.},
+    title = {Multi-agentic AI framework for end-to-end atomistic simulations},
+    journal = {Digital Discovery},
+    volume = {5},
+    number = {1},
+    pages = {440-452},
+    year = {2026},
+    month = {01},
+    abstract = { One of the main bottlenecks for the wide adoption of atomistic simulation pipelines for computational materials design is the high complexity of the workflows which many times requires the use of a diverse set of specialized toolkits and libraries. Here, we introduce a multi-agent artificial intelligence (AI) framework that autonomously performs end-to-end atomistic simulations, i.e. molecular dynamics (MD), with automated input and associated full suite of analyses, using large language models (LLMs) and multiple specialized AI agents. Our system orchestrates the entire simulation pipeline, from structure generation via Atomsk and interatomic potential discovery through automated web mining, to simulation setup and execution using LAMMPS on high-performance computing (HPC) platforms. Post-simulation, our agentic framework performs automated data analysis and visualization with popular analysis tools like OVITO and Phonopy. Each expert agent operates within a defined role, equipped with domain-specific functions and a shared memory context for coordination. Using a diverse set of representative elemental and alloy systems, we demonstrate the capability of our framework to execute a range of static and dynamic materials modeling tasks, including lattice parameter and cohesive energy estimation, elastic constants computation, phonon dispersion analysis, as well as perform MD simulations to determine dynamical properties that aid estimation of melting point. The results produced by the agents show strong agreement with those obtained by a human expert, highlighting the reliability of the agentic approach. By combining automation, reproducibility, and human-in-the-loop control, our framework lowers the barrier to the widespread adoption of scalable, AI-driven discovery tools in materials science. },
+    issn = {2635-098X},
+    doi = {10.1039/d5dd00435g},
+    url = {https://doi.org/10.1039/d5dd00435g},
+    eprint = {https://pubs.rsc.org/dd/article-pdf/5/1/440/1857237/d5dd00435g.pdf},
+}
+@article {Liu2026.04.21.719907,
+	author = {Liu, Ganggang and He, Mingjie and Sun, Liang and Chen, Fuxian and Zhang, Yu},
+	title = {An autonomous LLM-agent platform for computational binder design and conjugation-aware prioritization of antibody{\textendash}drug conjugates},
+	elocation-id = {2026.04.21.719907},
+	year = {2026},
+	doi = {10.64898/2026.04.21.719907},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Large language model (LLM) agents have automated tool use in chemistry, but orchestrating multi-step computational biology workflows{\textemdash}spanning structure prediction, protein design, and covalent conjugation{\textemdash}remains manually intensive. Here we present Open Intelligence Hub (OIH), an autonomous LLM-agent platform that dynamically plans and executes 32 containerised tools for protein binder design and antibody{\textendash}drug conjugate (ADC) prioritization. OIH introduces tier-based decision routing, ipSAE-guided interface filtering, and failure-to-knowledge distillation from 265 curated cases. Across five oncology targets, the agent correctly classified all five evaluated targets and required human correction for hotspot selection in only one case, producing binders ranked by ipSAE (Nectin-4 ipTM = 0.87, HER2 ipTM = 0.85). A controlled ablation suggests that the agent{\textquoteright}s PPI-informed routing yields improved downstream ipTM and ipSAE scores than epitope-guided alternatives. The LLM-agnostic architecture enables deployment with local or commercial models without pipeline changes. All results are computational predictions awaiting experimental validation.Competing Interest StatementThe authors have declared no competing interest.},
+	URL = {https://www.biorxiv.org/content/early/2026/04/23/2026.04.21.719907},
+	eprint = {https://www.biorxiv.org/content/early/2026/04/23/2026.04.21.719907.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Jeon2026.09.22.753604,
+	author = {Jeon, Minkyu and Song, Jinyeop and Kim, Jina and Zhong, Ellen D.},
+	title = {Agentic campaign control for high-throughput de novo binder design},
+	elocation-id = {2026.09.22.753604},
+	year = {2026},
+	doi = {10.64898/2026.09.22.753604},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Progress in artificial intelligence has produced a rapidly growing ecosystem of methods for de novo protein design. With access to many specialized and often complementary tools, how does one use them effectively, especially with a finite compute budget? Here, we introduce Target-adaptive Rescue{\textendash}Explore{\textendash}eXploit (T-REX), an agentic protein binder design framework that orchestrates multiple state-of-the-art protein generative models and structure evaluators. Over the course of a design campaign, T-REX leverages large language model (LLM) agents to reason over accumulating outcomes and decide whether to rescue promising candidates, explore alternative settings, or exploit productive routes, while a deterministic controller validates and schedules proposed actions. Across seven targets, we find that T-REX adaptively allocates its compute across methods in a target-dependent manner and achieves the highest throughput of structurally distinct hits compared to all baselines. These results suggest that adaptive orchestration can complement increasingly powerful protein design models, and we openly release T-REX to support compute-efficient binder design workflows.Competing Interest StatementEllen D. Zhong holds equity in Generate Biomedicines and serves on the Scientific Advisory Board of Deep Apple Therapeutics and the Chan Zuckerberg Imaging Institute.},
+	URL = {https://www.biorxiv.org/content/early/2026/10/05/2026.09.22.753604},
+	eprint = {https://www.biorxiv.org/content/early/2026/10/05/2026.09.22.753604.full.pdf},
+	journal = {bioRxiv}
+}
+
+@misc{wang2026agentmdselectivellmintervention,
+ title={Agent-MD: Selective LLM Intervention with Event-Driven Escalation for Stateful GCMC--MD Campaigns},
+ author={Yijie Wang and Zhen-Yu Yin and Zhenheng Tang and Xiaowen Chu},
+ year={2026},
+ eprint={2608.07637},
+ archivePrefix={arXiv},
+ primaryClass={cs.AI},
+ url={https://arxiv.org/abs/2608.07637}
+}
+
+@article {Ueda2026.11.05.764447,
+	author = {Ueda, Hiromi H and Tu{\v c}s, Andrejs and Tsuda, Koji and Umetsu, Mitsuo and Saito, Yutaka},
+	title = {pLM-bVAE: protein language model-enhanced binary representation improves quantum annealing-based protein sequence design},
+	elocation-id = {2026.11.05.764447},
+	year = {2026},
+	doi = {10.64898/2026.11.05.764447},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Quantum annealing (QA) has been explored as an approach for protein design in vast combinatorial sequence spaces. Applying QA to protein sequence design requires amino acid sequences to be encoded as binary vectors, and optimized vectors to be decoded back into amino acid sequences. Thus, both the quality of binary encoding and sequence reconstruction accuracy are important for effective QA-based optimization. Binary variational autoencoder (bVAE) has been used to map protein sequences to binary representations in QA-based protein sequence design. However, bVAE was originally developed for natural language modeling, and its suitability for proteins has not been systematically evaluated. Here, we present pLM-bVAE, which incorporates protein representations derived from a pretrained protein language model (pLM) into the original bVAE model. In computational experiments on three public protein variant datasets, pLM-bVAE showed higher sequence reconstruction accuracy and binary encoding performance than bVAE. Moreover, we incorporated pLM-bVAE into a QA-based protein sequence design framework. Across all three datasets, pLM-bVAE generated more high-scoring sequences with greater sequence dissimilarity from the training and validation data than bVAE. Our results demonstrate that pLM-bVAE provides an effective binary representation for improving QA-based protein sequence design.● We developed pLM-bVAE, a protein language model-enhanced binary representation method for QA-based protein sequence design.● Compared with the existing method bVAE, pLM-bVAE achieved higher sequence reconstruction accuracy and better preservation of sequence relationships in the binary latent space.● Incorporating pLM-bVAE into a QA-based protein sequence design framework improved optimization performance.● QA using pLM-bVAE generated more high-scoring sequences with greater sequence dissimilarity from the training and validation data, compared with bVAE.Competing Interest StatementThe authors have declared no competing interest.New Energy and Industrial Technology Development Organization, 20000157-0, 23201802-0Japan Society for the Promotion of Science, https://ror.org/00hhkn466, 22H03691, 26KJ0289},
+	URL = {https://www.biorxiv.org/content/early/2026/11/10/2026.11.05.764447},
+	eprint = {https://www.biorxiv.org/content/early/2026/11/10/2026.11.05.764447.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Guo2026.02.14.705947,
+	author = {Guo, Zhengyang and Wang, Zi and Wang, Shimin and Chai, Yongping and Xu, Kaiming and Li, Ming and Li, Wei and Ou, Guangshuo},
+	title = {Hierarchical latent representations reveal protein organization for functional discovery and design},
+	elocation-id = {2026.02.14.705947},
+	year = {2026},
+	doi = {10.64898/2026.02.14.705947},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Proteins can preserve conserved functions despite extensive sequence and structural divergence, suggesting that functional organization is governed by distributed constraints not captured by conventional representations. Here we develop a hierarchical sequence-based representation framework that compresses proteins into context-dependent latent states while preserving multiscale organizational information. Using this framework, we identified previously uncharacterized ciliary proteins lacking detectable sequence and structure homology, including ADMAP1, which is required for normal sperm axonemal organization and motility in mice. Discrete latent protein states captured species-level organizational signatures correlated with major evolutionary groups and revealed expansion of intrinsically disordered regulatory environments in eukaryotes. Autoregressive sampling within this latent space further enabled design of synthetic actin-remodeling proteins that maintained robust F-actin severing activity despite extensive sequence rewiring across key functional interfaces. These findings demonstrate that distributed protein organization can be inferred directly from sequence, linking functional discovery, evolutionary analysis, and protein design within a shared representational framework.Competing Interest StatementThe authors have declared no competing interest.National Natural Science Foundation of China, 25B2026(Z.G.), 92254306 (G.O.), 32430026 (G.O.), 32021002 (G.O.), 32270721 (Y.C.), 32400610 (Z.W.), 32270773 (W.L.)National Key R\&amp;D Program of China Grants, 2022YFA1302700 (W.L.), 2024YFA1307301 (W.L.)TsienTang Life Science Development Fund at Tsinghua University.},
+	URL = {https://www.biorxiv.org/content/early/2026/06/01/2026.02.14.705947},
+	eprint = {https://www.biorxiv.org/content/early/2026/06/01/2026.02.14.705947.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article {Kong2026.02.14.705870,
+	author = {Kong, Zitai and Zhu, Yiheng and Xu, Yinlong and Yin, Mingze and Hou, Tingjun and Wu, Jian and Xu, Hongxia and Hsieh, Chang-Yu},
+	title = {ProtFlow: Flow Matching-based Protein Sequence Design with Comprehensive Protein Semantic Distribution Learning and High-quality Generation},
+	elocation-id = {2026.02.14.705870},
+	year = {2026},
+	doi = {10.64898/2026.02.14.705870},
+	publisher = {Cold Spring Harbor Laboratory},
+	abstract = {Designing protein sequences with desired properties is a fundamental task in protein engineering. Recent advances in deep generative models have greatly accelerated this design process. However, most existing models face the issue of distribution centralization and focus on local compositional statistics of natural sequences instead of the global semantic organization of protein space, which confines their generation to specific regions of the distribution. These problems are amplified for functional proteins, whose sequence patterns strongly correlate with semantic representations and exhibit a long-tailed functional distribution, causing existing models to miss semantic regions associated with rare but essential functions. Here, we propose ProtFlow, a generative model designed for comprehensive semantic distribution learning of protein sequences, enabling high-quality sequence generation. ProtFlow employs a rectified flow matching algorithm to efficiently capture the underlying semantic distribution of the protein design manifold, and introduces a reflow technique enabling one-step sequence generation. We construct a semantic integration network to reorganize the representation space of large protein language models, facilitating stable and compact incorporation of global protein semantics. We pretrain ProtFlow on 2.6M peptide sequences and fine-tune it on antimicrobial peptides (AMPs), a representative class of therapeutic proteins exhibiting unevenly distributed activities across pathogen targets. Experiments show that ProtFlow outperforms state-of-the-art methods in generating high-quality peptides, and AMPs with desirable activity profiles across a range of pathogens, particularly against underrepresented bacterial species. These results demonstrate ProtFlow{\textquoteright}s effectiveness in capturing the full training distribution and its potential as a general framework for computational protein design.Competing Interest StatementThe authors have declared no competing interest."Pioneer" and "Leading Goose" R\&amp;D Program of Zhejiang, 2024C03048National Natural Science Foundation of China, T2541004State Key Laboratory of Transvascular Implantation Devices, SKLTID2024003TIDRI, KY052025003},
+	URL = {https://www.biorxiv.org/content/early/2026/02/17/2026.02.14.705870},
+	eprint = {https://www.biorxiv.org/content/early/2026/02/17/2026.02.14.705870.full.pdf},
+	journal = {bioRxiv}
+}
+
+@article{10.1039/d5dd00471c,
+    author = {Ding, Lijie and Carrillo, Jan-Michael and Do, Changwoo},
+    title = {ToPolyAgent: AI agents for coarse-grained bead-spring topological polymer simulations},
+    journal = {Digital Discovery},
+    volume = {5},
+    number = {2},
+    pages = {901-909},
+    year = {2026},
+    month = {02},
+    abstract = { We introduce ToPolyAgent, a multi-agent AI framework for performing coarse-grained molecular dynamics (MD) simulations of topological polymers through natural language instructions. By integrating large language models (LLMs) with domain-specific computational tools, ToPolyAgent supports both interactive and autonomous simulation workflows across diverse polymer architectures, including linear, ring, brush, and star polymers, as well as dendrimers. The system consists of four LLM-powered agents: a Config Agent for generating initial polymer–solvent configurations, a Simulation Agent for executing LAMMPS-based MD simulations and conformational analyses, a Report Agent for compiling markdown reports, and a Workflow Agent for streamlined autonomous operations. Interactive mode incorporates user feedback loops for iterative refinements, while autonomous mode enables end-to-end task execution from detailed prompts. We demonstrate ToPolyAgent's versatility through case studies involving diverse polymer architectures under varying solvent conditions, thermostats, and simulation lengths. Furthermore, we highlight its potential as a research assistant by directing it to investigate the effect of interaction parameters on the linear polymer conformation, and the influence of grafting density on the persistence length of the brush polymer. By coupling natural language interfaces with rigorous simulation tools, ToPolyAgent lowers barriers to complex computational workflows and advances AI-driven materials discovery in polymer science. It lays the foundation for autonomous and extensible multi-agent scientific research ecosystems. },
+    issn = {2635-098X},
+    doi = {10.1039/d5dd00471c},
+    url = {https://doi.org/10.1039/d5dd00471c},
+    eprint = {https://pubs.rsc.org/dd/article-pdf/5/2/901/10336293/d5dd00471c.pdf},
+}
+@article{10.1093/abt/tbag054,
+    author = {Furui, Kairi and Soga, Shinji and Yamazaki, Rika and Yagi, Shigenori and Uchikawa, Keisuke and Kosugi, Takatsugu and Shimomura, Takuya and Gondo, Kana and Ohue, Masahito},
+    title = {Integrated AI-guided de novo CDR-H3 design and combinatorial phage display for antibody discovery},
+    journal = {Antibody Therapeutics},
+    pages = {tbag054},
+    year = {2026},
+    month = {10},
+    abstract = {Obtaining target-specific therapeutic antibodies is critical for maximizing efficacy, yet conventional library-based approaches cannot guarantee epitope specificity or enable straightforward humanization; computational de novo design of human antibodies targeting specific epitopes has therefore attracted increasing interest.We developed Structure-Aware de Novo Design for ANtibody (SANDAN), an end-to-end, structure-driven workflow that uses the antigen structure and epitope residues without supplying a known binding antibody or its complex pose as design input. Starting from a human framework with diverse CDR-H2 and CDR-L3 variants, the workflow performs CDR-H3-focused design using the diffusion-based method DiffAb on diverse template complex structures predicted by Boltz-1, aiming to obtain antibodies that bind specifically to the target epitope without requiring known complex pose information. Targeting human TIGIT (hTIGIT), we selected approximately 1000 CDR-H3 design sequences and constructed a phage display library (diversity approximately \$\{10\}^6\$) incorporating them.Screening yielded six hTIGIT-binding antibodies that competed with the reference antibody MG1131. Their CDR-H3 sequences differed from that reference antibody’s CDR-H3 sequence.Combining AI-guided CDR-H3 design with phage display screening yielded hTIGIT-binding antibodies that competed with MG1131 from a combinatorial library containing the designed H3 sequences.},
+    issn = {2516-4236},
+    doi = {10.1093/abt/tbag054},
+    url = {https://doi.org/10.1093/abt/tbag054},
+    eprint = {https://academic.oup.com/abt/advance-article-pdf/doi/10.1093/abt/tbag054/72535622/tbag054.pdf},
+}
+
+@inproceedings{shevtsov2026antibody,
+ title={Antibody Generation via Redistributed Latent Diffusion},
+ author={Andrey Shevtsov and Viacheslav Meshchaninov and Pavel Strashnov and Dmitry Vetrov},
+ booktitle={The 2026 Workshop on Generative and Agentic AI for Biology},
+ year={2026},
+ url={https://openreview.net/forum?id=8sQbpdeyFo}
+}
+
+@article{Xie2026,
+  author = {Xie, Dongna and Chen, Siyuan and Zeng, Xi and Lu, Dazhi and Jiao, Shaoqing and Xiao, Shuyuan and Liu, Jiaming and Hao, Jianye and Dai, Hui and Peng, Jiajie},
+  title = {DualGPT-AB: a dual-stage generative optimization framework for therapeutic antibody design},
+  journal = {Nature Computational Science},
+  year = {2026},
+  volume = {6},
+  number = {7},
+  issn = {2662-8457},
+  doi = {10.1038/s43588-026-00976-0},
+  url = {https://doi.org/10.1038/s43588-026-00976-0},
+  abstract = {Realizing the therapeutic potential of antibodies requires simultaneously optimizing multiple properties, such as antigen-binding specificity, viscosity, clearance and immunogenicity. However, existing methods used for this task are time consuming and resource intensive, often struggling to balance these properties. Here we propose DualGPT-AB, a dual-stage conditional generative pre-trained transformer (GPT) framework for therapeutic antibody design. DualGPT-AB leverages a conditional GPT to model sequence–property relationships by representing the desired properties as learnable embeddings, while incorporating a reinforcement learning strategy to promote antibody sequence exploration and improve optimization efficiency. Computational experiments show that DualGPT-AB is capable of generating antibody heavy chain complementarity-determining region 3 (CDRH3) sequences fulfilling multiple desired properties. Notably, 8 out of 100 randomly selected antibodies from our designed candidate library exhibit excellent HER2-binding affinities. Wet-laboratory validation confirms that DualGPT-AB identifies antibodies with enhanced tumoricidal activity compared with Herceptin, a widely used antibody drug for treating HER2-positive cancers. Overall, DualGPT-AB is a promising approach for advancing artificial intelligence-driven therapeutic antibody development.},
+  pages = {704--717}
+}
+
+@misc{crouzet2026biologicallygroundedmultiencoderarchitecturesdevelopability,
+ title={Biologically-Grounded Multi-Encoder Architectures as Developability Oracles for Antibody Design},
+ author={Simon J. Crouzet}, year={2026}, eprint={2604.09369}, archivePrefix={arXiv}, primaryClass={q-bio.BM}, url={https://arxiv.org/abs/2604.09369}
+}
+
+@Article{Zhao2026,
+ author = {Yue Zhao and Melih Yilmaz and Edward Lee and Chuanyui Teh and Lan Guo and Kemal Sonmez and Luca Giancardo and Gordon Trang and Fangda Xu and Madelyn Espinosa-Cotton and Nai-Kong V Cheung and Jiwon Kim and Nina Cheng},
+ title = {Agent-guided de novo design of nanobody binders against a novel cancer target},
+ year = {2026},
+ url = {https://www.amazon.science/publications/agent-guided-de-novo-design-of-nanobody-binders-against-a-novel-cancer-target},
+}
+
+@article{Niazi2026,
+  author = {Niazi, Sarfaraz K. and Magoola, Matthias and Mariam, Zamara},
+  title = {Computational design and translational development of TCR-mimic scFv antibodies for peptide-HLA neoantigen targeting},
+  journal = {npj Drug Discovery},
+  year = {2026},
+  volume = {3},
+  number = {1},
+  issn = {3005-1452},
+  doi = {10.1038/s44386-026-00084-z},
+  url = {https://doi.org/10.1038/s44386-026-00084-z},
+  abstract = {Single-chain variable fragments (scFvs) penetrate tissue more effectively than full antibodies and are simpler to produce, but the mutant proteins that define a tumor are predominantly intracellular and therefore inaccessible to conventional antibodies. What is accessible is the mutation-derived peptide displayed on cell-surface HLA. This review concerns TCR-mimic scFvs directed at those peptide-HLA complexes. It separates three questions that are frequently conflated: which mutations are predicted to be presented, which presented complexes are genuinely targetable given surface density and cross-reactivity risk, and how immunogenic the resulting therapeutic molecule will itself be. We review computational strategies spanning target identification, AI-driven structure prediction, de novo design, affinity and specificity engineering, half-life extension and deimmunization, and distinguish throughout between the scFv as a recognition module and the effector architecture, such as a CD3 bispecific, a chimeric antigen receptor binding domain or an Fc-containing format, in which it must ultimately be deployed.},
+  pages = {47}
+}
+
+@article{Ocana2026,
+  author = {Ocana, Alberto and Espinosa, Jorge R. and Alonso-Moreno, Carlos and Győrffy, Balázs and Tong, Henry and Pandiella, Atanasio},
+  title = {Antibody-drug conjugate engineering: from design to efficacy and safety},
+  journal = {Signal Transduction and Targeted Therapy},
+  year = {2026},
+  volume = {11},
+  number = {1},
+  issn = {2059-3635},
+  doi = {10.1038/s41392-026-03057-w},
+  url = {https://doi.org/10.1038/s41392-026-03057-w},
+  abstract = {Antibody–drug conjugates (ADCs) represent a rapidly expanding class of targeted cancer therapeutics that combine the high selectivity of monoclonal antibodies with the potent cytotoxic activity of small-molecule drugs. Their clinical success relies on the simultaneous optimization of multiple interdependent parameters, including antigen selection, antibody engineering, linker chemistry, and payload pharmacology, which limits the effectiveness of traditional empirical approaches. In this context, recent advances in artificial intelligence (AI) and computational biophysics are transforming the rational design of ADCs. AI enables large-scale integration of genomic, transcriptomic, and proteomic data to identify tumor-selective, surface-accessible antigens and to support patient stratification strategies. Deep learning models enhance antibody engineering by predicting structure, affinity, stability, and developability, while generative algorithms accelerate affinity maturation and specificity optimization. Computational prediction of linker design and conjugation sites improves plasma stability, controlled payload release, and drug-to-antibody ratio, whereas graph-based neural networks facilitate the selection and optimization of cytotoxic payloads with favorable potency, membrane permeability, and bystander effects. Complementary molecular dynamics simulations provide atomistic insight into antibody conformation, linker flexibility, and payload interactions, enabling a deeper mechanistic understanding of ADC stability and function. At the translational level, hybrid physiologically based pharmacokinetic–AI models and digital twin simulations enable virtual evaluation of tumor penetration, systemic exposure and safety, ultimately supporting dose optimization and more efficient clinical development. Although this review places particular emphasis on the application of these approaches in oncology, emerging ADC strategies beyond cancer—including autoimmune, neurodegenerative, cardiovascular, and metabolic diseases—are also discussed. Together, these computational strategies represent a convergence of machine intelligence and molecular biology that is poised to fundamentally transform ADC development, enabling safer, more precise, and effective therapies across oncology and beyond.},
+  pages = {401}
+}
+@article{Giancardo2026Context,
+  author = {Giancardo, Luca and Yilmaz, Melih and Lee, Edward and Ren, Ke and Zhao, Yue and Trang, Gordon and Sonmez, Kemal and Guo, Lan and Cheng, Nina},
+  title = {Context-aware multi-property antibody predictor: a novel framework integrating text and protein language models},
+  journal = {npj Systems Biology and Applications},
+  year = {2026},
+  volume = {12},
+  number = {1},
+  doi = {10.1038/s41540-026-00723-1},
+  url = {https://doi.org/10.1038/s41540-026-00723-1},
+  pages = {95}
+}
+
+@article{Li2026MochiBind,
+  author = {Li, Yunrui and Zhao, Yue and Sonmez, Kemal and Giancardo, Luca and Guo, Lan and Hong, Pengyu and Cheng, Nina and Yilmaz, Melih},
+  title = {A systematic evaluation framework for universal antibody-antigen binding affinity prediction and candidate recommendation},
+  journal = {iScience},
+  year = {2026},
+  volume = {29},
+  number = {8},
+  doi = {10.1016/j.isci.2026.116522},
+  url = {https://doi.org/10.1016/j.isci.2026.116522}
+}
+
+@article{ramon2026abnativ2,
+  author = {Ramon, A. and Frassetto, N. and Zhao, H. and Xu, X. and Greenig, M. and Onuoha, S. and Sormanni, P.},
+  title = {Deep learning assessment of nativeness and pairing likelihood for antibody and nanobody design with {AbNatiV2}},
+  journal = {mAbs},
+  volume = {18},
+  number = {1},
+  year = {2026},
+  doi = {10.1080/19420862.2026.2646361},
+  url = {https://doi.org/10.1080/19420862.2026.2646361}
+}
+
+@article{fang2026tokenizing,
+  author = {Fang, A. and Alberstein, R. G. and Kelow, S. and Dreyer, F. A.},
+  title = {Tokenizing loops of antibodies},
+  journal = {mAbs},
+  volume = {18},
+  number = {1},
+  year = {2026},
+  doi = {10.1080/19420862.2026.2645271},
+  url = {https://doi.org/10.1080/19420862.2026.2645271}
+}
+
+@misc{ma2026mdagentmultiagentframeworkendtoend,
+  title = {{MDAgent}: A Multi-Agent Framework for End-to-End Molecular Dynamics Research},
+  author = {Zhenyu Ma and Chunyi Yang and Yuyang Song and Jingyi Zhu and Letian Yang and Limei Xu and Min Xiao and Xukai Jiang},
+  year = {2026},
+  eprint = {2604.18622},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.QM},
+  url = {https://arxiv.org/abs/2604.18622}
+}
