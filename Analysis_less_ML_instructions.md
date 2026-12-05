@@ -30,19 +30,46 @@ Validation median CDR identity is **1.000** on 512 held-out antibodies, and nivo
 round-trips with 3 mismatching columns out of 613. The model is not weak. Pembrolizumab
 sits at the **0.2nd percentile** of the validation set.
 
-**The failure is one specific thing.** Pembrolizumab's CDR-L1 is 16 residues; the model
-will not emit its five insertion columns and substitutes an ordinary 11-residue loop. Its
-VH is nearly right — CDR-H1 exact, CDR-H3 off by one residue. So this is a structural
-refusal in one loop, not a diffuse inability.
+**The failure is compositional, not structural.** I first read it as a length problem —
+pembrolizumab's CDR-L1 is 10 residues and decodes as 5 — and that reading was wrong. A
+check across 512 held-out antibodies settles it: the model reproduces CDR lengths
+faithfully, with slope of decoded on target length between 0.94 and 1.00 across all six
+CDRs. CDR-H3 is decisive, because its commonest length covers only 11.7% of training
+antibodies and yet every length from 7 to 25 comes back with mean length error 0.00 and
+median identity 1.000. The model emits insertion columns freely when it has seen them.
 
-Three separate things were tried and all moved it without closing it: adding therapeutics
-to the corpus (pembrolizumab CDR 0.500 → 0.627, the largest single gain), lowering β, and
+Pembrolizumab is off that curve rather than on it:
+
+| CDR | target len | decoded len | identity | peers at same length |
+|---|---|---|---|---|
+| L1 | 10 | 5 | 0.300 | 0.700 |
+| L2 | 3 | 3 | **0.333** | **1.000** (n=496, 144,779 training) |
+| L3 | 9 | 9 | 0.667 | 1.000 |
+| H1 | 8 | 8 | 1.000 | 1.000 |
+| H2 | 8 | 8 | 0.625 | 1.000 |
+| H3 | 13 | 13 | 0.923 | 1.000 |
+
+Five of six CDRs come back at exactly the right length and four of those five carry the
+wrong residues. **CDR-L2 is the cleanest case: length 3, the commonest value in the
+dataset, 496 of 512 validation antibodies at that identical length reconstructing at
+1.000, and pembrolizumab gets 0.333.** No insertion is involved in that number.
+
+Nivolumab closes the rarity route: its CDR-H3 is 6 residues, a length with 867 training
+examples and no validation peer at all, and it reconstructs at 1.000.
+
+So at lengths pembrolizumab shares with thousands of training antibodies, its CDR residues
+are ones the model never learned to produce. That points at more sequence data of the
+right kind, not at a larger latent or a different decoder — and it means the
+pembrolizumab-end designs differ from the drug at four CDRs, not one.
+
+Three things were tried and all moved it without closing it: adding therapeutics to the
+corpus (pembrolizumab CDR 0.500 → 0.627, the largest single gain), lowering β, and
 replacing the pooled-vector latent with latent tokens (0.627 → 0.765).
 
 The thresholds were not moved. The fidelity is stamped into every FASTA header and every
 record, and the consequence is stated rather than left to be inferred: **designs near the
-pembrolizumab end interpolate toward the model's reconstruction of pembrolizumab, not
-toward the drug.** Designs near the nivolumab end interpolate toward nivolumab itself.
+pembrolizumab end interpolate toward the model's reconstruction of pembrolizumab, which
+differs from the drug at four CDRs.** Designs near the nivolumab end interpolate toward nivolumab itself.
 
 ## Criterion (b), six distinct designs that interpolate — partly
 
@@ -102,7 +129,8 @@ the setup" would break immediately.
 five of six designs but not for the sixth. What the run does
 establish is narrower and firmer than a pass would have been: the model reconstructs
 held-out antibodies at a median CDR identity of 1.000 and one of the two drugs almost
-exactly, and still refuses one unusual CDR-L1. Whether that is reachable at all from a
-repertoire corpus is the question I would put to ref3.
+exactly, and still cannot produce pembrolizumab's CDR residues at lengths it has seen thousands of
+times. Whether that is reachable at all from a repertoire corpus is the question I would
+put to ref3.
 
 MD is running; it does not bear on (a), (b) or (c).
