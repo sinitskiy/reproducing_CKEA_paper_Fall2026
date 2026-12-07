@@ -18,7 +18,7 @@ pair corresponds to a single antibody, resulting in one sequence entry per antib
 Build the CKEA model as described in the paper with DOI 10.1093/pnasnexus/pgae168.
 Provide calculated medicine-likeness scores (computed as described in the paper with DOI 10.1073/pnas.2020577118) to both the encoder and decoder to condition the generation of
 molecules. 
-Set the CKEA hyperparameters λ and δ both to 1. Ensure that the m-MMD term is active during training; adjust the m-MMD weight or latent scaling (report the value used) if the gradient of m-MMD disappears at later epochs.
+Set the CKEA hyperparameters λ and δ both to 1. The m-MMD weight is not fixed in advance. Choose it so that both of the following hold throughout training, and report the value used together with the measurements that decided it: (a) the m-MMD term still contributes gradient at the end of training, not only at its start — check at every logged epoch that its gradient norm has not fallen by orders of magnitude from its initial value, and that the mean kernel overlap has not approached zero; (b) the trivial-case reconstruction of each parent still passes its identity threshold. If (a) fails, raise the weight; if (b) fails, lower it. Report every value tried and what decided each step.
 Represent each amino acid using a 256-dimensional
 embedding vector, and set the latent space to 2560 dimensions. Treat medicine-likeness scores as computational screening results, including cases where an antibody fails a heuristic threshold. Do not interpret these scores as experimental stability or binding evidence.
 
