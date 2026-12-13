@@ -28,7 +28,7 @@ Fri Oct 23 16:31:37 2026
 --- machine-readable ---
 name, memory.total [MiB], driver_version, compute_cap
 NVIDIA H200, 143771 MiB, 570.86.15, 9.0
-telemetry -> /home/anjal.m/hpcjobs/logs/telemetry_11332990.csv (sampler pid 641390, 2s cadence)
+telemetry -> /home/<user>/hpcjobs/logs/telemetry_11332990.csv (sampler pid 641390, 2s cadence)
 
 ===== COMPUTE-NODE EGRESS =====
   https://huggingface.co -> 200
@@ -36,7 +36,7 @@ telemetry -> /home/anjal.m/hpcjobs/logs/telemetry_11332990.csv (sampler pid 6413
   https://pypi.org -> 200
 
 ===== STORAGE VISIBLE FROM THE COMPUTE NODE =====
-/home/anjal.m  vast1-mghpcc-eth.neu.edu:/discovery/home  255T  151T  105T  59% /home
+/home/<user>  vast1-mghpcc-eth.neu.edu:/discovery/home  255T  151T  105T  59% /home
 /scratch       vast1-mghpcc-eth.neu.edu:/discovery/scratch  1.5P  1.3P  293T  81% /scratch
 /tmp           /dev/nvme0n1p11  298G  2.2G  296G   1% /tmp
 /dev/shm       tmpfs           756G  5.1M  756G   1% /dev/shm

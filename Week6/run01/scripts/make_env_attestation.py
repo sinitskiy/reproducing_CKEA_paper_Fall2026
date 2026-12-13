@@ -2,7 +2,7 @@
 """AGENTS.md B.3/B.6: record the versions actually used, next to the results."""
 import json, os, subprocess, datetime, platform, sys
 RUN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOST = "anjal.m@login.explorer.northeastern.edu"
+HOST = "<user>@<hostname>"
 KEY = os.path.expanduser("~/.ssh/id_neu_hpc_explorer")
 
 def remote(cmd, timeout=120):
@@ -22,7 +22,7 @@ att = {
     "packages": {},
   },
   "cluster": {
-    "host": "login.explorer.northeastern.edu (NEU Explorer)",
+    "host": "<hostname> (NEU Explorer)",
     "scheduler": remote("sinfo --version"),
     "os": remote("cat /etc/redhat-release"),
     "partitions_used": ["gpu (h200, a100, v100-sxm2)", "short (CPU)"],

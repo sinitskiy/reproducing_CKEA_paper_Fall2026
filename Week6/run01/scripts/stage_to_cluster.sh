@@ -3,7 +3,7 @@
 # must be rsynced first. Login-node transfer costs 0 GPU-seconds.
 set -eu
 RUN="$(cd "$(dirname "$0")/.." && pwd)"
-HOST=anjal.m@login.explorer.northeastern.edu
+HOST=<user>@<hostname>
 KEY=~/.ssh/id_neu_hpc_explorer
 REMOTE='$HOME/hpcjobs/pd1b'
 ssh -i $KEY -o BatchMode=yes $HOST "mkdir -p \$HOME/hpcjobs/pd1b/{scripts,data,results,configs}"

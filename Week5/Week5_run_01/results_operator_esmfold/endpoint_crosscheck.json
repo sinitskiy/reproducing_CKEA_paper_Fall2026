@@ -6,8 +6,8 @@
     "D10574": "https://rest.kegg.jp/get/D10574"
   },
   "kegg_raw_files": {
-    "D10316": "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/75e19b2b-82a1-4cb9-925a-f4bf3477160d/scratchpad/kegg_raw/D10316.txt",
-    "D10574": "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/75e19b2b-82a1-4cb9-925a-f4bf3477160d/scratchpad/kegg_raw/D10574.txt"
+    "D10316": "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/75e19b2b-82a1-4cb9-925a-f4bf3477160d/scratchpad/kegg_raw/D10316.txt",
+    "D10574": "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/75e19b2b-82a1-4cb9-925a-f4bf3477160d/scratchpad/kegg_raw/D10574.txt"
   },
   "variable_domain_boundary_determination": {
     "nivolumab": {

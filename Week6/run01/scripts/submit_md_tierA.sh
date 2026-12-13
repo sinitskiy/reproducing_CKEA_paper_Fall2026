@@ -2,7 +2,7 @@
 # AGENTS.md 5.3 / C.8 Tier A. 5 states x 2 poses, 20 ns each (length re-derived from the
 # measured 103.6 ns/day; see budget_ledger.md). Chained checkpointed jobs, 2 h each.
 set -u
-H=anjal.m@login.explorer.northeastern.edu
+H=<user>@<hostname>
 K=~/.ssh/id_neu_hpc_explorer
 STATES="nivo_true pembro_true cand_lin_0.30 cand_lin_0.50 cand_lin_0.70"
 for s in $STATES; do
