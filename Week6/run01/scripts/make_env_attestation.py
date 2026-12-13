@@ -2,7 +2,7 @@
 """AGENTS.md B.3/B.6: record the versions actually used, next to the results."""
 import json, os, subprocess, datetime, platform, sys
 RUN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOST = "<user>.m@<hostname>"
+HOST = "<user>@<hostname>"
 KEY = os.path.expanduser("~/.ssh/id_neu_hpc_explorer")
 
 def remote(cmd, timeout=120):

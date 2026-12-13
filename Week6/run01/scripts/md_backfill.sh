@@ -4,7 +4,7 @@
 # "Unexpected message received", one with QOSMaxSubmitJobPerUserLimit).
 # This loop backfills them whenever a slot frees, so no state is silently dropped.
 set -u
-H=<user>.m@<hostname>
+H=<user>@<hostname>
 K=~/.ssh/id_neu_hpc_explorer
 submit_one () { # tag posedir state pose
   local TAG=$1 D=$2 s=$3

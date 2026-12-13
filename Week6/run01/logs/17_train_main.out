@@ -1,9 +1,9 @@
-+ export HF_HOME=/scratch/<user>.m/hf PIP_CACHE_DIR=/scratch/<user>.m/pip TORCH_HOME=/scratch/<user>.m/torch
-+ HF_HOME=/scratch/<user>.m/hf
-+ PIP_CACHE_DIR=/scratch/<user>.m/pip
-+ TORCH_HOME=/scratch/<user>.m/torch
-+ PY=/scratch/<user>.m/envs/pd1/bin/python
-+ cd /home/<user>.m/hpcjobs/pd1b
++ export HF_HOME=/scratch/<user>/hf PIP_CACHE_DIR=/scratch/<user>/pip TORCH_HOME=/scratch/<user>/torch
++ HF_HOME=/scratch/<user>/hf
++ PIP_CACHE_DIR=/scratch/<user>/pip
++ TORCH_HOME=/scratch/<user>/torch
++ PY=/scratch/<user>/envs/pd1/bin/python
++ cd /home/<user>/hpcjobs/pd1b
 + TAG=main
 + EPOCHS=60
 + DEADLINE=6600
@@ -11,8 +11,8 @@
 + nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
 name, memory.total [MiB], driver_version, compute_cap
 NVIDIA H200, 143771 MiB, 570.86.15, 9.0
-+ TELEMETRY=/home/<user>.m/hpcjobs/pd1b/results/telemetry_11291844.csv
-+ mkdir -p /home/<user>.m/hpcjobs/pd1b/results
++ TELEMETRY=/home/<user>/hpcjobs/pd1b/results/telemetry_11291844.csv
++ mkdir -p /home/<user>/hpcjobs/pd1b/results
 + echo timestamp,gpu_idx,util_gpu_pct,util_mem_pct,mem_used_mib,mem_total_mib,temp_c,power_w
 + SAMPLER=28832
 + trap cleanup EXIT TERM INT
@@ -20,7 +20,7 @@ NVIDIA H200, 143771 MiB, 570.86.15, 9.0
 + TRAINER=28833
 + trap 'echo "USR1 -> forwarding to trainer $TRAINER"; kill -USR1 $TRAINER' USR1
 + wait 28833
-+ /scratch/<user>.m/envs/pd1/bin/python -u scripts/cvae.py --corpus data/corpus_paired_human.tsv --outdir results --tag main --epochs 60 --deadline_s 6600
++ /scratch/<user>/envs/pd1/bin/python -u scripts/cvae.py --corpus data/corpus_paired_human.tsv --outdir results --tag main --epochs 60 --deadline_s 6600
 + nvidia-smi --query-gpu=index,utilization.gpu,utilization.memory,memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits
 ++ date -Is
 + sed 's/^/2026-10-21T20:25:47-04:00,/'
@@ -35,7 +35,7 @@ NVIDIA H200, 143771 MiB, 570.86.15, 9.0
 ++ date -Is
 + sed 's/^/2026-10-21T20:26:07-04:00,/'
 + sleep 10
-/scratch/<user>.m/envs/pd1/lib/python3.11/site-packages/torch/nn/modules/transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+/scratch/<user>/envs/pd1/lib/python3.11/site-packages/torch/nn/modules/transformer.py:385: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   warnings.warn(
 + true
 + nvidia-smi --query-gpu=index,utilization.gpu,utilization.memory,memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits

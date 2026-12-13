@@ -3,7 +3,7 @@
 # corpus must be rsynced first. Login-node transfer costs 0 GPU-seconds.
 set -euo pipefail
 HOST=<hostname>
-USER_=<user>.m
+USER_=<user>
 KEY=~/.ssh/id_neu_hpc_explorer
 REMOTE=/home/$USER_/hpcjobs/pd1
 LOCAL="$(cd "$(dirname "$0")/.." && pwd)"

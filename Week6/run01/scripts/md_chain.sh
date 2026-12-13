@@ -4,7 +4,7 @@
 # run needs ~3 chained jobs. md_run.py checkpoints every 15 min and resumes from the
 # checkpoint, so this loop simply resubmits any tag that has not yet reached its target.
 set -u
-H=<user>.m@<hostname>
+H=<user>@<hostname>
 K=~/.ssh/id_neu_hpc_explorer
 TARGET_NS=20
 TAGS="md_nivo_true_pose1 md_nivo_true_pose2 md_pembro_true_pose1 md_pembro_true_pose2 \
