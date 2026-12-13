@@ -18,7 +18,7 @@ Several failures below show `exit=0` for this reason. Tool success or failure wa
 | CPU / cores | Apple M3 Pro, 11 cores (`hw.ncpu`) |
 | RAM | 19,327,352,832 bytes (18 GiB) |
 | GPU | Apple M3 Pro integrated GPU, 14 cores, Metal 4. **No NVIDIA GPU, so there is no CUDA driver or CUDA version (N/A).** |
-| Python | 3.10.12 (pyenv shim, `/Users/anjal/.pyenv/shims/python3`). The per-tool envs use 3.10/3.11/3.12 from conda-forge. |
+| Python | 3.10.12 (pyenv shim, `/Users/<user>/.pyenv/shims/python3`). The per-tool envs use 3.10/3.11/3.12 from conda-forge. |
 | Package managers | pip (pyenv) and Homebrew (`/opt/homebrew/bin/brew`). conda 26.7.2 and mamba 2.9.0 were **already installed** at `~/miniforge3` (installed 2026-09-08) but are not on PATH. There is no apt and no spack. |
 | sudo | Not available without a password (`sudo: a password is required`) |
 | Free disk (working volume) | 140 GiB free of 460 GiB at audit start |
@@ -110,7 +110,7 @@ Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
 /dev/disk3s5   460Gi   294Gi   140Gi    68%    3.4M  1.5G    0%   /System/Volumes/Data
 sudo: a password is required
 /opt/homebrew/bin/brew
-/Users/anjal/.pyenv/shims/pip
+/Users/<user>/.pyenv/shims/pip
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 ModuleNotFoundError: No module named 'openmm'
@@ -127,8 +127,8 @@ ks.uiuc.edu 000
 
 ```text
 $ curl -sL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-arm64.sh && ls -la Miniforge3.sh && bash Miniforge3.sh -b -p $HOME/miniforge3 | tail -5 && $HOME/miniforge3/bin/conda --version && $HOME/miniforge3/bin/mamba --version
--rw-r--r--@ 1 anjal  wheel  83747533 Sep 29 21:31 Miniforge3.sh
-ERROR: File or directory already exists: '/Users/anjal/miniforge3'
+-rw-r--r--@ 1 <user>  wheel  83747533 Sep 29 21:31 Miniforge3.sh
+ERROR: File or directory already exists: '/Users/<user>/miniforge3'
 If you want to update an existing installation, use the -u option.
 conda 26.7.2
 2.9.0
@@ -136,24 +136,24 @@ conda 26.7.2
 
 $ ls -la $HOME/miniforge3 | head -5; stat -f "%Sm %N" $HOME/miniforge3 $HOME/miniforge3/conda-meta/history; $HOME/miniforge3/bin/conda env list; $HOME/miniforge3/bin/conda list -n base | grep -iE "openmm|gromacs|namd|torch|boltz|chai|esm" ; ls $HOME/miniforge3/envs
 total 28536
-drwxr-xr-x@  21 anjal  staff       672 Sep 29 21:25 .
-drwxr-x---+  74 anjal  staff      2368 Sep 29 21:30 ..
--rw-r--r--@   1 anjal  staff       143 Sep  8 13:38 .condarc
--rw-rw-r--@   1 anjal  staff        84 Sep  8 13:38 .installer.info
-Sep 29 21:25:31 2026 /Users/anjal/miniforge3
-Sep  8 13:38:09 2026 /Users/anjal/miniforge3/conda-meta/history
+drwxr-xr-x@  21 <user>  staff       672 Sep 29 21:25 .
+drwxr-x---+  74 <user>  staff      2368 Sep 29 21:30 ..
+-rw-r--r--@   1 <user>  staff       143 Sep  8 13:38 .condarc
+-rw-rw-r--@   1 <user>  staff        84 Sep  8 13:38 .installer.info
+Sep 29 21:25:31 2026 /Users/<user>/miniforge3
+Sep  8 13:38:09 2026 /Users/<user>/miniforge3/conda-meta/history
 
 # conda environments:
 #
 # * -> active
 # + -> frozen
-base                     /Users/anjal/miniforge3
-audit_boltz              /Users/anjal/miniforge3/envs/audit_boltz
-audit_chai               /Users/anjal/miniforge3/envs/audit_chai
-audit_colabfold          /Users/anjal/miniforge3/envs/audit_colabfold
-audit_esmfold            /Users/anjal/miniforge3/envs/audit_esmfold
-audit_gromacs            /Users/anjal/miniforge3/envs/audit_gromacs
-audit_openmm             /Users/anjal/miniforge3/envs/audit_openmm
+base                     /Users/<user>/miniforge3
+audit_boltz              /Users/<user>/miniforge3/envs/audit_boltz
+audit_chai               /Users/<user>/miniforge3/envs/audit_chai
+audit_colabfold          /Users/<user>/miniforge3/envs/audit_colabfold
+audit_esmfold            /Users/<user>/miniforge3/envs/audit_esmfold
+audit_gromacs            /Users/<user>/miniforge3/envs/audit_gromacs
+audit_openmm             /Users/<user>/miniforge3/envs/audit_openmm
 
 audit_boltz
 audit_chai
@@ -163,29 +163,29 @@ audit_gromacs
 audit_openmm
 [exit=0 wall=5s]
 
-$ ps -axo pid,etime,command | grep -iE "miniforge|conda|mamba|pip|gmx|boltz|chai|esm|colabfold" | grep -v grep | cut -c1-200; for e in $HOME/miniforge3/envs/*; do echo "$e $(stat -f %Sm $e/conda-meta/history)"; done; ls -la /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/ ; ls "/Users/anjal/Desktop/NEU CourseWork/Q5/reproducing_CKEA_paper_Fall2026"
+$ ps -axo pid,etime,command | grep -iE "miniforge|conda|mamba|pip|gmx|boltz|chai|esm|colabfold" | grep -v grep | cut -c1-200; for e in $HOME/miniforge3/envs/*; do echo "$e $(stat -f %Sm $e/conda-meta/history)"; done; ls -la /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/ ; ls "/Users/<user>/Desktop/NEU CourseWork/Q5/reproducing_CKEA_paper_Fall2026"
  1431       28:26 /System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification
  1562       21:11 /usr/libexec/keychainsharingmessagingd
 34030 04-08:01:05 /Applications/Microsoft Teams.app/Contents/Helpers/Microsoft Teams WebView.app/Contents/MacOS/Microsoft Teams WebView --embedded-browser-webview=1 --webview-exe-name=Microsoft Teams 
-/Users/anjal/miniforge3/envs/audit_boltz Sep 29 21:28:33 2026
-/Users/anjal/miniforge3/envs/audit_chai Sep 29 21:28:38 2026
-/Users/anjal/miniforge3/envs/audit_colabfold Sep 29 21:28:48 2026
-/Users/anjal/miniforge3/envs/audit_esmfold Sep 29 21:28:43 2026
-/Users/anjal/miniforge3/envs/audit_gromacs Sep 29 21:26:38 2026
-/Users/anjal/miniforge3/envs/audit_openmm Sep 29 21:26:49 2026
+/Users/<user>/miniforge3/envs/audit_boltz Sep 29 21:28:33 2026
+/Users/<user>/miniforge3/envs/audit_chai Sep 29 21:28:38 2026
+/Users/<user>/miniforge3/envs/audit_colabfold Sep 29 21:28:48 2026
+/Users/<user>/miniforge3/envs/audit_esmfold Sep 29 21:28:43 2026
+/Users/<user>/miniforge3/envs/audit_gromacs Sep 29 21:26:38 2026
+/Users/<user>/miniforge3/envs/audit_openmm Sep 29 21:26:49 2026
 total 0
-drwx------@ 12 anjal  wheel  384 Sep 29 21:30 .
-drwx------@ 11 anjal  wheel  352 Sep 29 21:33 ..
-drwx------@  4 anjal  wheel  128 Sep 29 21:31 01d614b4-be2a-4b5d-9430-7115fdc8e550
-drwx------@  3 anjal  wheel   96 Sep 29 20:10 14ca0dc1-de5c-4b01-aa3b-7d48daf87c6f
-drwx------@  4 anjal  wheel  128 Sep 29 21:19 3ea57393-e655-41e4-8e51-d1658edcfc34
-drwx------@  4 anjal  wheel  128 Sep 29 21:24 738808f2-57b7-4a69-993a-6fc134a7364a
-drwx------@  3 anjal  wheel   96 Sep 29 20:09 88cd3dbb-52f0-4284-898d-f371f350c857
-drwx------@  3 anjal  wheel   96 Sep 29 19:48 9f021570-5793-4ac6-a01c-8b5d0d04cbf9
-drwx------@  3 anjal  wheel   96 Sep 29 21:23 c0de3693-4a6e-4f0d-8b2e-8db681c1b8f5
-drwx------@  3 anjal  wheel   96 Sep 29 20:11 c2f2d49c-1c3d-45f4-9e34-ce0d14da9295
-drwx------@  3 anjal  wheel   96 Sep 29 20:10 d0d6c501-246f-46a8-bb12-55ca13620142
-drwx------@  3 anjal  wheel   96 Sep 29 19:55 d10ed98f-ce0c-4c97-b5c3-a5a740434a2a
+drwx------@ 12 <user>  wheel  384 Sep 29 21:30 .
+drwx------@ 11 <user>  wheel  352 Sep 29 21:33 ..
+drwx------@  4 <user>  wheel  128 Sep 29 21:31 01d614b4-be2a-4b5d-9430-7115fdc8e550
+drwx------@  3 <user>  wheel   96 Sep 29 20:10 14ca0dc1-de5c-4b01-aa3b-7d48daf87c6f
+drwx------@  4 <user>  wheel  128 Sep 29 21:19 3ea57393-e655-41e4-8e51-d1658edcfc34
+drwx------@  4 <user>  wheel  128 Sep 29 21:24 738808f2-57b7-4a69-993a-6fc134a7364a
+drwx------@  3 <user>  wheel   96 Sep 29 20:09 88cd3dbb-52f0-4284-898d-f371f350c857
+drwx------@  3 <user>  wheel   96 Sep 29 19:48 9f021570-5793-4ac6-a01c-8b5d0d04cbf9
+drwx------@  3 <user>  wheel   96 Sep 29 21:23 c0de3693-4a6e-4f0d-8b2e-8db681c1b8f5
+drwx------@  3 <user>  wheel   96 Sep 29 20:11 c2f2d49c-1c3d-45f4-9e34-ce0d14da9295
+drwx------@  3 <user>  wheel   96 Sep 29 20:10 d0d6c501-246f-46a8-bb12-55ca13620142
+drwx------@  3 <user>  wheel   96 Sep 29 19:55 d10ed98f-ce0c-4c97-b5c3-a5a740434a2a
 AGENTS.md
 Analysis_of_AI_results.md
 LICENSE
@@ -199,7 +199,7 @@ subtasks3.md
 ### log 10_gromacs_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_gromacs -c conda-forge gromacs 2>&1 | tail -15
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_gromacs -c conda-forge gromacs 2>&1 | tail -15
 Linking libgfortran-16.2.0-h07b0088_7
 Linking fftw-3.3.11-nompi_haf1500d_100
 Linking gromacs-2026.3-nompi_hb757b95_100
@@ -222,7 +222,7 @@ Or to execute a single command in this environment, use:
 ### log 11_openmm_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_openmm -c conda-forge python=3.11 openmm pdbfixer 2>&1 | tail -15
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_openmm -c conda-forge python=3.11 openmm pdbfixer 2>&1 | tail -15
 Linking wheel-0.48.0-pyhd8ed1ab_0
 Linking pdbfixer-1.12-pyhd8ed1ab_1
 Linking pip-26.2.1-pyh8b19718_0
@@ -245,7 +245,7 @@ Or to execute a single command in this environment, use:
 ### log 12_md_input
 
 ```text
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md && curl -s -m 30 -o 1L2Y.pdb https://files.rcsb.org/download/1L2Y.pdb && grep -c ^ATOM 1L2Y.pdb && awk "/^MODEL/{n++} n<=1" 1L2Y.pdb | grep -E "^(ATOM|TER)" > trpcage.pdb; echo END >> trpcage.pdb; grep -c ^ATOM trpcage.pdb
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md && curl -s -m 30 -o 1L2Y.pdb https://files.rcsb.org/download/1L2Y.pdb && grep -c ^ATOM 1L2Y.pdb && awk "/^MODEL/{n++} n<=1" 1L2Y.pdb | grep -E "^(ATOM|TER)" > trpcage.pdb; echo END >> trpcage.pdb; grep -c ^ATOM trpcage.pdb
 11552
 304
 [exit=0 wall=1s]
@@ -255,7 +255,7 @@ $ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-
 ### log 13_gromacs_smoke_step1
 
 ```text
-$ bash /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_smoke.sh /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_step1
+$ bash /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_smoke.sh /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_step1
 The Amber99sb-ildn force field and the tip3p water model are used.
 
 		--------- ETON ESAELP ------------
@@ -275,10 +275,10 @@ Maximum force     =  9.5613281e+02 on atom 302
 Using 1 MPI thread
 Using 8 OpenMP threads 
 Performance:      107.231        0.224        1.611            5.176 
--rw-r--r--@ 1 anjal  wheel    3316 Sep 29 21:40 md.edr
--rw-r--r--@ 1 anjal  wheel  575583 Sep 29 21:40 md.gro
--rw-r--r--@ 1 anjal  wheel   32405 Sep 29 21:40 md.log
--rw-r--r--@ 1 anjal  wheel  324436 Sep 29 21:40 md.xtc
+-rw-r--r--@ 1 <user>  wheel    3316 Sep 29 21:40 md.edr
+-rw-r--r--@ 1 <user>  wheel  575583 Sep 29 21:40 md.gro
+-rw-r--r--@ 1 <user>  wheel   32405 Sep 29 21:40 md.log
+-rw-r--r--@ 1 <user>  wheel  324436 Sep 29 21:40 md.xtc
 [exit=0 wall=10s]
 
 ```
@@ -286,16 +286,16 @@ Performance:      107.231        0.224        1.611            5.176
 ### log 14_openmm_smoke_step1
 
 ```text
-$ /Users/anjal/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1
+$ /Users/<user>/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py", line 19, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py", line 19, in <module>
     e0 = sim.context.getState(getEnergy=True).getPotentialEnergy()
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/anjal/miniforge3/envs/ta_openmm/lib/python3.11/site-packages/openmm/openmm.py", line 6048, in getState
+  File "/Users/<user>/miniforge3/envs/ta_openmm/lib/python3.11/site-packages/openmm/openmm.py", line 6048, in getState
     state = _openmm.Context_getState(self, types, enforcePeriodicBox, groups_mask)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 openmm.OpenMMException: Particle positions have not been set
-ERROR conda.cli.main_run:execute(148): `conda run python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1` failed. (See above for error)
+ERROR conda.cli.main_run:execute(148): `conda run python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1` failed. (See above for error)
 OpenMM 8.6.1
 Platforms: ['Reference', 'CPU', 'OpenCL']
 atoms after solvation: 4826
@@ -303,7 +303,7 @@ Using platform: OpenCL
 [exit=1 wall=3s]
 
 # retry after fixing script bug: added sim.context.setPositions(m.positions)
-$ /Users/anjal/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1
+$ /Users/<user>/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1
 OpenMM 8.6.1
 Platforms: ['Reference', 'CPU', 'OpenCL']
 atoms after solvation: 4826
@@ -313,7 +313,7 @@ PE before/after min: -21303.896379370417 kJ/mol -73999.66493405792 kJ/mol
 files: {'log.csv': 475, 'traj.dcd': 580196}
 [exit=0 wall=6s]
 
-$ /Users/anjal/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1_cpu CPU
+$ /Users/<user>/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step1_cpu CPU
 OpenMM 8.6.1
 Platforms: ['Reference', 'CPU', 'OpenCL']
 atoms after solvation: 4826
@@ -350,7 +350,7 @@ Visit the NAMD website for complete information and documentation.Selecting an a
 ### log 20_boltz_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_boltz -c conda-forge python=3.11 pip 2>&1 | tail -3 && /Users/anjal/miniforge3/bin/conda run -n ta_boltz pip install boltz 2>&1 | tail -15 && /Users/anjal/miniforge3/bin/conda run -n ta_boltz pip show boltz | head -3
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_boltz -c conda-forge python=3.11 pip 2>&1 | tail -3 && /Users/<user>/miniforge3/bin/conda run -n ta_boltz pip install boltz 2>&1 | tail -15 && /Users/<user>/miniforge3/bin/conda run -n ta_boltz pip show boltz | head -3
 
     mamba run -n ta_boltz mycommand
 
@@ -379,7 +379,7 @@ Summary: Boltz
 ### log 21_chai_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_chai -c conda-forge python=3.11 pip 2>&1 | tail -3 && /Users/anjal/miniforge3/bin/conda run -n ta_chai pip install chai_lab 2>&1 | tail -15 && /Users/anjal/miniforge3/bin/conda run -n ta_chai pip show chai_lab | head -3
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_chai -c conda-forge python=3.11 pip 2>&1 | tail -3 && /Users/<user>/miniforge3/bin/conda run -n ta_chai pip install chai_lab 2>&1 | tail -15 && /Users/<user>/miniforge3/bin/conda run -n ta_chai pip show chai_lab | head -3
 
     mamba run -n ta_chai mycommand
 
@@ -408,7 +408,7 @@ Summary: Chai Discovery tools for AI + protein research.
 ### log 22_colabfold_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_colabfold -c conda-forge -c bioconda python=3.11 pip kalign2 hhsuite 2>&1 | tail -3 && /Users/anjal/miniforge3/bin/conda run -n ta_colabfold pip install "colabfold[alphafold]" 2>&1 | tail -15 && /Users/anjal/miniforge3/bin/conda run -n ta_colabfold pip show colabfold | head -3
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_colabfold -c conda-forge -c bioconda python=3.11 pip kalign2 hhsuite 2>&1 | tail -3 && /Users/<user>/miniforge3/bin/conda run -n ta_colabfold pip install "colabfold[alphafold]" 2>&1 | tail -15 && /Users/<user>/miniforge3/bin/conda run -n ta_colabfold pip show colabfold | head -3
 
     mamba run -n ta_colabfold mycommand
 
@@ -510,7 +510,7 @@ content-length: 1020545840
 ### log 24_esmfold_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_esmfold -c conda-forge python=3.11 pip 2>&1 | tail -2 && /Users/anjal/miniforge3/bin/conda run -n ta_esmfold pip install 'fair-esm[esmfold]' 2>&1 | tail -12; /Users/anjal/miniforge3/bin/conda run -n ta_esmfold pip install torch transformers 2>&1 | tail -3; /Users/anjal/miniforge3/bin/conda run -n ta_esmfold python -c "import transformers, torch; from transformers import EsmForProteinFolding; print('transformers', transformers.__version__, 'torch', torch.__version__, 'EsmForProteinFolding import OK')"
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_esmfold -c conda-forge python=3.11 pip 2>&1 | tail -2 && /Users/<user>/miniforge3/bin/conda run -n ta_esmfold pip install 'fair-esm[esmfold]' 2>&1 | tail -12; /Users/<user>/miniforge3/bin/conda run -n ta_esmfold pip install torch transformers 2>&1 | tail -3; /Users/<user>/miniforge3/bin/conda run -n ta_esmfold python -c "import transformers, torch; from transformers import EsmForProteinFolding; print('transformers', transformers.__version__, 'torch', torch.__version__, 'EsmForProteinFolding import OK')"
     mamba run -n ta_esmfold mycommand
 
 Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
@@ -520,7 +520,7 @@ Building wheels for collected packages: deepspeed
   Building wheel for deepspeed (pyproject.toml): started
   Building wheel for deepspeed (pyproject.toml): finished with status 'done'
   Created wheel for deepspeed: filename=deepspeed-0.5.9-py3-none-any.whl size=524368 sha256=d3609ad3b2cc50794eec20c217d434f34f15fbc8993e809e66d8f73d2784e2a5
-  Stored in directory: /Users/anjal/Library/Caches/pip/wheels/a2/cc/b5/d398ac78a10d3fb17222201cd80f582de4a70b5d1bc7901834
+  Stored in directory: /Users/<user>/Library/Caches/pip/wheels/a2/cc/b5/d398ac78a10d3fb17222201cd80f582de4a70b5d1bc7901834
 Successfully built deepspeed
 Installing collected packages: py-cpuinfo, mpmath, hjson, fair-esm, antlr4-python3-runtime, wrapt, typing-extensions, tqdm, sympy, PyYAML, psutil, propcache, numpy, ninja, networkx, multidict, MarkupSafe, idna, fsspec, frozenlist, filelock, einops, attrs, aiohappyeyeballs, absl-py, yarl, scipy, omegaconf, ml-collections, lightning-utilities, jinja2, dm-tree, biopython, aiosignal, torch, aiohttp, torchmetrics, deepspeed, pytorch-lightning
 
@@ -536,7 +536,7 @@ transformers 5.17.0 torch 2.14.0 EsmForProteinFolding import OK
 ### log 25_openfold_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_openfold -c conda-forge python=3.10 pip 2>&1 | tail -2 && /Users/anjal/miniforge3/bin/conda run -n ta_openfold pip install torch 2>&1 | tail -2 && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_openfold pip install --no-build-isolation git+https://github.com/aqlaboratory/openfold.git 2>&1 | tail -40
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_openfold -c conda-forge python=3.10 pip 2>&1 | tail -2 && /Users/<user>/miniforge3/bin/conda run -n ta_openfold pip install torch 2>&1 | tail -2 && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_openfold pip install --no-build-isolation git+https://github.com/aqlaboratory/openfold.git 2>&1 | tail -40
     mamba run -n ta_openfold mycommand
 
 
@@ -557,16 +557,16 @@ Installing collected packages: openfold
 Successfully installed openfold-2.2.0
 [exit=0 wall=103s]
 
-$ /Users/anjal/miniforge3/bin/conda run -n ta_openfold python -c 'import openfold; from openfold.model.model import AlphaFold; print("openfold import OK")' 2>&1 | tail -6
-  File "/Users/anjal/miniforge3/envs/ta_openfold/lib/python3.10/site-packages/openfold/data/data_transforms_multimer.py", line 5, in <module>
+$ /Users/<user>/miniforge3/bin/conda run -n ta_openfold python -c 'import openfold; from openfold.model.model import AlphaFold; print("openfold import OK")' 2>&1 | tail -6
+  File "/Users/<user>/miniforge3/envs/ta_openfold/lib/python3.10/site-packages/openfold/data/data_transforms_multimer.py", line 5, in <module>
     from openfold.config import NUM_RES
-  File "/Users/anjal/miniforge3/envs/ta_openfold/lib/python3.10/site-packages/openfold/config.py", line 19, in <module>
+  File "/Users/<user>/miniforge3/envs/ta_openfold/lib/python3.10/site-packages/openfold/config.py", line 19, in <module>
     import ml_collections as mlc
 ModuleNotFoundError: No module named 'ml_collections'
 ERROR conda.cli.main_run:execute(148): `conda run python -c import openfold; from openfold.model.model import AlphaFold; print("openfold import OK")` failed. (See above for error)
 [exit=0 wall=2s]
 
-$ /Users/anjal/miniforge3/bin/conda run -n ta_openfold pip install ml-collections dm-tree biopython modelcif 'numpy<2' scipy 2>&1 | tail -2; /Users/anjal/miniforge3/bin/conda run -n ta_openfold python -c 'import openfold; from openfold.model.model import AlphaFold; print("openfold import OK")' 2>&1 | tail -6
+$ /Users/<user>/miniforge3/bin/conda run -n ta_openfold pip install ml-collections dm-tree biopython modelcif 'numpy<2' scipy 2>&1 | tail -2; /Users/<user>/miniforge3/bin/conda run -n ta_openfold python -c 'import openfold; from openfold.model.model import AlphaFold; print("openfold import OK")' 2>&1 | tail -6
 
 Successfully installed PyYAML-6.0.3 absl-py-2.5.0 attrs-26.1.0 biopython-1.88 dm-tree-0.1.10 ihm-2.11 ml-collections-1.1.0 modelcif-1.8 msgpack-1.2.3 numpy-1.26.4 scipy-1.15.3 wrapt-2.5.0
 openfold import OK
@@ -577,7 +577,7 @@ openfold import OK
 ### log 26_af3_install
 
 ```text
-$ /Users/anjal/miniforge3/bin/mamba create -y -n ta_af3 -c conda-forge python=3.11 pip 2>&1 | tail -2 && cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work && git clone --depth 1 https://github.com/google-deepmind/alphafold3.git 2>&1 | tail -2; cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/alphafold3 && git log -1 --format=%H && grep -nE 'jax|cuda' pyproject.toml | head -8 && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_af3 pip install --no-deps . 2>&1 | tail -30
+$ /Users/<user>/miniforge3/bin/mamba create -y -n ta_af3 -c conda-forge python=3.11 pip 2>&1 | tail -2 && cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work && git clone --depth 1 https://github.com/google-deepmind/alphafold3.git 2>&1 | tail -2; cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/alphafold3 && git log -1 --format=%H && grep -nE 'jax|cuda' pyproject.toml | head -8 && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_af3 pip install --no-deps . 2>&1 | tail -30
     mamba run -n ta_af3 mycommand
 
 Cloning into 'alphafold3'...
@@ -600,8 +600,8 @@ INFO: pip is looking at multiple versions of alphafold3 to determine which versi
 [exit=0 wall=25s]
 
 # retry: previous attempt failed with 'requires a different Python: 3.11.16 not in >=3.12'; recreating env with python 3.12
-$ /Users/anjal/miniforge3/bin/mamba env remove -y -n ta_af3 2>&1 | tail -1; /Users/anjal/miniforge3/bin/mamba create -y -n ta_af3 -c conda-forge python=3.12 pip cmake 2>&1 | tail -1 && cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/alphafold3 && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_af3 pip install . 2>&1 | tail -40; echo PIPESTATUS=${PIPESTATUS[0]}; /Users/anjal/miniforge3/bin/conda run -n ta_af3 python -c 'import alphafold3, jax; print("af3 import OK", jax.__version__, jax.devices())' 2>&1 | tail -5
-Environment removed at prefix: /Users/anjal/miniforge3/envs/ta_af3
+$ /Users/<user>/miniforge3/bin/mamba env remove -y -n ta_af3 2>&1 | tail -1; /Users/<user>/miniforge3/bin/mamba create -y -n ta_af3 -c conda-forge python=3.12 pip cmake 2>&1 | tail -1 && cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/alphafold3 && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_af3 pip install . 2>&1 | tail -40; echo PIPESTATUS=${PIPESTATUS[0]}; /Users/<user>/miniforge3/bin/conda run -n ta_af3 python -c 'import alphafold3, jax; print("af3 import OK", jax.__version__, jax.devices())' 2>&1 | tail -5
+Environment removed at prefix: /Users/<user>/miniforge3/envs/ta_af3
 
 Downloading treescope-0.1.10-py3-none-any.whl (182 kB)
 Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
@@ -654,13 +654,13 @@ af3 import OK 0.10.2 [MpsDevice(id=0)]
 ### log 27_openfold_run
 
 ```text
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work && git clone --depth 1 https://github.com/aqlaboratory/openfold.git openfold_src 2>&1 | tail -1; cd openfold_src && git log -1 --format=%H; curl -s -m 200 -o /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt https://openfold.s3.amazonaws.com/openfold_params/finetuning_ptm_1.pt; ls -la /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold; python3 run_pretrained_openfold.py --help 2>&1 | head -0; grep -nE 'use_precomputed_alignments|model_device|openfold_checkpoint_path|config_preset|skip_relaxation' run_pretrained_openfold.py | head
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work && git clone --depth 1 https://github.com/aqlaboratory/openfold.git openfold_src 2>&1 | tail -1; cd openfold_src && git log -1 --format=%H; curl -s -m 200 -o /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt https://openfold.s3.amazonaws.com/openfold_params/finetuning_ptm_1.pt; ls -la /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold; python3 run_pretrained_openfold.py --help 2>&1 | head -0; grep -nE 'use_precomputed_alignments|model_device|openfold_checkpoint_path|config_preset|skip_relaxation' run_pretrained_openfold.py | head
 Cloning into 'openfold_src'...
 be2ec1841f16c966c65ae0e7599ebbadc725757d
 total 755688
-drwxr-xr-x@ 3 anjal  wheel         96 Sep 29 21:51 .
-drwxr-xr-x@ 6 anjal  wheel        192 Sep 29 21:51 ..
--rw-r--r--@ 1 anjal  wheel  374620131 Sep 29 21:52 finetuning_ptm_1.pt
+drwxr-xr-x@ 3 <user>  wheel         96 Sep 29 21:51 .
+drwxr-xr-x@ 6 <user>  wheel        192 Sep 29 21:51 ..
+-rw-r--r--@ 1 <user>  wheel  374620131 Sep 29 21:52 finetuning_ptm_1.pt
 head: illegal line count -- 0
 71:        if args.use_precomputed_alignments is None:
 76:            if "multimer" in args.config_preset:
@@ -674,49 +674,49 @@ head: illegal line count -- 0
 288:            '`openfold_checkpoint_path` was specified, but no OpenFold checkpoints are available for multimer mode')
 [exit=0 wall=65s]
 
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_openfold python run_pretrained_openfold.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation 2>&1 | tail -30; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out -name '*.pdb' | xargs ls -la
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_openfold python run_pretrained_openfold.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation 2>&1 | tail -30; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out -name '*.pdb' | xargs ls -la
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/run_pretrained_openfold.py", line 45, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/run_pretrained_openfold.py", line 45, in <module>
     from openfold.data import templates, feature_pipeline, data_pipeline
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/data/data_pipeline.py", line 26, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/data/data_pipeline.py", line 26, in <module>
     from openfold.data import (
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/data/msa_pairing.py", line 23, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/data/msa_pairing.py", line 23, in <module>
     import pandas as pd
 ModuleNotFoundError: No module named 'pandas'
-ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation` failed. (See above for error)
+ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation` failed. (See above for error)
 [exit=0 wall=3s]
 
-$ cat /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/environment.yml | tr -s ' ' | head -50 | tr '\n' ' '; echo; /Users/anjal/miniforge3/bin/conda run -n ta_openfold pip install pandas pytorch_lightning requests tqdm 2>&1 | tail -1; cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_openfold python run_pretrained_openfold.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation 2>&1 | tail -25 | cut -c1-400; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out -name '*.pdb' | xargs ls -la
+$ cat /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/environment.yml | tr -s ' ' | head -50 | tr '\n' ' '; echo; /Users/<user>/miniforge3/bin/conda run -n ta_openfold pip install pandas pytorch_lightning requests tqdm 2>&1 | tail -1; cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_openfold python run_pretrained_openfold.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation 2>&1 | tail -25 | cut -c1-400; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out -name '*.pdb' | xargs ls -la
 name: openfold-env  channels:  - conda-forge  - bioconda  - pytorch  - nvidia  dependencies:  - cuda  - gcc=12.4  - python=3.10  - setuptools=59.5.0  - pip  - openmm  - pdbfixer  - pytorch-lightning  - biopython  - numpy  - pandas  - PyYAML  - requests  - scipy  - tqdm  - typing-extensions  - wandb  - modelcif==0.7  - awscli  - ml-collections  - aria2  - mkl  - git  - bioconda::hmmer  - bioconda::hhsuite  - bioconda::kalign2  - pytorch::pytorch=2.5  - pytorch::pytorch-cuda=12.4  - pip:  - deepspeed==0.14.5  - dm-tree==0.1.6  - git+https://github.com/NVIDIA/dllogger.git  - flash-attn  
 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.3 aiosignal-1.4.0 async-timeout-5.0.1 certifi-2026.7.22 charset_normalizer-3.5.1 frozenlist-1.8.0 idna-3.20 lightning-utilities-0.15.3 multidict-6.9.1 pandas-2.3.3 propcache-0.5.4 python-dateutil-2.9.0.post0 pytorch_lightning-2.6.6 pytz-2026.4 requests-2.34.2 six-1.17.0 torchmetrics-1.9.0 tqdm-4.70.1 tzdata-2026.4 urllib3-2.8.0 yarl-1.25.1
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/run_pretrained_openfold.py", line 48, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/run_pretrained_openfold.py", line 48, in <module>
     from openfold.utils.script_utils import (load_models_from_command_line, parse_fasta, run_model,
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/script_utils.py", line 27, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/script_utils.py", line 27, in <module>
     from openfold.np.relax import relax
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/np/relax/relax.py", line 19, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/np/relax/relax.py", line 19, in <module>
     from openfold.np.relax import amber_minimize, utils
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/np/relax/amber_minimize.py", line 28, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/np/relax/amber_minimize.py", line 28, in <module>
     from openfold.np.relax import cleanup, utils
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/np/relax/cleanup.py", line 22, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/np/relax/cleanup.py", line 22, in <module>
     import pdbfixer
 ModuleNotFoundError: No module named 'pdbfixer'
-ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/o
+ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/o
 [exit=0 wall=23s]
 
-$ /Users/anjal/miniforge3/bin/mamba install -y -n ta_openfold -c conda-forge openmm pdbfixer 2>&1 | tail -1; cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_openfold python run_pretrained_openfold.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation 2>&1 | tail -20 | cut -c1-400; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out -name '*.pdb' | xargs ls -la
+$ /Users/<user>/miniforge3/bin/mamba install -y -n ta_openfold -c conda-forge openmm pdbfixer 2>&1 | tail -1; cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_openfold python run_pretrained_openfold.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/mmcif --use_precomputed_alignments /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/aln --output_dir /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out --model_device cpu --config_preset model_1_ptm --openfold_checkpoint_path /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/openfold/finetuning_ptm_1.pt --skip_relaxation 2>&1 | tail -20 | cut -c1-400; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/out -name '*.pdb' | xargs ls -la
 
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/run_pretrained_openfold.py", line 48, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/run_pretrained_openfold.py", line 48, in <module>
     from openfold.utils.script_utils import (load_models_from_command_line, parse_fasta, run_model,
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/script_utils.py", line 37, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/script_utils.py", line 37, in <module>
     from .tensorrt_utils import instrument_with_trt_compile
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/tensorrt_utils.py", line 21, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/tensorrt_utils.py", line 21, in <module>
     from .tensorrt_lazy_compiler import trt_compile
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/tensorrt_lazy_compiler.py", line 28, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/openfold_src/openfold/utils/tensorrt_lazy_compiler.py", line 28, in <module>
     import cuda.cudart as cudart
 ModuleNotFoundError: No module named 'cuda'
-ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/o
+ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/of/fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/o
 [exit=0 wall=13s]
 
 ```
@@ -724,13 +724,13 @@ ERROR conda.cli.main_run:execute(148): `conda run python run_pretrained_openfold
 ### log 30_boltz_run
 
 ```text
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && /Users/anjal/miniforge3/bin/conda run -n ta_boltz python -c "from boltz.main import download_boltz2; from pathlib import Path; download_boltz2(Path('/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz'))" 2>&1 | tail -5; ls -la /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz; perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_boltz boltz predict /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz.yaml --out_dir /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out --cache /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz --accelerator cpu --recycling_steps 1 --sampling_steps 50 --diffusion_samples 1 2>&1 | tail -30; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out -name '*.cif' -o -name '*.pdb' | xargs ls -la
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && /Users/<user>/miniforge3/bin/conda run -n ta_boltz python -c "from boltz.main import download_boltz2; from pathlib import Path; download_boltz2(Path('/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz'))" 2>&1 | tail -5; ls -la /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz; perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_boltz boltz predict /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz.yaml --out_dir /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out --cache /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz --accelerator cpu --recycling_steps 1 --sampling_steps 50 --diffusion_samples 1 2>&1 | tail -30; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out -name '*.cif' -o -name '*.pdb' | xargs ls -la
     tfp = open(filename, 'wb')
           ^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols.tar'
-ERROR conda.cli.main_run:execute(148): `conda run python -c from boltz.main import download_boltz2; from pathlib import Path; download_boltz2(Path('/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz'))` failed. (See above for error)
-Downloading the CCD data to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols.tar. This may take a bit of time. You may change the cache directory with the --cache flag.
-ls: /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz: No such file or directory
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols.tar'
+ERROR conda.cli.main_run:execute(148): `conda run python -c from boltz.main import download_boltz2; from pathlib import Path; download_boltz2(Path('/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz'))` failed. (See above for error)
+Downloading the CCD data to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols.tar. This may take a bit of time. You may change the cache directory with the --cache flag.
+ls: /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz: No such file or directory
 
   0%|          | 0/1 [00:00<?, ?it/s]
 100%|██████████| 1/1 [00:00<00:00, 11.28it/s]
@@ -738,18 +738,18 @@ Using bfloat16 Automatic Mixed Precision (AMP)
 GPU available: True (mps), used: False
 TPU available: False, using: 0 TPU cores
 HPU available: False, using: 0 HPUs
-/Users/anjal/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/trainer/setup.py:177: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.
-/Users/anjal/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
-/Users/anjal/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
-/Users/anjal/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
-/Users/anjal/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:420: Consider setting `persistent_workers=True` in 'predict_dataloader' to speed up the dataloader worker initialization.
-/Users/anjal/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/torch/utils/data/dataloader.py:1102: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
+/Users/<user>/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/trainer/setup.py:177: GPU available but not used. You can set it by doing `Trainer(accelerator='gpu')`.
+/Users/<user>/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+/Users/<user>/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+/Users/<user>/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/Users/<user>/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:420: Consider setting `persistent_workers=True` in 'predict_dataloader' to speed up the dataloader worker initialization.
+/Users/<user>/miniforge3/envs/ta_boltz/lib/python3.11/site-packages/torch/utils/data/dataloader.py:1102: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, device pinned memory won't be used.
   super().__init__(loader)
 Running on CPU, this will be slow. Consider using a GPU.
-Downloading the CCD data to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols.tar. This may take a bit of time. You may change the cache directory with the --cache flag.
-Extracting the CCD data to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols. This may take a bit of time. You may change the cache directory with the --cache flag.
-Downloading the Boltz-2 weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/boltz2_conf.ckpt. You may change the cache directory with the --cache flag.
-Downloading the Boltz-2 affinity weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/boltz2_aff.ckpt. You may change the cache directory with the --cache flag.
+Downloading the CCD data to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols.tar. This may take a bit of time. You may change the cache directory with the --cache flag.
+Extracting the CCD data to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/mols. This may take a bit of time. You may change the cache directory with the --cache flag.
+Downloading the Boltz-2 weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/boltz2_conf.ckpt. You may change the cache directory with the --cache flag.
+Downloading the Boltz-2 affinity weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz/boltz2_aff.ckpt. You may change the cache directory with the --cache flag.
 Checking input data.
 Processing 1 inputs with 1 threads.
 Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
@@ -761,14 +761,14 @@ Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]
 Predicting DataLoader 0: 100%|██████████| 1/1 [00:13<00:00,  0.07it/s]Number of failed examples: 0
 
 Predicting DataLoader 0: 100%|██████████| 1/1 [00:13<00:00,  0.07it/s]
--rw-r--r--@ 1 anjal  wheel  15732 Sep 29 21:53 /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out/boltz_results_boltz/predictions/boltz/boltz_model_0.cif
+-rw-r--r--@ 1 <user>  wheel  15732 Sep 29 21:53 /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out/boltz_results_boltz/predictions/boltz/boltz_model_0.cif
 [exit=0 wall=391s]
 
-$ perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_boltz boltz predict /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz.yaml --out_dir /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out2 --cache /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz --accelerator cpu --recycling_steps 1 --sampling_steps 50 --diffusion_samples 1 2>&1 | grep -E 'Running|failed|Error|Traceback' ; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out2 -name '*.cif' | xargs ls -la
+$ perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_boltz boltz predict /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz.yaml --out_dir /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out2 --cache /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/boltz --accelerator cpu --recycling_steps 1 --sampling_steps 50 --diffusion_samples 1 2>&1 | grep -E 'Running|failed|Error|Traceback' ; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out2 -name '*.cif' | xargs ls -la
 Running on CPU, this will be slow. Consider using a GPU.
 Running structure prediction for 1 input.
 Predicting DataLoader 0: 100%|██████████| 1/1 [00:14<00:00,  0.07it/s]Number of failed examples: 0
--rw-r--r--@ 1 anjal  wheel  15725 Sep 29 21:54 /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out2/boltz_results_boltz/predictions/boltz/boltz_model_0.cif
+-rw-r--r--@ 1 <user>  wheel  15725 Sep 29 21:54 /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/boltz_out2/boltz_results_boltz/predictions/boltz/boltz_model_0.cif
 [exit=0 wall=45s]
 
 ```
@@ -776,7 +776,7 @@ Predicting DataLoader 0: 100%|██████████| 1/1 [00:14<00:00, 
 ### log 31_chai_run
 
 ```text
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_chai python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out cpu 2>&1 | tail -30; du -sh /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out -name '*.cif' | xargs ls -la
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_chai python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out cpu 2>&1 | tail -30; du -sh /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out -name '*.cif' | xargs ls -la
 like pyspark or polars, see the supported libraries section of the documentation
 for more information on how to import pandera:
 
@@ -791,73 +791,73 @@ export DISABLE_PANDERA_IMPORT_WARNING=True
   warnings.warn(_future_warning, FutureWarning)
 Matplotlib is building the font cache; this may take a moment.
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py", line 5, in <module>
+  File "/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py", line 5, in <module>
     r = run_inference(fasta_file=Path(sys.argv[1]), output_dir=Path(sys.argv[2]), num_trunk_recycles=1, num_diffn_timesteps=50, seed=0, device=sys.argv[3], use_esm_embeddings=False, use_msa_server=False, num_trunk_samples=1)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/anjal/miniforge3/envs/ta_chai/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+  File "/Users/<user>/miniforge3/envs/ta_chai/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/anjal/miniforge3/envs/ta_chai/lib/python3.11/site-packages/chai_lab/chai1.py", line 512, in run_inference
+  File "/Users/<user>/miniforge3/envs/ta_chai/lib/python3.11/site-packages/chai_lab/chai1.py", line 512, in run_inference
     feature_context = make_all_atom_feature_context(
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/anjal/miniforge3/envs/ta_chai/lib/python3.11/site-packages/chai_lab/chai1.py", line 347, in make_all_atom_feature_context
+  File "/Users/<user>/miniforge3/envs/ta_chai/lib/python3.11/site-packages/chai_lab/chai1.py", line 347, in make_all_atom_feature_context
     fasta_inputs = read_inputs(fasta_file, length_limit=None)
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/anjal/miniforge3/envs/ta_chai/lib/python3.11/site-packages/chai_lab/data/dataset/inference_dataset.py", line 257, in read_inputs
+  File "/Users/<user>/miniforge3/envs/ta_chai/lib/python3.11/site-packages/chai_lab/data/dataset/inference_dataset.py", line 257, in read_inputs
     raise ValueError(f"{entity_str} is not a valid entity type")
 ValueError: A is not a valid entity type
-ERROR conda.cli.main_run:execute(148): `conda run python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out cpu` failed. (See above for error)
-du: /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai: No such file or directory
-find: /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out: No such file or directory
+ERROR conda.cli.main_run:execute(148): `conda run python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out cpu` failed. (See above for error)
+du: /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai: No such file or directory
+find: /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out: No such file or directory
 [exit=0 wall=140s]
 
 # retry: FASTA header fixed from '>A|protein|pep' to '>protein|name=pep' (my input error)
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai DISABLE_PANDERA_IMPORT_WARNING=True && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_chai python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out cpu 2>&1 | grep -v Warning | tail -30; du -sh /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out -name '*.cif' | xargs ls -la
-1.2G	/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai
-find: /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out: No such file or directory
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai DISABLE_PANDERA_IMPORT_WARNING=True && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_chai python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out cpu 2>&1 | grep -v Warning | tail -30; du -sh /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out -name '*.cif' | xargs ls -la
+1.2G	/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai
+find: /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out: No such file or directory
 [exit=0 wall=300s]
 
 # attempt 2 above was killed by the 300s alarm (SIGALRM) while downloading weights; no structure written. Pre-downloading components separately:
-$ ls -la /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai/models_v2; export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai; /Users/anjal/miniforge3/bin/conda run -n ta_chai python -c "
+$ ls -la /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai/models_v2; export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai; /Users/<user>/miniforge3/bin/conda run -n ta_chai python -c "
 from chai_lab.utils.paths import chai1_component
 for n in ['feature_embedding.pt','bond_loss_input_proj.pt','token_embedder.pt','trunk.pt','diffusion_module.pt','confidence_head.pt']:
     p=chai1_component(n); print(n, p.stat().st_size)
-" 2>&1 | grep -v -i warn | tail -8; du -sh /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai
+" 2>&1 | grep -v -i warn | tail -8; du -sh /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai
 total 2327776
-drwxr-xr-x@ 14 anjal  wheel        448 Sep 29 21:52 .
-drwxr-xr-x@  5 anjal  wheel        160 Sep 29 21:51 ..
--rw-r--r--@  1 anjal  wheel          0 Sep 29 21:51 bond_loss_input_proj.download_lock
--rw-r--r--@  1 anjal  wheel       5502 Sep 29 21:51 bond_loss_input_proj.pt
--rw-r--r--@  1 anjal  wheel          0 Sep 29 21:52 confidence_head.download_lock
--rw-r--r--@  1 anjal  wheel   55259496 Sep 29 21:52 confidence_head.pt
--rw-r--r--@  1 anjal  wheel          0 Sep 29 21:52 diffusion_module.download_lock
--rw-r--r--@  1 anjal  wheel  476546304 Sep 29 21:52 diffusion_module.pt
--rw-r--r--@  1 anjal  wheel          0 Sep 29 21:51 feature_embedding.download_lock
--rw-r--r--@  1 anjal  wheel    4587962 Sep 29 21:51 feature_embedding.pt
--rw-r--r--@  1 anjal  wheel          0 Sep 29 21:51 token_embedder.download_lock
--rw-r--r--@  1 anjal  wheel    6286772 Sep 29 21:51 token_embedder.pt
--rw-r--r--@  1 anjal  wheel          0 Sep 29 21:51 trunk.download_lock
--rw-r--r--@  1 anjal  wheel  633042135 Sep 29 21:51 trunk.pt
+drwxr-xr-x@ 14 <user>  wheel        448 Sep 29 21:52 .
+drwxr-xr-x@  5 <user>  wheel        160 Sep 29 21:51 ..
+-rw-r--r--@  1 <user>  wheel          0 Sep 29 21:51 bond_loss_input_proj.download_lock
+-rw-r--r--@  1 <user>  wheel       5502 Sep 29 21:51 bond_loss_input_proj.pt
+-rw-r--r--@  1 <user>  wheel          0 Sep 29 21:52 confidence_head.download_lock
+-rw-r--r--@  1 <user>  wheel   55259496 Sep 29 21:52 confidence_head.pt
+-rw-r--r--@  1 <user>  wheel          0 Sep 29 21:52 diffusion_module.download_lock
+-rw-r--r--@  1 <user>  wheel  476546304 Sep 29 21:52 diffusion_module.pt
+-rw-r--r--@  1 <user>  wheel          0 Sep 29 21:51 feature_embedding.download_lock
+-rw-r--r--@  1 <user>  wheel    4587962 Sep 29 21:51 feature_embedding.pt
+-rw-r--r--@  1 <user>  wheel          0 Sep 29 21:51 token_embedder.download_lock
+-rw-r--r--@  1 <user>  wheel    6286772 Sep 29 21:51 token_embedder.pt
+-rw-r--r--@  1 <user>  wheel          0 Sep 29 21:51 trunk.download_lock
+-rw-r--r--@  1 <user>  wheel  633042135 Sep 29 21:51 trunk.pt
 feature_embedding.pt 4587962
 bond_loss_input_proj.pt 5502
 token_embedder.pt 6286772
 trunk.pt 633042135
 diffusion_module.pt 476546304
 confidence_head.pt 55259496
-1.2G	/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai
+1.2G	/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai
 [exit=0 wall=2s]
 
 # attempt 3: weights now cached; unbuffered output to see where the fold stalls
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai DISABLE_PANDERA_IMPORT_WARNING=True PYTHONUNBUFFERED=1 && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run --no-capture-output -n ta_chai python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3 cpu > /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai3.out 2>&1; echo rc=$?; grep -viE 'warn|pandera|^\s*$|export|https://|for more|like pyspark|```' /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai3.out | tail -25 | cut -c1-250; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3 -name '*.cif' | xargs ls -la
-bash: line 1: 28980 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run --no-capture-output -n ta_chai python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3 cpu > /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai3.out 2>&1
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai DISABLE_PANDERA_IMPORT_WARNING=True PYTHONUNBUFFERED=1 && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run --no-capture-output -n ta_chai python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3 cpu > /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai3.out 2>&1; echo rc=$?; grep -viE 'warn|pandera|^\s*$|export|https://|for more|like pyspark|```' /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai3.out | tail -25 | cut -c1-250; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3 -name '*.cif' | xargs ls -la
+bash: line 1: 28980 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run --no-capture-output -n ta_chai python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3 cpu > /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai3.out 2>&1
 rc=142
 
 Trunk recycles:   0%|          | 0/1 [00:00<?, ?it/s]
-find: /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3: No such file or directory
+find: /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out3: No such file or directory
 [exit=0 wall=300s]
 
 # attempt 4: device=mps (Apple GPU); runs concurrently with Step 3 MD recheck
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai DISABLE_PANDERA_IMPORT_WARNING=True PYTORCH_ENABLE_MPS_FALLBACK=1 && perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run --no-capture-output -n ta_chai python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 mps > /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai4.out 2>&1; echo rc=$?; grep -viE 'warn|pandera|^\s*$|export|https://|for more|like pyspark|```' /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai4.out | tail -25 | cut -c1-250; find /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 -name '*.cif' | xargs ls -la
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && export CHAI_DOWNLOADS_DIR=/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/chai DISABLE_PANDERA_IMPORT_WARNING=True PYTORCH_ENABLE_MPS_FALLBACK=1 && perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run --no-capture-output -n ta_chai python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 mps > /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai4.out 2>&1; echo rc=$?; grep -viE 'warn|pandera|^\s*$|export|https://|for more|like pyspark|```' /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai4.out | tail -25 | cut -c1-250; find /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 -name '*.cif' | xargs ls -la
 rc=134
 
 Trunk recycles:   0%|          | 0/1 [00:00<?, ?it/s]
@@ -867,9 +867,9 @@ Trunk recycles: 100%|██████████| 1/1 [00:20<00:00, 20.80s/it
 Diffusion steps:   0%|          | 0/49 [00:00<?, ?it/s]loc("mps_matmul"("(mpsFileLoc): /AppleInternal/Library/BuildRoots/4~CB3qugAPWoQQ_I2wXkxi-sA3MtxVUux44yS4zkY/Library/Caches/com.apple.xbs/Sources/MetalPerformanceShadersGraph/mpsgraph/MetalPerfor
 loc("mps_matmul"("(mpsFileLoc): /AppleInternal/Library/BuildRoots/4~CB3qugAPWoQQ_I2wXkxi-sA3MtxVUux44yS4zkY/Library/Caches/com.apple.xbs/Sources/MetalPerformanceShadersGraph/mpsgraph/MetalPerformanceShadersGraph/Core/Files/MPSGraphUtilities.mm":43:0)
 LLVM ERROR: Failed to infer result type(s).
-/var/folders/yf/p7yy9r517xd4drmjd3xg0glr0000gn/T/tmpteo7fsfr: line 3: 29573 Abort trap: 6           python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchp
-ERROR conda.cli.main_run:execute(148): `conda run python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-
-find: /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4: No such file or directory
+/var/folders/yf/p7yy9r517xd4drmjd3xg0glr0000gn/T/tmpteo7fsfr: line 3: 29573 Abort trap: 6           python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchp
+ERROR conda.cli.main_run:execute(148): `conda run python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-
+find: /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4: No such file or directory
 [exit=0 wall=57s]
 
 ```
@@ -892,22 +892,22 @@ Trunk recycles: 100%|██████████| 1/1 [00:20<00:00, 20.80s/it
 Diffusion steps:   0%|          | 0/49 [00:00<?, ?it/s]loc("mps_matmul"("(mpsFileLoc): /AppleInternal/Library/BuildRoots/4~CB3qugAPWoQQ_I2wXkxi-sA3MtxVUux44yS4zkY/Library/Caches/com.apple.xbs/Sources/MetalPerformanceShadersGraph/mpsgraph/MetalPerformanceShadersGraph/Core/Files/MPSGraphUtilities.mm":43:0)): error: incompatible dimensions
 loc("mps_matmul"("(mpsFileLoc): /AppleInternal/Library/BuildRoots/4~CB3qugAPWoQQ_I2wXkxi-sA3MtxVUux44yS4zkY/Library/Caches/com.apple.xbs/Sources/MetalPerformanceShadersGraph/mpsgraph/MetalPerformanceShadersGraph/Core/Files/MPSGraphUtilities.mm":43:0)): error: invalid shape
 LLVM ERROR: Failed to infer result type(s).
-/var/folders/yf/p7yy9r517xd4drmjd3xg0glr0000gn/T/tmpteo7fsfr: line 3: 29573 Abort trap: 6           python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 mps
-/Users/anjal/miniforge3/envs/ta_chai/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+/var/folders/yf/p7yy9r517xd4drmjd3xg0glr0000gn/T/tmpteo7fsfr: line 3: 29573 Abort trap: 6           python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 mps
+/Users/<user>/miniforge3/envs/ta_chai/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
   warnings.warn('resource_tracker: There appear to be %d '
-ERROR conda.cli.main_run:execute(148): `conda run python -u /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 mps` failed. (See above for error)
+ERROR conda.cli.main_run:execute(148): `conda run python -u /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_run.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/chai_out4 mps` failed. (See above for error)
 ```
 
 ### log 32_colabfold_run
 
 ```text
-$ cd /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && /Users/anjal/miniforge3/bin/conda run -n ta_colabfold python -m colabfold.download --help >/dev/null 2>&1; /Users/anjal/miniforge3/bin/conda run -n ta_colabfold python -c "from colabfold.download import download_alphafold_params; from pathlib import Path; download_alphafold_params('alphafold2_ptm', Path('/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold'))" 2>&1 | tail -5; du -sh /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold; perl -e 'alarm shift; exec @ARGV' 300 /Users/anjal/miniforge3/bin/conda run -n ta_colabfold colabfold_batch --msa-mode single_sequence --num-models 1 --num-recycle 1 --model-type alphafold2_ptm --data /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/pep.fasta /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/colabfold_out 2>&1 | tail -30; ls -la /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/colabfold_out | grep -E 'pdb|json'
-Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.46G/3.47G [01:39<00:00, 30.7MB/s]
-Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.46G/3.47G [01:39<00:00, 30.9MB/s]
-Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.46G/3.47G [01:39<00:00, 31.2MB/s]
-Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.47G/3.47G [01:39<00:00, 31.2MB/s]
-Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|██████████| 3.47G/3.47G [01:39<00:00, 37.4MB/s]
-3.6G	/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold
+$ cd /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold && /Users/<user>/miniforge3/bin/conda run -n ta_colabfold python -m colabfold.download --help >/dev/null 2>&1; /Users/<user>/miniforge3/bin/conda run -n ta_colabfold python -c "from colabfold.download import download_alphafold_params; from pathlib import Path; download_alphafold_params('alphafold2_ptm', Path('/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold'))" 2>&1 | tail -5; du -sh /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold; perl -e 'alarm shift; exec @ARGV' 300 /Users/<user>/miniforge3/bin/conda run -n ta_colabfold colabfold_batch --msa-mode single_sequence --num-models 1 --num-recycle 1 --model-type alphafold2_ptm --data /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/pep.fasta /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/colabfold_out 2>&1 | tail -30; ls -la /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/fold/colabfold_out | grep -E 'pdb|json'
+Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.46G/3.47G [01:39<00:00, 30.7MB/s]
+Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.46G/3.47G [01:39<00:00, 30.9MB/s]
+Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.46G/3.47G [01:39<00:00, 31.2MB/s]
+Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|█████████▉| 3.47G/3.47G [01:39<00:00, 31.2MB/s]
+Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold: 100%|██████████| 3.47G/3.47G [01:39<00:00, 37.4MB/s]
+3.6G	/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/cache/colabfold
 2026-09-29 21:49:31,171 Running colabfold 1.6.3
 2026-09-29 21:49:31,201 WARNING: no GPU detected, will be using CPU
 2026-09-29 21:49:32,374 Found 2 citations for tools or databases
@@ -918,10 +918,10 @@ Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Deskt
 2026-09-29 21:49:49,472 reranking models by 'plddt' metric
 2026-09-29 21:49:49,472 rank_001_alphafold2_ptm_model_1_seed_000 pLDDT=78.6 pTM=0.0854
 2026-09-29 21:49:49,709 Done
--rw-r--r--@  1 anjal  wheel   1207 Sep 29 21:49 config.json
--rw-r--r--@  1 anjal  wheel   2576 Sep 29 21:49 pep_predicted_aligned_error_v1.json
--rw-r--r--@  1 anjal  wheel   2270 Sep 29 21:49 pep_scores_rank_001_alphafold2_ptm_model_1_seed_000.json
--rw-r--r--@  1 anjal  wheel  12474 Sep 29 21:49 pep_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb
+-rw-r--r--@  1 <user>  wheel   1207 Sep 29 21:49 config.json
+-rw-r--r--@  1 <user>  wheel   2576 Sep 29 21:49 pep_predicted_aligned_error_v1.json
+-rw-r--r--@  1 <user>  wheel   2270 Sep 29 21:49 pep_scores_rank_001_alphafold2_ptm_model_1_seed_000.json
+-rw-r--r--@  1 <user>  wheel  12474 Sep 29 21:49 pep_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb
 [exit=0 wall=173s]
 
 ```
@@ -929,7 +929,7 @@ Downloading alphafold2_ptm weights to /private/tmp/claude-501/-Users-anjal-Deskt
 ### log 40_recheck_gromacs
 
 ```text
-$ bash /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_smoke.sh /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_step3
+$ bash /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_smoke.sh /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/gmx_step3
 The Amber99sb-ildn force field and the tip3p water model are used.
 
 		--------- ETON ESAELP ------------
@@ -949,10 +949,10 @@ Maximum force     =  9.5460657e+02 on atom 302
 Using 1 MPI thread
 Using 8 OpenMP threads 
 Performance:       66.348        0.362        2.604            3.203 
--rw-r--r--@ 1 anjal  wheel    3316 Sep 29 22:01 md.edr
--rw-r--r--@ 1 anjal  wheel  575583 Sep 29 22:01 md.gro
--rw-r--r--@ 1 anjal  wheel   32406 Sep 29 22:01 md.log
--rw-r--r--@ 1 anjal  wheel  324480 Sep 29 22:01 md.xtc
+-rw-r--r--@ 1 <user>  wheel    3316 Sep 29 22:01 md.edr
+-rw-r--r--@ 1 <user>  wheel  575583 Sep 29 22:01 md.gro
+-rw-r--r--@ 1 <user>  wheel   32406 Sep 29 22:01 md.log
+-rw-r--r--@ 1 <user>  wheel  324480 Sep 29 22:01 md.xtc
 [exit=0 wall=13s]
 
 ```
@@ -960,7 +960,7 @@ Performance:       66.348        0.362        2.604            3.203
 ### log 41_recheck_openmm
 
 ```text
-$ /Users/anjal/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step3 && /Users/anjal/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step3_cpu CPU
+$ /Users/<user>/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step3 && /Users/<user>/miniforge3/bin/conda run -n ta_openmm python /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_smoke.py /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/work/md/omm_step3_cpu CPU
 OpenMM 8.6.1
 Platforms: ['Reference', 'CPU', 'OpenCL']
 atoms after solvation: 4826
@@ -982,32 +982,32 @@ files: {'log.csv': 470, 'traj.dcd': 580196}
 ### log 42_recheck_envs
 
 ```text
-$ /Users/anjal/miniforge3/bin/conda env list; /Users/anjal/miniforge3/bin/conda run -n ta_openmm python -c 'import openmm; print(openmm.__version__)'; /Users/anjal/miniforge3/bin/conda run -n ta_gromacs gmx --version 2>&1 | grep 'GROMACS version'; python3 -c 'import openmm' 2>&1 | tail -1; which python3 gmx
+$ /Users/<user>/miniforge3/bin/conda env list; /Users/<user>/miniforge3/bin/conda run -n ta_openmm python -c 'import openmm; print(openmm.__version__)'; /Users/<user>/miniforge3/bin/conda run -n ta_gromacs gmx --version 2>&1 | grep 'GROMACS version'; python3 -c 'import openmm' 2>&1 | tail -1; which python3 gmx
 
 # conda environments:
 #
 # * -> active
 # + -> frozen
-base                     /Users/anjal/miniforge3
-audit_boltz              /Users/anjal/miniforge3/envs/audit_boltz
-audit_chai               /Users/anjal/miniforge3/envs/audit_chai
-audit_colabfold          /Users/anjal/miniforge3/envs/audit_colabfold
-audit_esmfold            /Users/anjal/miniforge3/envs/audit_esmfold
-audit_gromacs            /Users/anjal/miniforge3/envs/audit_gromacs
-audit_openmm             /Users/anjal/miniforge3/envs/audit_openmm
-ta_af3                   /Users/anjal/miniforge3/envs/ta_af3
-ta_boltz                 /Users/anjal/miniforge3/envs/ta_boltz
-ta_chai                  /Users/anjal/miniforge3/envs/ta_chai
-ta_colabfold             /Users/anjal/miniforge3/envs/ta_colabfold
-ta_esmfold               /Users/anjal/miniforge3/envs/ta_esmfold
-ta_gromacs               /Users/anjal/miniforge3/envs/ta_gromacs
-ta_openfold              /Users/anjal/miniforge3/envs/ta_openfold
-ta_openmm                /Users/anjal/miniforge3/envs/ta_openmm
+base                     /Users/<user>/miniforge3
+audit_boltz              /Users/<user>/miniforge3/envs/audit_boltz
+audit_chai               /Users/<user>/miniforge3/envs/audit_chai
+audit_colabfold          /Users/<user>/miniforge3/envs/audit_colabfold
+audit_esmfold            /Users/<user>/miniforge3/envs/audit_esmfold
+audit_gromacs            /Users/<user>/miniforge3/envs/audit_gromacs
+audit_openmm             /Users/<user>/miniforge3/envs/audit_openmm
+ta_af3                   /Users/<user>/miniforge3/envs/ta_af3
+ta_boltz                 /Users/<user>/miniforge3/envs/ta_boltz
+ta_chai                  /Users/<user>/miniforge3/envs/ta_chai
+ta_colabfold             /Users/<user>/miniforge3/envs/ta_colabfold
+ta_esmfold               /Users/<user>/miniforge3/envs/ta_esmfold
+ta_gromacs               /Users/<user>/miniforge3/envs/ta_gromacs
+ta_openfold              /Users/<user>/miniforge3/envs/ta_openfold
+ta_openmm                /Users/<user>/miniforge3/envs/ta_openmm
 
 8.6.1
 GROMACS version:     2026.3-conda_forge
 ModuleNotFoundError: No module named 'openmm'
-/Users/anjal/.pyenv/shims/python3
+/Users/<user>/.pyenv/shims/python3
 [exit=1 wall=5s]
 
 ```
@@ -1015,22 +1015,22 @@ ModuleNotFoundError: No module named 'openmm'
 ### log 43_global_side_effects
 
 ```text
-$ for d in ~/.boltz ~/.cache/huggingface ~/.cache/torch ~/.cache/colabfold ~/Library/Caches/pip ~/miniforge3/pkgs ~/.condarc ~/.zshrc ~/.bash_profile; do [ -e $d ] && echo "$d  $(du -sh $d 2>/dev/null | cut -f1)  mtime=$(stat -f %Sm $d)"; done; grep -n conda ~/.zshrc ~/.bash_profile 2>/dev/null | head; find ~/.cache ~/Library/Caches/pip -maxdepth 2 -newer /private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/start_time 2>/dev/null | head -10
-/Users/anjal/.cache/huggingface  418M  mtime=Jun 22 22:24:47 2025
-/Users/anjal/Library/Caches/pip  2.8G  mtime=May  7 21:01:02 2025
-/Users/anjal/miniforge3/pkgs  2.0G  mtime=Sep 29 21:53:22 2026
-/Users/anjal/.zshrc  4.0K  mtime=Sep 18 11:14:14 2025
-/Users/anjal/.bash_profile  4.0K  mtime=May 11 16:17:11 2025
-/Users/anjal/Library/Caches/pip/http-v2/d
-/Users/anjal/Library/Caches/pip/wheels
-/Users/anjal/Library/Caches/pip/wheels/a2
-/Users/anjal/Library/Caches/pip/wheels/37
-/Users/anjal/Library/Caches/pip/selfcheck
-/Users/anjal/Library/Caches/pip/selfcheck/0630efd37fc698480c99978dbdd98801131999ee805bb33fd35ab9bb
-/Users/anjal/Library/Caches/pip/selfcheck/5455c8267f5475d0d9758399e90701c9ac74e21e1ee1da6a40d282e8
-/Users/anjal/Library/Caches/pip/selfcheck/b7705cc7c3215091e0e61981dae0d82200b4beb6172a6c125ea0c2f9
-/Users/anjal/Library/Caches/pip/selfcheck/0fec3dae5cdb760efc639ce3fc847600f54518819d4cdcb5d0992479
-/Users/anjal/Library/Caches/pip/selfcheck/2c6bbe29064e747fff1965c7e295a388e1d21b9244da8575d7c9144e
+$ for d in ~/.boltz ~/.cache/huggingface ~/.cache/torch ~/.cache/colabfold ~/Library/Caches/pip ~/miniforge3/pkgs ~/.condarc ~/.zshrc ~/.bash_profile; do [ -e $d ] && echo "$d  $(du -sh $d 2>/dev/null | cut -f1)  mtime=$(stat -f %Sm $d)"; done; grep -n conda ~/.zshrc ~/.bash_profile 2>/dev/null | head; find ~/.cache ~/Library/Caches/pip -maxdepth 2 -newer /private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/01d614b4-be2a-4b5d-9430-7115fdc8e550/scratchpad/start_time 2>/dev/null | head -10
+/Users/<user>/.cache/huggingface  418M  mtime=Jun 22 22:24:47 2025
+/Users/<user>/Library/Caches/pip  2.8G  mtime=May  7 21:01:02 2025
+/Users/<user>/miniforge3/pkgs  2.0G  mtime=Sep 29 21:53:22 2026
+/Users/<user>/.zshrc  4.0K  mtime=Sep 18 11:14:14 2025
+/Users/<user>/.bash_profile  4.0K  mtime=May 11 16:17:11 2025
+/Users/<user>/Library/Caches/pip/http-v2/d
+/Users/<user>/Library/Caches/pip/wheels
+/Users/<user>/Library/Caches/pip/wheels/a2
+/Users/<user>/Library/Caches/pip/wheels/37
+/Users/<user>/Library/Caches/pip/selfcheck
+/Users/<user>/Library/Caches/pip/selfcheck/0630efd37fc698480c99978dbdd98801131999ee805bb33fd35ab9bb
+/Users/<user>/Library/Caches/pip/selfcheck/5455c8267f5475d0d9758399e90701c9ac74e21e1ee1da6a40d282e8
+/Users/<user>/Library/Caches/pip/selfcheck/b7705cc7c3215091e0e61981dae0d82200b4beb6172a6c125ea0c2f9
+/Users/<user>/Library/Caches/pip/selfcheck/0fec3dae5cdb760efc639ce3fc847600f54518819d4cdcb5d0992479
+/Users/<user>/Library/Caches/pip/selfcheck/2c6bbe29064e747fff1965c7e295a388e1d21b9244da8575d7c9144e
 [exit=0 wall=1s]
 
 ```

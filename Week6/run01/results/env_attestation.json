@@ -15,7 +15,7 @@
   }
  },
  "cluster": {
-  "host": "login.explorer.northeastern.edu (NEU Explorer)",
+  "host": "<hostname> (NEU Explorer)",
   "scheduler": "slurm 23.11.6",
   "os": "Rocky Linux release 9.7 (Blue Onyx)",
   "partitions_used": [

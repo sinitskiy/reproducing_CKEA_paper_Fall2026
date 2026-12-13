@@ -8,7 +8,7 @@ RUN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Jobs below that id on this account belong to earlier runs and are NOT charged here.
 # Listing ids by hand missed the 70+ chained MD jobs, so they are enumerated from sacct.
 FIRST_JOB_ID = 11291536
-HOST = "anjal.m@login.explorer.northeastern.edu"
+HOST = "<user>.m@<hostname>"
 KEY = os.path.expanduser("~/.ssh/id_neu_hpc_explorer")
 fmt = "JobID,JobName%16,Partition,AllocTRES%60,Submit,Start,End,Elapsed,State,ExitCode"
 cmd = ["ssh", "-i", KEY, "-o", "BatchMode=yes", HOST,

@@ -1,6 +1,6 @@
 # Final report — anti-PD-1 candidates by latent-space interpolation
 
-Run directory: `/Users/anjal/Desktop/NEU_CourseWork/Q5/run1`
+Run directory: `/Users/<user>/Desktop/NEU_CourseWork/Q5/run1`
 Cluster: NEU Explorer (Slurm). Dates: 2026-10-21 to 2026-10-23. Single seed: **20261021**.
 Every number below names the file it came from. Values with no file are written
 "not completed: [reason]" (AGENTS.md 6.1).

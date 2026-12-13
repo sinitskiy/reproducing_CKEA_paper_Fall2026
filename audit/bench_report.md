@@ -45,7 +45,7 @@ Performance falls roughly as 1/N with atom count. Across a 277× range in size (
 
 ## Command_Log
 
-All commands were run from the repo root unless noted. `S` = `/private/tmp/claude-501/-Users-anjal-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/79553c4c-eb20-48e4-bed3-7ac5d6f51644/scratchpad`.
+All commands were run from the repo root unless noted. `S` = `/private/tmp/claude-501/-Users-<user>-Desktop-NEU-CourseWork-Q5-reproducing-CKEA-paper-Fall2026/79553c4c-eb20-48e4-bed3-7ac5d6f51644/scratchpad`.
 The benchmark script is `$S/bench_one.py` (the only edit during the task was adding the `MAXITER` env var and an atom-count print line before the 1AON retry).
 
 ### Step 0: environment

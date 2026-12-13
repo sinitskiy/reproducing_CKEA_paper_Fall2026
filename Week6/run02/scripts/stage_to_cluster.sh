@@ -2,8 +2,8 @@
 # AGENTS.md B.2 - connector.py submit pushes only the sbatch file, so code and
 # corpus must be rsynced first. Login-node transfer costs 0 GPU-seconds.
 set -euo pipefail
-HOST=login.explorer.northeastern.edu
-USER_=anjal.m
+HOST=<hostname>
+USER_=<user>.m
 KEY=~/.ssh/id_neu_hpc_explorer
 REMOTE=/home/$USER_/hpcjobs/pd1
 LOCAL="$(cd "$(dirname "$0")/.." && pwd)"
