@@ -21,3 +21,25 @@ Most of the report passes. The statistics, ledger sums, edit counts and loss dec
 6. **D9 uses a 15-system factor for a 17-system scope.** It says "400 ns x 17 systems is ~11x beyond the ceiling". Section 6.3 derives 10-11x from the 15 systems built. For 17 the same arithmetic gives 11.4-12.6x.
 
 Items 1-2 touch a conclusion; 3-6 are reporting. Nothing else in sections 5-8 failed the recomputation.
+
+## AgentDebugX analysis of ref1.5 — Devanshu Chauhan
+
+**Method:** AgentDebugX 0.5.2 was applied offline in heuristic mode to the converted Claude session of the November 24 ref1.5 run. The trajectory contained 348 events. The diagnosis returned 90 findings: 67 format errors, 8 premature-stop signals, 8 tool execution errors and 7 inefficient-planning signals. These were cross-checked against the session's final report excerpts rather than treated as confirmed errors.
+
+### Additional reporting defect
+
+**7. Section 7.5 incorrectly describes the duration of the analysis blocks.** The table explicitly reports four blocks of 2 ns for the 8 ns comparison window, but the paragraph immediately below refers to the lowest 5 ns block. This inconsistency remains in the report excerpt at trajectory step 336, flagged by AgentDebugX. The correct duration in this comparison is 2 ns. This is a reporting defect affecting the interpretation of within-trajectory variability, rather than the calculated sharpness values themselves.
+
+### Overlap with existing findings
+
+**Item 5 — Missing PD-1/PD-L1 reference in the aggregate table.** The flagged aggregation code at step 275 stores the 4ZQK reference separately from the antibody-system rows. Step 282 confirms that the resulting JSON contains a separate `reference_4ZQK` field. This supports the mechanism behind Khushi's fifth finding. It is not counted as an additional error or an independently detected semantic error.
+
+### Excluded findings
+
+- Step 67: JSON parsing failed because three training-log lines contained NUL bytes. The summarisation script was corrected, and the missing records were disclosed.
+- Step 284: Missing analysis files were subsequently retrieved, with the complete antibody-system output printed at step 290.
+- Step 292: A missing NumPy dependency was resolved by rewriting the calculation without NumPy. Results were produced at step 294.
+- Step 306: A missing dictionary key was handled, and the corrected output appeared at step 308.
+- Background execution timeouts and repeated job-status checks did not establish errors in the final answers.
+
+**Conclusion:** Manual examination of AgentDebugX-flagged events identified one additional reporting inconsistency and supporting evidence for one previously reported defect. The heuristic tool did not produce verified incorrect-content quotations. Biological and sequence-related issues were excluded. Verification was limited to the available session transcript and report excerpts, not the complete Explorer run directory.
