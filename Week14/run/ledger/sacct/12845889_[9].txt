@@ -1,1 +1,0 @@
-12845889_[9]|ckea-md|PENDING|0|Unknown|Unknown|gpu|None assigned|billing=108,cpu=8,gres/gpu=1,mem=48G,node=1|

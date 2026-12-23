@@ -1,1 +1,0 @@
-12819319|ckea-gencpu|FAILED|34|2026-12-22T13:47:09|2026-12-22T13:47:43|courses|c0648|billing=8,cpu=8,mem=48G,node=1|billing=8,cpu=8,mem=48G,node=1

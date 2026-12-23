@@ -1,1 +1,0 @@
-12824296|ckea-cplx|COMPLETED|18|2026-12-22T16:05:54|2026-12-22T16:06:12|courses|c3014|billing=8,cpu=8,mem=32G,node=1|billing=8,cpu=8,mem=32G,node=1
