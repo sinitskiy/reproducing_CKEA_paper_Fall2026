@@ -1,0 +1,1 @@
+12822047|ckea-cplx|FAILED|6|2026-12-22T15:01:09|2026-12-22T15:01:15|courses|c0642|billing=8,cpu=8,mem=32G,node=1|billing=8,cpu=8,mem=32G,node=1

@@ -1,0 +1,1 @@
+12819177|ckea-genov|FAILED|13|2026-12-22T13:44:09|2026-12-22T13:44:22|gpu-short|d1007|billing=108,cpu=8,gres/gpu=1,mem=48G,node=1|billing=108,cpu=8,gres/gpu=1,mem=48G,node=1

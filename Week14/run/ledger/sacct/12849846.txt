@@ -1,0 +1,1 @@
+12849846|ckea-ptpr|FAILED|6|2026-12-23T07:50:40|2026-12-23T07:50:46|courses|c[0642,0648]|billing=8,cpu=8,mem=32G,node=2|billing=8,cpu=8,mem=32G,node=2

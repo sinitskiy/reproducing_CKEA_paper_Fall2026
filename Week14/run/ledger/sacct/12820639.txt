@@ -1,0 +1,1 @@
+12820639|ckea-fold|FAILED|262|2026-12-22T14:22:20|2026-12-22T14:26:42|gpu-short|d4054|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1

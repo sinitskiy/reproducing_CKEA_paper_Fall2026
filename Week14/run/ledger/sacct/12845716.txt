@@ -1,0 +1,1 @@
+12845716|ckea-repair|FAILED|139|2026-12-23T02:08:41|2026-12-23T02:11:00|courses|c[0642,0648]|billing=16,cpu=16,mem=64G,node=2|billing=16,cpu=16,mem=64G,node=2

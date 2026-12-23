@@ -1,0 +1,316 @@
+{
+  "templates": {
+    "pembrolizumab_mode": {
+      "pdb": "5GGS",
+      "pd1_chain": "Y",
+      "pd1_len": 114,
+      "antibody_chains": [
+        "C",
+        "D"
+      ],
+      "chain_contacts_with_pd1": {
+        "C": 411,
+        "D": 214,
+        "A": 0,
+        "B": 0,
+        "Z": 0
+      },
+      "all_chains": {
+        "A": 219,
+        "B": 217,
+        "C": 220,
+        "D": 217,
+        "Y": 114,
+        "Z": 113
+      }
+    },
+    "nivolumab_mode": {
+      "pdb": "5WT9",
+      "pd1_chain": "G",
+      "pd1_len": 109,
+      "antibody_chains": [
+        "H",
+        "L"
+      ],
+      "chain_contacts_with_pd1": {
+        "H": 477,
+        "L": 134
+      },
+      "all_chains": {
+        "H": 208,
+        "L": 216,
+        "G": 109
+      }
+    }
+  },
+  "constants": {
+    "CONTACT_CUTOFF_A": 5.0,
+    "CLASH_CUTOFF_A": 2.0,
+    "MIN_INTERFACE_CONTACTS": 20
+  },
+  "4ZQK_chains": {
+    "A": 115,
+    "B": 106
+  },
+  "pd1_reference": {
+    "from": "4ZQK",
+    "chain": "B",
+    "length": 106,
+    "sequence": "NPPTFSPALLVVTEGDNATFTCSFSNTSESFVLNWYRMSPSNQTDKLAAFPESRFRVTQLPNGRDFHMSVVRARRNDSGTYLCGAISLAPKAQIKESLRAELRVTE"
+  },
+  "pd1_superposition_rmsd_A": 1.0925650213905564,
+  "binding_mode_geometry": {
+    "fv_proper_rotation_between_modes_deg": 172.16892380143884,
+    "fv_rotation_fit_rmsd_A": 1.3296721956127422,
+    "fv_rotation_n_ca_pairs": 420,
+    "principal_axis_note": "fv_principal_axis_angle_deg uses abs(dot) and therefore cannot distinguish x from 180-x; fv_proper_rotation_between_modes_deg is the measurement to compare against the brief",
+    "pd1_ca_rmsd_after_superposition_A": 1.0925650213905564,
+    "fv_principal_axis_angle_deg": 10.88687014228579,
+    "fv_approach_vector_angle_deg": 37.84535667711007,
+    "brief_states_deg": 174,
+    "note": "measured from the two crystal templates after superposing their PD-1 chains; the brief's 174 degrees is the inherited value"
+  },
+  "written_file_verification": {
+    "P2N_1__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 122,
+        "L": 109
+      },
+      "residues": 340,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_1__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 122,
+        "L": 109
+      },
+      "residues": 345,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_2__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 123,
+        "L": 108
+      },
+      "residues": 340,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_2__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 123,
+        "L": 108
+      },
+      "residues": 345,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_3__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 115,
+        "L": 108
+      },
+      "residues": 332,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_3__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 115,
+        "L": 108
+      },
+      "residues": 337,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_4__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 329,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_4__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 334,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_5__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 329,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_5__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 334,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_6__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 329,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "P2N_6__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 334,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "nivolumab__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 329,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "nivolumab__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 334,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "pembrolizumab__nivolumab_mode.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 120,
+        "L": 111
+      },
+      "residues": 340,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "pembrolizumab__pembrolizumab_mode.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 120,
+        "L": 111
+      },
+      "residues": 345,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "ref_5GGS_pembrolizumab_Fv.pdb": {
+      "chains": {
+        "P": 114,
+        "H": 120,
+        "L": 111
+      },
+      "residues": 345,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "ref_5WT9_nivolumab_Fv.pdb": {
+      "chains": {
+        "P": 109,
+        "H": 113,
+        "L": 107
+      },
+      "residues": 329,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    },
+    "ref_PD1_PDL1_4ZQK.pdb": {
+      "chains": {
+        "P": 106,
+        "L": 115
+      },
+      "residues": 221,
+      "unknown_residues": 0,
+      "hetatm_lines": 0
+    }
+  },
+  "reference_complexes": [
+    {
+      "name": "ref_PD1_PDL1_4ZQK",
+      "pd1_chain": "B",
+      "partner_chains": [
+        "A"
+      ],
+      "residues": 221,
+      "trimmed": false
+    },
+    {
+      "name": "ref_5GGS_pembrolizumab_Fv",
+      "template_pdb": "5GGS",
+      "antibody": "pembrolizumab",
+      "trim": {
+        "C": {
+          "crystal_residues": 220,
+          "kept_after_trim": 120,
+          "matched_fv_chain": "H"
+        },
+        "D": {
+          "crystal_residues": 217,
+          "kept_after_trim": 111,
+          "matched_fv_chain": "L"
+        }
+      },
+      "trimmed": true,
+      "residues": 345,
+      "interface_contacts_5A": 625
+    },
+    {
+      "name": "ref_5WT9_nivolumab_Fv",
+      "template_pdb": "5WT9",
+      "antibody": "nivolumab",
+      "trim": {
+        "H": {
+          "crystal_residues": 208,
+          "kept_after_trim": 113,
+          "matched_fv_chain": "H"
+        },
+        "L": {
+          "crystal_residues": 216,
+          "kept_after_trim": 107,
+          "matched_fv_chain": "L"
+        }
+      },
+      "trimmed": true,
+      "residues": 329,
+      "interface_contacts_5A": 611
+    }
+  ],
+  "complexes_without_interface": []
+}

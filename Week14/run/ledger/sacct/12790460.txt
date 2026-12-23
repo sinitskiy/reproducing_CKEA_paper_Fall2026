@@ -1,0 +1,1 @@
+12790460|ckea-trsc|CANCELLED by 104759|0|None|2026-12-22T03:05:35|gpu|None assigned|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1|

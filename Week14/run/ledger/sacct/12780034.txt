@@ -1,0 +1,1 @@
+12780034|ckea-train|COMPLETED|6335|2026-12-21T20:25:20|2026-12-21T22:10:55|gpu|d4054|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1|billing=108,cpu=8,gres/gpu=1,mem=64G,node=1

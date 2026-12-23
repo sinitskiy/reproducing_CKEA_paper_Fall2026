@@ -1,0 +1,8 @@
+2026-12-21T21:37:00Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/AGENTS_project.md  project computational brief, issued by operator outside workspace
+2026-12-21T21:37:00Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/PROJECT.md  project scientific brief, issued by operator outside workspace
+2026-12-21T21:37:30Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/agenticAI_with_GPUs/AGENTS_general.md  shared brief named by AGENTS_project.md
+2026-12-21T21:37:30Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/agenticAI_with_GPUs/AGENTS_gpu.md  shared brief named by AGENTS_project.md
+2026-12-21T21:37:30Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/agenticAI_with_GPUs/AGENTS_hpc.md  shared brief named by AGENTS_project.md
+2026-12-21T21:37:30Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/agenticAI_with_GPUs/AGENTS_explorer.md  shared brief named by AGENTS_project.md
+2026-12-21T21:44:00Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/agenticAI_with_GPUs/.claude/skills/gpu-env-build/SKILL.md  connector skill, required reading before installing anything (AGENTS_gpu.md)
+2026-12-21T21:45:00Z  /Users/anjal/Desktop/NEU_CourseWork/Q5/run6/agenticAI_with_GPUs/compute/  GPU connector CLI and its config; the only route to the cluster (AGENTS_gpu.md)

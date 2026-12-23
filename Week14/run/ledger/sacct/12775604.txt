@@ -1,0 +1,1 @@
+12775604|ckea-data|COMPLETED|496|2026-12-21T17:37:05|2026-12-21T17:45:21|short|d0113|billing=8,cpu=8,mem=48G,node=1|billing=8,cpu=8,mem=48G,node=1

@@ -1,0 +1,1 @@
+12846754_17|ckea-md|COMPLETED|7269|2026-12-23T05:09:50|2026-12-23T07:10:59|gpu|d4053|billing=108,cpu=8,gres/gpu=1,mem=48G,node=1|billing=108,cpu=8,gres/gpu=1,mem=48G,node=1

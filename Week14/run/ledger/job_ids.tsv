@@ -1,0 +1,73 @@
+# job_id	utc_submitted	script	partition	gres	label
+12774851	2026-12-21T22:05Z	01_stage_data.sbatch	short	none	stage-oas-download-cpu (CPU-only, 0 GPU-h)
+12774919	2026-12-21T22:12Z	01_stage_data.sbatch	short	none	stage-oas-download-cpu-v2 (CPU-only, 0 GPU-h)
+12775031	2026-12-21T22:35Z	01_stage_data.sbatch	short	none	stage-refs-cpu-v3 (CPU-only, 0 GPU-h)
+12775037	2026-12-21T22:35Z	02_build_env.sbatch	short	none	build-conda-env-cpu (CPU-only, 0 GPU-h)
+12775278	2026-12-21T17:10Z	02_build_env.sbatch	courses	none	CANCELLED-superseded (conda ToS) CPU-only 0 GPU-h
+12775307	2026-12-21T17:17Z	02_build_env.sbatch	courses	none	build-conda-env-cpu-forge STAGE_OK (CPU-only, 0 GPU-h)
+12775394	2026-12-21T17:40Z	02_build_env.sbatch	courses	none	env-add-pyarrow-cpu STAGE_OK (CPU-only, 0 GPU-h)
+12775604	2026-12-21T18:15Z	03_build_dataset.sbatch	short	none	build-dataset-cpu-v4-short STAGE_OK 130000 seqs (CPU-only, 0 GPU-h)
+12775553	2026-12-21T18:05Z	05a_fold_env.sbatch	courses	none	fold-env-and-weights-cpu (CPU-only, 0 GPU-h)
+12775737	2026-12-21T17:50Z	04_gpu_probe.sbatch	gpu-short	gpu:h200:1	CANCELLED while PENDING (never allocated), 0 GPU-h
+12775775	2026-12-21T18:00Z	04_gpu_probe.sbatch	gpu	gpu:h200:1	gpu-attest-vram-throughput-v2 STAGE_OK
+12775429	2026-12-21T17:29Z	03_build_dataset.sbatch	courses	none	build-dataset-cpu FAILED hmmscan PATH (CPU-only, 0 GPU-h)
+12775514	2026-12-21T17:30Z	03_build_dataset.sbatch	courses	none	build-dataset-cpu-v2 FAILED approved-status column (CPU-only, 0 GPU-h)
+12775533	2026-12-21T17:32Z	03_build_dataset.sbatch	courses	none	build-dataset-cpu-v3 CANCELLED while PENDING, moved to short (0 GPU-h)
+12775987	2026-12-21T18:20Z	04b_train.sbatch	gpu	gpu:h200:1	ckea-training-segment-1
+12779565	2026-12-21T20:35Z	04c_interpolate.sbatch	gpu-short	gpu:h200:1	gate-check-on-epoch77-baseline FAILED GATE (by design)
+12780028	2026-12-21T20:50Z	04b_train_scaled.sbatch	gpu	gpu:h200:1	ckea-training-latent-rms-1.0-seg1
+12780034	2026-12-21T20:50Z	04b_train_2h.sbatch	gpu	gpu:h200:1	ckea-training-baseline-seg2-resume
+12776062	2026-12-21T18:26Z	04b_train_2h.sbatch	gpu	gpu:h200:1	ckea-training-seg1-2h (baseline, 77 epochs, STAGE_OK)
+12774850	2026-12-21T16:50Z	01_stage_data.sbatch	short	gpu:h200:1 (connector default)	FAILED instantly, no node assigned, 0 GPU-h. Found only by sacct reconciliation, not by the submit output.
+12782088	2026-12-21T22:35Z	04b_train_scaled.sbatch	gpu	gpu:h200:1	ckea-training-latent-rms-1.0-seg2
+12782093	2026-12-21T22:35Z	04b_train_2h.sbatch	gpu	gpu:h200:1	ckea-training-baseline-seg3-final
+12784208	2026-12-22T00:05Z	04c_interpolate.sbatch	gpu-short	gpu:h200:1	gate-as-specified-final-200ep FAILED GATE (by design)
+12788237	2026-12-22T00:25Z	04b_train_scaled.sbatch	gpu	gpu:h200:1	ckea-training-latent-rms-1.0-seg3-final
+12790460	2026-12-22T01:10Z	04b_train_scaled.sbatch	gpu	gpu:a100:1	ckea-training-latent-rms-1.0-seg3-final-A100 (device change: h200 nodes unavailable)
+12792431	2026-12-22T01:45Z	04b_train_scaled.sbatch	gpu	gpu:h200:1	ckea-training-latent-rms-1.0-seg3-final-h200-retry
+12795876	2026-12-22T03:15Z	04c_interpolate_scaled.sbatch	gpu	gpu:h200:1	gate-and-interpolate-scaled-final-200ep
+12818698	2026-12-22T18:26Z	04c_interpolate_override.sbatch	gpu-short	gpu:h200:1	gate-override-operator-approved-generate-P2N
+12819177	2026-12-22T18:42Z	04c_interpolate_override.sbatch	gpu-short	gpu:v100-sxm2:1	gate-override-generate-P2N-v100 (12818698 cancelled while PENDING: all h200 allocated, 0 GPU-h)
+12819177	2026-12-22T18:43Z	04c_interpolate_override.sbatch	gpu-short	gpu:v100-sxm2:1	FAILED 00:01:17 - torch 2.11.0+cu128 has no CC 7.0 kernels; V100 unusable for this env
+12819319	2026-12-22T18:47Z	04c_interpolate_override_cpu.sbatch	courses	none	gate-override-generate-P2N on CPU, 0 GPU-hours
+12819411	2026-12-22T18:50Z	04c_interpolate_override_cpu.sbatch	courses	none	gate-override-generate-P2N cpu retry after names-shadowing bugfix, 0 GPU-hours
+12819725	2026-12-22T18:59Z	05b_fold.sbatch	gpu-short	gpu:a100:1	boltz2-fold-8-Fv (first end-to-end Boltz run; v100 excluded, no CC7.0 kernels)
+12820639	2026-12-22T19:22Z	05b_fold.sbatch	gpu-short	gpu:1 (v100/t4 nodes excluded)	boltz2-fold-8-Fv; replaces 12819725 cancelled while PENDING (0 GPU-h)
+12820916	2026-12-22T19:29Z	05a2_fold_torch_fix.sbatch	courses	none	replace cu132 torch with cu128 in fold env, 0 GPU-hours
+12821263	2026-12-22T19:40Z	05b_fold.sbatch	gpu-short	gpu:1 (v100/t4 excluded)	boltz2-fold-8-Fv retry after cu128 torch swap
+12821772	2026-12-22T19:52Z	05b_fold.sbatch	gpu-short	gpu:1 (v100/t4 excluded)	boltz2-fold-8-Fv with --no_kernels
+12822047	2026-12-22T20:01Z	05c_build_complexes.sbatch	courses	none	build 17 complexes both binding modes, 0 GPU-hours
+12822171	2026-12-22T20:05Z	05c_build_complexes.sbatch	courses	none	build 19 complexes (16 modelled + 3 crystal refs), 0 GPU-hours
+12822360	2026-12-22T20:11Z	05c_build_complexes.sbatch	courses	none	build 19 complexes after chain-selection+frame fixes, 0 GPU-hours
+12822497	2026-12-22T20:14Z	05c_build_complexes.sbatch	courses	none	rebuild complexes + proper rotation angle, 0 GPU-hours
+12822586	2026-12-22T20:17Z	06_prep_systems.sbatch	courses	none	Maestro prep + GROMACS build for 19 systems, 0 GPU-hours
+12822764	2026-12-22T20:22Z	06_prep_systems.sbatch	courses	none	Maestro prep + GROMACS build 19 systems (retry after gromacs module rc fix)
+12823041	2026-12-22T20:30Z	06_prep_systems.sbatch	courses	none	prep 19 systems, gromacs build probe + prepwizard -norefine
+12824296	2026-12-22T21:06Z	05c_build_complexes.sbatch	courses	none	rebuild 19 complexes, corrected PDB columns + readback check
+12824388	2026-12-22T21:07Z	06_prep_systems.sbatch	courses	none	prep 19 systems from corrected PDBs
+12824929	2026-12-22T21:20Z	06_prep_systems.sbatch	courses	none	prep 19 systems, cap atom renaming + prepwizard cache
+12825345	2026-12-22T21:31Z	06b_md_benchmark.sbatch	gpu-short	gpu:1 (v100/t4 excluded)	measure GROMACS ns/day to set production length
+12825663	2026-12-22T21:38Z	gpu-short	gpu:1	MD throughput benchmark retry
+12825588	2026-12-22T21:36Z	06_prep_systems.sbatch	courses	none	rewrite mdp with refcoord-scaling (systems cached), 0 GPU-hours
+12826053	2026-12-22T21:49Z	07_md_array.sbatch	gpu	gpu:1 (h200 only)	MD pilot array task 0, 25 ns
+12827330	2026-12-22T22:04Z	07_md_array.sbatch	gpu	gpu:1 (h200 only)	MD chunk 1, array 1-7, 25 ns each
+12844562	2026-12-23T06:05Z	07_md_array.sbatch	gpu	gpu:1 (h200 only)	MD chunk 2, array 8-15, 25 ns each
+12845441	2026-12-23T06:50Z	06d_repair_clashed.sbatch	courses	none	re-prepare clashed poses with Maestro refinement ON, 0 GPU-hours
+12845565	2026-12-23T06:59Z	06d_repair_clashed.sbatch	courses	none	repair clashed poses pinned to c0642/c0648, 0 GPU-hours
+12845716	2026-12-23T07:08Z	06d_repair_clashed.sbatch	courses	none	repair clashed poses, fixed detector, 0 GPU-hours
+12845889	2026-12-23T07:19Z	07_md_array.sbatch	gpu	gpu:1 (h200 only)	MD retry index 9 after clash repair
+12846566	2026-12-23T08:09Z	07_md_array.sbatch	gpu	gpu:1 (h200 only)	MD index 18 ref_PD1_PDL1_4ZQK
+12846754	2026-12-23T08:30Z	07_md_array.sbatch	gpu	gpu:1 (h200 only)	MD indices 16-17 crystal references
+12849395	2026-12-23T12:20Z	08_ed_analysis.sbatch	short	none	ED maps + final analysis, 0 GPU-hours
+12849674	2026-12-23T12:40Z	08a_analysis_env.sbatch	courses	none	build analysis env with MDAnalysis, 0 GPU-hours
+12849846	2026-12-23T12:51Z	08b_protein_tpr.sbatch	courses	none	protein-only tpr for every system, 0 GPU-hours
+12849951	2026-12-23T12:58Z	08b_protein_tpr.sbatch	gpu-short	none (CPU on an H200 node)	protein-only tpr, 0 GPU-hours
+12850021	2026-12-23T13:07Z	08_ed_analysis.sbatch	short	none	ED maps + final analysis, 0 GPU-hours
+12850180	2026-12-23T13:20Z	08_ed_analysis.sbatch	short	none	ED maps + analysis, fragment chain detection, 0 GPU-hours
+12850673	2026-12-23T13:41Z	08c_ed_smoke.sbatch	short	none	ed_maps smoke test, 0 GPU-hours
+12851528	2026-12-23T14:29Z	08d_ed_array.sbatch	short	none	ED maps 19 systems in parallel stride 1, 0 GPU-hours
+12852033	2026-12-23T14:55Z	09_analyse.sbatch	short	none	final analysis, 0 GPU-hours
+12850762	2026-12-23T13:50Z	08c_ed_smoke.sbatch	short	none	ed_maps smoke (selection-string fix), 0 GPU-hours
+12851173	2026-12-23T14:00Z	08c_ed_smoke.sbatch	short	none	ed_maps smoke on a 3-chain complex, 0 GPU-hours
+12851268	2026-12-23T14:10Z	08c_ed_smoke.sbatch	short	none	ed_maps timing at stride 50, 0 GPU-hours
+12851417	2026-12-23T14:25Z	08c_ed_smoke.sbatch	short	none	ed_maps smoke with nearest-image PBC fix, 0 GPU-hours
