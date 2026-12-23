@@ -1,0 +1,16 @@
+{
+  "dim": 2560,
+  "n_samples": 1000,
+  "seed": 20261221,
+  "mean_normalised_sq_dist_prior_vs_prior": 1.9981441497802734,
+  "target_kernel_value_at_match": 0.5,
+  "two_sigma_sq": 2.8827126558692946,
+  "sigma": 1.2005650036273119,
+  "paper_two_sigma_sq": 0.64,
+  "m_mmd_prior_vs_prior": 0.4999035596847534,
+  "m_mmd_scale_1.5_vs_prior": 0.6755508184432983,
+  "m_mmd_scale_0.5_vs_prior": 0.3516218066215515,
+  "m_mmd_shift_1.0_vs_prior": 0.6462992429733276,
+  "m_mmd_at_paper_width_prior_vs_prior": 0.9557629823684692,
+  "m_mmd_at_paper_width_scale_1.5": 0.9936686158180237
+}

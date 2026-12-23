@@ -1,0 +1,16 @@
+{
+  "nivolumab_mode": {
+    "n": 8,
+    "pearson": 0.6741,
+    "p_pearson": 0.0667,
+    "spearman": 0.7619,
+    "p_spearman": 0.028
+  },
+  "pembrolizumab_mode": {
+    "n": 8,
+    "pearson": -0.7285,
+    "p_pearson": 0.0404,
+    "spearman": -0.8095,
+    "p_spearman": 0.0149
+  }
+}
