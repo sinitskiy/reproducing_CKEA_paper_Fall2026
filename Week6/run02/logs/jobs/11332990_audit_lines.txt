@@ -1,3 +1,0 @@
-265:2026-10-24T06:06:56Z  hpc     fetch     rc=2    ls $HOME/hpcjobs/logs/heartbeat_11332990.log 2>/dev/null
-266:2026-10-24T06:06:56Z  hpc     fetch     rc=0    11332990 -> 2 file(s)
-269:2026-10-24T06:07:04Z  hpc     cost      rc=0    sacct -j 10881034,10881084,10882809,10882855,10906603,11291551,11291569,11332990 --format=JobID,State,Start,End,Elapsed,ReqTRES%60 -P
