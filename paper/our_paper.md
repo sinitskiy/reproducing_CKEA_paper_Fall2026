@@ -2,62 +2,51 @@
 
 # Abstract
 
-In this second case study of the series we ask whether agentic AI can execute real-life scientific work, and whether the delivered results can be trusted, by attempting to reproduce the generation of humanized anti-PD-1 antibodies through interpolation in the latent space of a conditional kernel-elastic autoencoder, recently reported by Shi et al. Three independent reproductions were carried out by three operators with the same AI agent (Claude Opus 5 at maximum effort), each given a one-page task specification in natural language, as well as the previously reported project-independent instructions and a connector that submits jobs to a Slurm cluster. With no human performing any computational step, each AI agent built the software environment, trained the generative model, decoded six designs between nivolumab and pembrolizumab, predicted their structures, built both crystal binding modes for every complex, and ran molecular dynamics of the complexes. The one stage that did not yield usable designs is the generative model, which the reference paper imports by citation from a separate publication without published code. Six successive versions of the task specification each corrected the defect that prompted them without reaching the quality required. The original dataset for training could not be retrieved, and the published medicine-likeness score could not be recomputed. The three runs of the final specification disagree on the molecules obtained, on the ranking of those molecules and on the candidate put forward, and each delivered errors in the final results that only human review identified.
+In this second case study of the series we continue investigating whether agentic AI can execute real-life scientific work, 
+and whether the delivered results can be trusted, this time by attempting to reproduce
+the generation of humanized anti-PD-1 antibodies through interpolation between two known antibodies (nivolumab and pembrolizumab) in the latent space defined by a conditional
+kernel-elastic autoencoder, as recently reported by Shi et al.
+In the final version, three independent reproductions were carried out by three human operators with the same AI agent (Claude Opus 5, Extra high effort level), each starting with a brief
+task specification in natural language, as well as project-independent instructions and a connector running GPU jobs on a Slurm cluster, both previously reported 
+in the first paper in this series. Each AI agent found and downloaded a relevant dataset, built a software environment, trained a machine learning (ML) model providing the latent space,
+decoded six protein designs between nivolumab and pembrolizumab, predicted their 3D structures, built both docking poses for every complex, and ran molecular dynamics simulations of the 
+complexes. The bottleneck limiting the quality of the final result turned out to be the ML model, which the reference paper inherits from a separate earlier publication without 
+a published code and the original dataset. Prior to these final versions, we wrote several successive versions of the project-specific instructions, each addressing the defect observed in
+the preceding run, but could not reach the quality required. Even with the final version of the instructions, the three runs disagree on the key results. This case study illustrates limitations that even advanced AI frameworks may encounter on real-life scientific problems.
 
 # Results
 
 ## Agentic AI ran every computational stage of the reproduced study without human intervention.
 
-The input supplied to the AI agent consisted of a single science file of approximately eight hundred words (`PROJECT_ref4.md`),
-together with the shared instruction files and the GPU connector described in Methods.
-That file named the generative architecture and the two publications in which it is defined, identified the training corpus,
-fixed the two approved anti-PD-1 antibodies at the ends of the interpolation and the six design points between them,
-specified the two crystal binding modes with the angle separating them and the three crystal references,
-described the analysis to be performed on the resulting trajectories, and set a ceiling on allocated GPU time.
-It was silent on how the software environment was to be built, how the work was to be divided into scheduler jobs,
-and how long the trajectories should be below the stated upper bound, all of which were left to the agent to decide.
-
-Three runs of this file are reported here, launched by three different operators with Claude Opus 5 at maximum effort on 19,
-22 and 24 December 2026 and referred to by the identifiers under which they are archived (`ref4_run_1219`, `ref4_run_1222` and `ref4_run_1224`).
+The input supplied to the AI agent consisted of a single project-specific file with scientific instructions,
+together with the instruction files and the GPU connector shared with another project previously reported in Paper I.
+Three runs for the final version ("ref4") of this project-specific file are reported here, launched by three different operators with Claude Opus 5 at Extra high effort level in 
+December 2026 and referred to by the date-based identifiers under which they are archived (`ref4_run_1219`, `ref4_run_1222`, and `ref4_run_1224`).
 Each of the three completed the entire pipeline without a human performing any computational step.
-Running on an operator laptop and reaching the shared cluster only through the connector,
+Running on an operator laptop and reaching the university's HPC cluster only through the connector,
 each agent surveyed the available partitions and hardware before building a software environment,
-assembled a paired antibody corpus of approximately 130,000 sequences and computed a medicine-likeness score for every sequence in it,
-trained the conditional autoencoder, encoded both approved antibodies and decoded the six interpolated points, predicted three-dimensional structures for all of them,
-constructed both docking poses for every antibody against PD-1 together with the crystal references, prepared and solvated the resulting systems,
-ran molecular dynamics of equal length for all of them, converted every frame to an electron density map and summed the maps over each trajectory,
+assembled a paired antibody corpus of approximately 130,000 sequences and computed a medicine-likeness score for every sequence in it, trained the conditional autoencoder, encoded both 
+known antibodies (nivolumab and pembrolizumab) and decoded the six interpolated points (that we denote P2N_1 to P2N_6 as in the original paper), predicted three-dimensional (3D) structures for all of them, constructed both docking poses for every antibody against PD-1, prepared the resulting systems,
+ran MD simulations of equal length for all of them, converted every frame to an electron density map and summed the maps over each trajectory,
 ranked the complexes within each orientation, and tested whether proximity in latent space predicts which orientation is preferred.
-The three runs charged 47.9, 40.9 and 55.6 GPU-hours and simulated 17, 19 and 17 systems for 60, 25 and 20 ns respectively.
+The three runs charged 48, 41 and 56 GPU-hours (all were instructed to spend up to 64 GPU-hours) and simulated 17, 19 and 17 systems for 60, 25, and 20 ns respectively.
+The duration of MD simulations was chosen by the AI agent, based on the GPU-hour budget left after training the ML model.
 
-The complexes on which the reported rankings rest are genuine simulated assemblies rather than numbers assembled from nothing (Fig. 1).
-Direct inspection of the trajectories is the strongest check available in a task of this kind, because the quantities to be reproduced are rankings of interface order,
-and such a ranking may be internally consistent even where no structure was ever built.
-In all three runs every system was found to contain PD-1 in contact with a complete antibody variable domain, and the designed domains adopt the canonical fold.
-The two approved antibodies, predicted by the same procedure as the designs, reproduce the cores of their own crystal structures to 0.41 and 0.50 Å,
-and the designed domains superpose onto the framework of the crystal antibodies within 0.40 to 1.64 Å, with a single outlier near 5 Å in `ref4_run_1222`.
-
-Two properties of these simulations constrain the interpretation of every ranking reported below.
-The first concerns what the trajectories are able to distinguish.
-Complexes in which an approved antibody has been placed on the binding mode of the other antibody, 174 degrees away,
-do not dissociate on the timescales reached here but instead slide and reorient,
-one of them retaining 93 percent of the interface contacts present at the start while rotating by 50 degrees,
-so that contact persistence considered alone would have scored it as a bound complex.
-Orientation drift and the sharpness of the summed density, rather than contact persistence, therefore carry the weight in the rankings.
-The second concerns what agreement with a crystal structure can establish.
-Since each pose was constructed by superposing a predicted variable domain onto a crystal template rather than predicted by the agent,
-correspondence between a built complex and the template from which it was built follows by construction and establishes nothing about the binding mode.
-What a trajectory can establish is whether the interface a complex was built with survives,
-a considerably weaker proposition than affinity and the only one advanced here.
-The length of the trajectories was in every case set by the compute ceiling rather than by any choice of the agent,
-falling between one twentieth and one seventh of the 400 ns upper bound the science file names, and two of the three runs provide a single trajectory per system.
-
-**Fig. 1. Agentic AI reproduced an antibody design study in which new antibodies are generated by interpolating between two approved ones,
-and the complexes behind the reported stability rankings are real.** (a) What the task description asks for:
-two approved antibodies joined by a straight line in a 2560-dimensional latent space, with six equidistant points on that line,
-the four interior ones to be new antibodies, each built into two docking poses against PD-1.
-(b to e) Designed antibodies bound to PD-1 in both binding modes, re-rendered from the trajectories of the three `ref4` runs.
+The complexes on which the reported rankings rest are genuine simulated molecular structures at all-atom resolution (Fig. 1).
+Direct inspection of the MD trajectories is the strongest check available in a task of this kind, because the final quantities we asked AI to reproduce (rankings of interface order)
+could be hallucinated by AI, while all-atom MD simulations for the corresponding structures are definitely much beyond what AI could hallucinate.
+In all three runs every system was found to contain PD-1 in contact with a complete antibody variable domain, and the designed domains adopt a reasonable fold.
+The two endpoints, P2N_1 and P2N_6, obtained by encoding and decoding the two known antibodies, have the predicted 3D structures that reproduce the cores of the experimental 
+3D structures of these antibodies corresponding known antibodies to 0.41 and 0.50 Å, and the designed domains superpose onto the framework of the crystal antibodies within 0.40 to 1.64 Å (with a single outlier near 5 Å in `ref4_run_1222`). The MD trajectories of the complexes of the interpolated antibodies were analized by the AI agent, and events when the antibodies
+slide and reorient were detected (for example, in one case a binder rotated by 50 degrees, still retaining 93\% of the interface contacts present at the start, and the AI agent noticed 
+that contact persistence considered alone would have scored it as a bound complex).
 
 <img src="figures/fig1_scheme_and_md_complexes.png" width="100%">
+
+**Fig. 1. Agentic AI reproduced an antibody design study in which new antibodies are generated by interpolating between two approved ones,
+and the complexes behind the reported stability rankings are real.** (a) The task description asks to encode two known antibodies in an ML-learned 2560-dimensional latent space,
+join the corresponding points by a straight line, find six equidistant points on that line (the four interior ones to be new antibodies), decode each point and built into two docking poses against PD-1.
+(b) Representative 3D structures of the designed antibodies bound to PD-1.
 
 ## Repeated revisions of the instructions for AI did not bring the generative stage to the desired quality.
 
