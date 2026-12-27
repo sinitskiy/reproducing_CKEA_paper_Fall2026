@@ -7,7 +7,7 @@ Mohammed Al Shibar, George Huang, Anton V. Sinitskiy
 
 # Abstract
 
-In this second case study of the series we continue investigating whether agentic AI can execute real-life scientific work, 
+In this second case study of the series, we continue investigating whether agentic AI can execute real-life scientific work, 
 and whether the delivered results can be trusted, this time by attempting to reproduce
 the generation of humanized anti-PD-1 antibodies through interpolation between two known antibodies (nivolumab and pembrolizumab) in the latent space defined by a conditional
 kernel-elastic autoencoder, as recently reported by Shi et al.
@@ -16,7 +16,7 @@ task specification in natural language, as well as project-independent instructi
 in the first paper in this series. Each AI agent found and downloaded a relevant dataset, built a software environment, trained a machine learning (ML) model providing the latent space,
 decoded six protein designs between nivolumab and pembrolizumab, predicted their 3D structures, built both docking poses for every complex, and ran molecular dynamics simulations of the 
 complexes. The bottleneck limiting the quality of the final result turned out to be the ML model, which the reference paper inherits from a separate earlier publication without 
-a published code and the original dataset. Prior to this final version, we wrote several successive versions of the project-specific instructions, each addressing defects observed in
+published code or the original dataset. Prior to this final version, we wrote several successive versions of the project-specific instructions, each addressing defects observed in
 the preceding run, but could not get an ML model of the required quality. Even with the final version of the instructions, the three runs disagree on the key results. This case study illustrates limitations that advanced AI frameworks may encounter on real-life scientific problems.
 
 # Introduction
@@ -37,14 +37,14 @@ as well as by comparable pipelines in materials science \cite{Mohanty2026,Vriza2
 However, none of these works reported an independent reproduction,
 which is the question this series and our previous work address \cite{PaperI,Ahmed2026,Bhutada2026,Gulluoglu2026}.
 
-In antibody design, several AI generators report experimental hit rates from fewer than a hundred designs per target.
-\cite{MilleFragoso2026,Levine2026,Abanades2026,Aglietti2026,Furui2026,Zhu2026Ophiuchus} 
+In antibody design, several AI generators report experimental hit rates from fewer than a hundred designs per target
+\cite{MilleFragoso2026,Levine2026,Abanades2026,Aglietti2026,Furui2026,Zhu2026Ophiuchus}.
 In the AIntibody challenge, which experimentally evaluated 511 computationally designed antibodies from 29 organizations,
 all but one model ranked affinity worse than random selection within clustered HCDR3 \cite{Erasmus2026}.
-Latent generative modeling of antibodies faced an issue that
+Latent generative modeling of antibodies faced the issue that
 a global noise schedule weights all sequence positions equally, so the conserved frameworks are learned well while the hypervariable loops are not \cite{Shevtsov2026}.
 Adding backbone geometry to the representation improves both retrieval of similar loops and heavy-chain affinity prediction \cite{Fang2026},
-which indicates that building a purely primary-sequence latent space is a challenge.\cite{Ramon2026} 
+which indicates that building a purely primary-sequence latent space is a challenge\cite{Ramon2026}.
 Latent spaces of protein sequences do preserve function when built well \cite{Kohout2026,Guo2026,Ueda2026,Kong2026,Didi2026,Shukla2026,Zhu2026Survey},
 and sequence-based scoring can prioritize better candidates \cite{Altieri2026,Li2026}.
 
@@ -54,20 +54,20 @@ However, a benchmark of 30 AI and biophysical models against developability data
 and that none performs well across all properties, and attributed about 37\% of the apparent predictive power of ML models to germline distance alone \cite{Chungyoun2026}.
 Evaluation against assay measurements from 33 historical therapeutic programs likewise finds developability prediction to be assay-dependent \cite{Amini2026,Giancardo2026},
 and property-specific oracle work finds the best architecture to invert the biological expectation \cite{Crouzet2026}.
-Open, retrainable developability software is scarce\cite{Nguyen2026},
+Open, retrainable developability software is scarce \cite{Nguyen2026},
 and reviews describe dataset, validation and multi-objective difficulties \cite{Zhao2026Evidence,Szataniak2026,Jiang2026,Kuo2026,Niazi2026,Ocana2026}.
 
 The study we set out to reproduce \cite{Shi2026} generated humanized anti-PD-1 antibodies by interpolating between two known antibodies, nivolumab and pembrolizumab. These two antibodies bind the FG-loop hotspot of PD-1, but in orientations differing by 174 degrees.
 The interpolation is performed in the latent space of a conditional kernel-elastic autoencoder (CKEA).
-In the original paper, six points on the straight line joining the two are decoded, 
+In the original paper, six points on the straight line joining the two were decoded, 
 and their complexes with PD-1 were simulated by MD to identify stable binding conformations. (The original work also included some experimental
 results that we do not attempt to reproduce because of our limited resources.)
 The generative model used in this paper was taken from another paper \cite{Li2024KEA},
-and the training dataset (the Feldhaus antibody library) together with the medicine-likeness score used 
-to bias the generation towards medically reasonable candidates, were taken from a third work\cite{Ahmed2021}.
+and the training dataset (the Feldhaus antibody library) and the medicine-likeness score used 
+to bias the generation towards medically reasonable candidates were taken from a third work \cite{Ahmed2021}.
 Besides the interpolated antibodies, their 3D structures and MD simulations, we asked agentic AI to answer the same 
 high-level scientific questions as in the original paper: 
-In each of the two docking orientations, what is the relative order of stability of the complexes of PD-1 with the interpolated binders, nivolumab and pembrolizumab? Does proximity in the chemical latent space to nivolumab or to pembrolizumab correlate with a more stable binding orientation angle?
+In each of the two docking orientations, what is the relative order of stability of the complexes of PD-1 with the interpolated binders, nivolumab, and pembrolizumab? Does proximity in the chemical latent space to nivolumab or to pembrolizumab correlate with a more stable binding orientation angle?
 
 Below we report how far several independent agentic AI runs got with this pipeline under a fixed compute budget, which of their answers 
 survived checking against the intermediate files they saved, and how those answers compare with the ones in the original study.
@@ -79,25 +79,25 @@ As in Paper I, we publish raw files for input to AI and subsequent analysis on G
 
 The input supplied to the AI agent consisted of a single project-specific file with scientific instructions,
 together with the instruction files and the GPU connector shared with another project previously reported in Paper I.
-Three runs for the final version ("ref4") of this project-specific file are reported here, ran by three different human operators (co-authors of this paper) 
-with Claude Opus 5 at Extra high effort level in 
+Three runs of the final version ("ref4") of this project-specific file are reported here, run by three different human operators (co-authors of this paper) 
+with Claude Opus 5 at the Extra high effort level in 
 December 2026 and referred to by the date-based identifiers under which they are archived (`ref4_run_1219`, `ref4_run_1222`, and `ref4_run_1224`).
 Each of the three completed the entire pipeline without a human performing any computational step.
 Running on an operator's laptop and reaching the university's HPC cluster only through the connector,
 each agent surveyed the available partitions and hardware before building a software environment,
 assembled a paired antibody dataset of approximately 130,000 sequences and computed a medicine-likeness score for every sequence in it, trained the conditional autoencoder, encoded both 
-known antibodies (nivolumab and pembrolizumab) and decoded the six interpolated points (that we denote P2N_1 to P2N_6 as in the original paper), predicted three-dimensional (3D) structures for all of them, constructed two docking poses for every antibody against PD-1, prepared the resulting systems,
+known antibodies (nivolumab and pembrolizumab) and decoded the six interpolated points (which we denote P2N_1 to P2N_6, as in the original paper), predicted three-dimensional (3D) structures for all of them, constructed two docking poses for every antibody against PD-1, prepared the resulting systems,
 ran MD simulations of equal length for all of them, converted every frame to an electron density map and summed the maps over each trajectory,
 ranked the complexes within each orientation, and tested whether proximity in latent space predicts which orientation is preferred.
-The three runs charged 48, 41 and 56 GPU-hours (each had been instructed to spend up to 64 GPU-hours) and simulated 17, 19 and 17 systems for 60, 25, and 20 ns respectively.
+The three runs used 48, 41 and 56 GPU-hours (each had been instructed to spend up to 64 GPU-hours) and simulated 17, 19 and 17 systems for 60, 25, and 20 ns, respectively.
 The duration of MD simulations was chosen by the AI agent, based on the GPU-hour budget left after training the ML model.
 
 The structures of the complexes on which the reported rankings rest are genuine simulated molecular structures at all-atom resolution (Fig. 1).
 Direct inspection of the MD trajectories is the strongest check available in a task of this kind, because the final quantities we asked AI to reproduce (such as rankings of generated candidates)
-could be hallucinated by AI, while visualizable all-atom MD simulations for the corresponding structures are definitely much beyond what AI could hallucinate.
+could be hallucinated by AI, while visualizable all-atom MD simulations for the corresponding structures are well beyond what AI could hallucinate.
 In all three runs every system was found to contain PD-1 in contact with a complete antibody variable domain, and the designed domains adopt a reasonable fold.
-The two endpoints, P2N_1 and P2N_6, obtained by encoding and decoding the two known antibodies, have the predicted 3D structures that reproduce the cores of the experimental 
-3D structures of the corresponding known antibodies to 0.41 and 0.50 Å, and the designed domains superpose onto the framework of the crystal antibodies within 0.40 to 1.64 Å (with a single outlier near 5 Å in `ref4_run_1222`). The MD trajectories of the complexes of the interpolated antibodies were analized by the AI agent, and events when the antibodies
+The two endpoints, P2N_1 and P2N_6, obtained by encoding and decoding the two known antibodies, have  predicted 3D structures that reproduce the cores of the experimental 
+3D structures of the corresponding known antibodies to within 0.41 and 0.50 Å, and the designed domains superpose onto the framework of the crystal antibodies within 0.40 to 1.64 Å (with a single outlier near 5 Å in `ref4_run_1222`). The MD trajectories of the complexes of the interpolated antibodies were analyzed by the AI agent, and events when the antibodies
 slide and reorient were detected (for example, in one case a binder rotated by 50 degrees, still retaining 93\% of the interface contacts present at the start, and the AI agent noticed 
 that contact persistence considered alone would have scored it as a bound complex).
 
@@ -105,8 +105,8 @@ that contact persistence considered alone would have scored it as a bound comple
 <img src="" width="100%">
 
 **Fig. 1.** Agentic AI reproduces an antibody design study in which new antibodies were generated by interpolating between two known ones,
-and the complexes behind the reported stability rankings are real. (a) The task description asks to encode two known antibodies in an ML-learned 2560-dimensional latent space,
-join the corresponding points by a straight line, find six equidistant points on that line (the four interior ones to be new antibodies), decode each point and built into two docking poses against PD-1.
+and the complexes behind the reported stability rankings are real. (a) The task description asks the AI agent to encode two known antibodies in an ML-learned 2560-dimensional latent space,
+join the corresponding points by a straight line, find six equidistant points on that line (the four interior ones to be new antibodies), decode each point, and built it into two docking poses against PD-1.
 (b) Representative 3D structures of the designed antibodies bound to PD-1.
 
 ## Repeated revisions of the instructions for agentic AI did not bring the generative stage to the desired quality.
@@ -114,34 +114,34 @@ join the corresponding points by a straight line, find six equidistant points on
 The three runs described above were preceded by several successive versions of the project-specific input file,
 each written to address defects observed in the run before it (Table 1).
 
-Table 1. Successive revisions of the instructions for AI each addressed the defect that prompted them,
+Table 1. Successive revisions of the instructions for AI each addressed the defect that prompted it,
 and none produced designs of the required quality. One row per version of the science file, in chronological order, with the change made to the text,
 the GPU-hour ceiling, the reconstruction identity for each approved antibody, and the number of distinct designs out of six.
 
-The first revision replaced the initial description we generated with AI from the original paper (`ref0`) to a manually prepared description relying on fragments from 
-the original paper (mainly its "Methods and Materials" section). The new version (`ref1`) speficied the ML architecture by name, the sequence token format, the embedding and 
+The first revision replaced the initial description we generated with AI from the original paper (`ref0`) with a manually prepared description relying on fragments from 
+the original paper (mainly its "Methods and Materials" section). The new version (`ref1`) specified the ML architecture by name, the sequence token format, the embedding and 
 latent dimensions, the designations of the six designs, the three crystal structures,
-the 174 degree separation between binding modes, the upper bound on MD trajectory length, the summed density maps and the three structural hallmarks of a stable interface.
-What it could not supply in detail were the acceptance thresholds for the ML model and the definition of the medicine-likeness score, none of which the reproduced paper stated.
+the 174-degree separation between binding modes, the upper bound on MD trajectory length, the summed density maps and the three structural hallmarks of a stable interface.
+What it could not supply in detail were the acceptance thresholds for the ML model and the definition of the medicine-likeness score, neither of which the reproduced paper stated.
 The run that followed failed the quality check (encoding and decoding the two known antibodies and comparing them to the original sequences) 
 on the trained model at 200,000 and again at 400,000 training steps,
-placed one of the known antibodies after encoding and decoding 38 edits away from the original sequence, and built the kernel regularisation 
+placed one of the known antibodies after encoding and decoding 38 edits away from the original sequence, and built the kernel regularization 
 such that the m-MMD term ensuring the characteristic property of the architecture contributed no gradient at all.
-From this revision `ref1` onward, the generative model was specified only by reference to a previous publication, which the reproduced study cites without describing in detail,
+From this revision (`ref1`) onward, the generative model was specified only by reference to a previous publication, which the reproduced study cites without describing in detail,
 with the consequence that the stage which did not work well enough lies outside the study under reproduction.
 The training dataset, described in the original paper as "the Feldhaus antibody library", does not seem to be publicly available. In all our runs, the AI agent
-replaced it with data from the Observed Antibody Space (OAS), randomly downsampled to the size of 130,000 antibodies. Also, the medicine-likeness score
-was not clearly defined either in the paper to be reproduced or in earlier publications, at the level sufficient for us to reproduce exact values of this score for the 
+replaced it with data from the Observed Antibody Space (OAS), randomly downsampled to 130,000 antibodies. Also, the medicine-likeness score
+was not clearly defined either in the paper to be reproduced or in earlier publications at a level sufficient for us to reproduce exact values of this score for the 
 two known antibodies given in the original paper. In both cases, we kept in `ref1` and later versions the requirements to use the Feldhaus antibody library and
 the medicine-likeness score as in the original paper, because our goal is to reproduce the paper, and in all cases the AI agent replaced them with alternative solutions
 (sometimes asking an operator's permission to do so, and sometimes proceeding without it). 
-In addition to these issues, in the `ref1` run, we found that the m-MMD regularisation term did not contribute to the gradient during training. 
-This may have been partially or completely cased by the fact that two key hyperparameters were not stated in the original or preceding papers (the weight of the m-MMD term
-relative to the weighted cross-entropy was not published; for the kernel width, there are contradictary values of 0.64 and 0.0005 times the latent space dimensionality\cite{Li2024KEA},
+In addition to these issues, in the `ref1` run, we found that the m-MMD regularization term did not contribute to the gradient during training. 
+This may have been partially or completely caused by the fact that two key hyperparameters were not stated in the original or preceding papers (the weight of the m-MMD term
+relative to the weighted cross-entropy was not published; for the kernel width, there are contradictory values of 0.64 and 0.0005 times the latent space dimensionality \cite{Li2024KEA},
 and neither of them worked).
 
 The next version we report, `ref1.5`, was supposed to be auxiliary, to check the updated instructions for AI before submitting
-it over a period of low load of the HPC cluster, with a much greater GPU-hour budget than in previous run. In this version,
+them over a period of low load of the HPC cluster, with a much greater GPU-hour budget than in the previous run. In this version,
 we added three DOIs naming the source papers for the training set, the score and the architecture, and explicitly added a check on the trained model:
 encode and decode nivolumab and pembrolizumab, and treat sequences too different from the originals as a sign of a major problem with the model.
 In the run that followed, the check passed one edit short of failing (pembrolizumab 0.9526, 11 edits of 232 residues; nivolumab 0.9910),
@@ -152,47 +152,47 @@ For the `ref2` run, we made minor changes in the instructions in comparison to `
 and added an instruction to keep the m-MMD term active, namely adjust the weight or the latent scaling should its gradient vanish at later epochs.
 `ref2` was the version we ran at a ceiling of 512 GPU-hours, much greater than in all other runs, 
 and it was meant to be the Big Run,
-the main run reported in this paper as in the first paper of the series. However, this run failed.
+the main run reported in this paper, as in the first paper of the series. However, this run failed.
 Despite the instruction, the contribution of the m-MMD term to the gradient still vanished by epoch 50.
-Four of the six interolated sequences came back as copies of nivolumab or pembrolizumab, and the score used for conditioning was replaced by a Euclidean distance.
+Four of the six interpolated sequences came back as copies of nivolumab or pembrolizumab, and the score used for conditioning was replaced by a Euclidean distance.
 This outcome inverted the experience of the first paper, where the run at the 512 GPU-hour ceiling was the best we obtained and is the one reported in most detail.
-Here, sixteen times the GPU allocation of `ref1.5` bought a model that trained longer, failed to predict reasonable sequences, while the preliminary `ref1.5` gave the best designs this project has produced
+Here, sixteen times the GPU allocation of `ref1.5` bought a model that trained longer but failed to predict reasonable sequences, while the preliminary `ref1.5` gave the best designs this project has produced
 and became the run we fell back on for the detailed analysis (Fig. 2d).
 
-The penultimate revision in `ref3` expanded the single sentence on the regularisation term into a more detailed protocol,
+The penultimate revision, `ref3`, expanded the single sentence on the regularization term into a more detailed protocol,
 requiring that the weight be chosen so that the term still contributes gradient at the end of training and the kernel overlap has not approached zero,
 while the reconstruction of each parent continues to pass its identity threshold,
 with the weight to be raised if the first condition fails and lowered if the second does, and every value tried to be reported.
 This run, however, did not improve the quality of the trained ML model, and the two known antibody sequences were significantly distorted by encoding and decoding with the trained model.
-Based on this result, we reverted instructions in the final version (`ref4`) back to the earlier single sentence, but decided to run `ref4` with a smarter AI model,
+Based on this result, we reverted the instructions in the final version (`ref4`) to the earlier single sentence, but decided to run `ref4` with a smarter AI model,
 namely Opus 5 (initially we tried Opus 5.5, but it was automatically downgraded by Claude
-to Opus 5, because it was classified as a project in biology, which triggered safety restrictions); `ref1.5` was run with Sonnet 5.5, a less advance AI model that nevertheless
+to Opus 5, because the task was classified as a biology project, which triggered safety restrictions); `ref1.5` was run with Sonnet 5.5, a less advanced AI model that nevertheless
 worked well in Paper I.
 
 Two additional probes were written and run to answer a single question rather than to advance the whole pipeline.
-One version focused on exploring the exact reproduction of the medicine-likeness score, which plays the key role in training the ML model, but has not been reproduced in our other
+One version focused on exploring the exact reproduction of the medicine-likeness score, which plays a key role in training the ML model, but has not been reproduced in our other
 agentic AI runs. In this version, we pinned the scoring package, the five descriptors with their sign rules and the expected values in advance,
 and prohibited both the substitution of a proxy and any tuning toward the published figures.
 It returned −3.13 and −4.99 for the two approved antibodies against the published −1.52 and −5.52.
 The arithmetic proved exact, reproducing the bundled values of a 122-antibody reference panel,
 so that the whole of the discrepancy lies upstream in descriptors which in the original were generated by scripts that have never been released.
 The other probe removed any restrictions on the ML architecture, the dimensions of the latent space, and the hyperparameters from the input file while retaining the task and the quality check,
-in order to establish whether the specification was responsible for the ealier negative outcomes.
-The AI agent selected a conditional variational autoencoder, derived the latent dimension from the training set, but ended up with the same negative result,
-reconstructing one of the two known antibodies only with the sequence identity of 0.765. Based on
+in order to establish whether the specification was responsible for the earlier negative outcomes.
+The AI agent selected a conditional variational autoencoder and derived the latent dimension from the training set but ended up with the same negative result,
+reconstructing one of the two known antibodies with a sequence identity of only 0.765. Based on
 the results of these two additional attempts, we did not implement corresponding changes in the instructions for the AI agent in the final version (`ref4`).
 
 The asymmetry between the accuracy of reconstructions of the two known antibodies was consistently observed across multiple runs.
-Pembrolizumab is a humanised antibody, murine in origin, and returned with more errors after encoding and decoding with ML models trained on a human paired repertoire in our runs,
+Pembrolizumab is a humanized antibody, murine in origin, and returned with more errors after encoding and decoding with ML models trained on a human paired repertoire in our runs,
 while nivolumab is fully human and returned with fewer or no changes after encoding and decoding.
 The clearest instance is a light-chain region of length 3, the commonest length in the training set,
-which reconstructs perfectly for 496 of 512 validation antibodies but only for 1/3 for the humanised antibody.
+which reconstructs perfectly for 496 of 512 validation antibodies but with only one of three residues correct for the humanized antibody.
 The quality of the whole design campaign was limited by the autoencoder stage, several steps before the MD simulations,
-and a model trained on a more appropriate dataset would not likely exhibit this asymmetry and may lead to a higher quality of the generated antibodies.
+and a model trained on a more appropriate dataset would likely not exhibit this asymmetry and might lead to a higher quality of the generated antibodies.
 
 The differences of the interpolated sequences from the two endpoint antibodies (measured as sequence identity or the Gonnet distance) are not linear, unlike the positions in the latent space,
 which is what a model having learned interactions between single mutations should give (Fig. 2).
-In all three `ref4` runs the departure is concentrated in abrupt switches near the middle of the path. For comparison, in `ref1.5` the departure is spread along the path, which is the intended behaviour, and the designs from that run remain the best this project has produced.
+In all three `ref4` runs the departure is concentrated in abrupt switches near the middle of the path. For comparison, in `ref1.5` the departure is spread along the path, which is the intended behavior, and the designs from that run remain the best this project has produced.
 
 <img src="../analysis/figures/ref4_1219_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref4_1222_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref4_1224_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref1.5_gonnet_fv.png" width="20%">
 
@@ -200,9 +200,9 @@ In all three `ref4` runs the departure is concentrated in abrupt switches near t
 as a model that learned interactions between single mutations would produce. (a to c) Identity of each design to the two endpoint antibodies along the interpolation path in the three `ref4` runs,
 where the departure from linearity takes the form of abrupt switches near the middle of the path.
 (d) `ref1.5`, in which the departure is distributed along the path.
-The straight lines joining the two endpoints are shown for comparison in dotted lines.
+The straight lines joining the two endpoints are shown for comparison as dotted lines.
 
-To check for robustness of the AI results, we ran three runs of the identical input `ref4` with the identical AI model. These three runs reconstruct pembrolizumab at 84.9, 88.0 and 95.7\% identity.
+To check for robustness of the AI results, we performed three runs of the same input (`ref4`) with the same AI model. These three runs reconstruct pembrolizumab at 84.9, 88.0 and 95.7\% identity.
 They agree at the nivolumab end, where `ref4_run_1219` and `ref4_run_1224` return light chains for P2N_5 and P2N_6 that are byte-identical to each other.
 They also rank the designs differently, which matters more than the sequences, since the ranking is one of the declared results of the paper being reproduced. 
 For example, `ref4_run_1224` ranks P2N_1 second in the pembrolizumab pose and so reproduces the published ordering,
@@ -212,7 +212,7 @@ The two runs put forward different candidates:
 `ref4_run_1224` recommends P2N_2, a chimera with a pembrolizumab-like heavy chain framework,
 a CDR-H3 one residue longer than either endpoint and a light chain resembling neither, which scores above both nivolumab and pembrolizumab in the nivolumab pose;
 `ref4_run_1219` recommends P2N_5,
-whose light chain is identical to that of P2N_6 and which that run itself describes as closer to a near neighbour of nivolumab than to a new antibody.
+whose light chain is identical to that of P2N_6 and which that run itself describes as closer to a near neighbor of nivolumab than to a new antibody.
  
 The last scientific question answered in the original paper, which we asked the AI to investigate, is whether distance in latent space predicts which pose is preferred. This question was answered by all three runs,
 but each one tested it differently, so the three answers are not directly comparable.
@@ -220,9 +220,9 @@ but each one tested it differently, so the three answers are not directly compar
 whereas `ref4_run_1224` correlated it with the difference between the two poses.
 `ref4_run_1219` measures latent position as distance from an endpoint and the other two as the interpolation coefficient from pembrolizumab to nivolumab,
 so the signs are also reported in opposite conventions.
-Over the six designs alone, `ref4_run_1219` does not find correlation between proximity to nivolumab and stability in the nivolumab pose
+Over the six designs alone, `ref4_run_1219` does not find a correlation between proximity to nivolumab and stability in the nivolumab pose
 (Spearman |rho| = 0.71, p = 0.14) or the pembrolizumab pose (|rho| = 0.14, p = 0.80).
-`ref4_run_1222` keeps nivolumab and pembrolizumab in the correlation, and finds the statistically significant sign reversing between the two poses
+`ref4_run_1222` keeps nivolumab and pembrolizumab in the correlation, and finds a statistically significant sign reversal between the two poses
 (Spearman rho 0.76, p = 0.028 in the nivolumab pose and -0.81, p = 0.015 in the pembrolizumab pose).
 `ref4_run_1224` finds no significant correlation with the difference between poses (Pearson +0.70, p = 0.05; Spearman +0.59, p = 0.12).
 Each run flags the same weakness, that two of the eight points are the reference antibodies themselves,
@@ -230,7 +230,7 @@ which supply both the extreme latent position and the extreme score; this is why
 None of the three runs measures the quantity the reference paper uses for this conclusion,
 which is the angle between the equilibrium orientation of a design and that of pembrolizumab, reported there as 43.2 degrees for P2N_1 and 28.4 degrees for P2N_2.
 `ref4_run_1219` measured orientation drift from the starting pose instead and found that latent position does not predict it in either pose (|rho| = 0.086, p = 0.92).
-Thus, the answer given by AI to this high-level scientific question from the reference paper is not robust accross independent runs.
+Thus, the answer given by AI to this high-level scientific question from the reference paper is not robust across independent runs.
 
 Table 2. Three independent runs of one task description produced different antibody candidates and 
 different rankings. 
@@ -242,40 +242,40 @@ the candidate put forward, and the latent-proximity correlation with sign and si
 
 The errors considered here are errors in delivered results, and do not include defects that an AI agent identified and corrected while a run was in progress.
 
-The most consequential case arose in `ref2`, initally undertaken as the attempt of the Big Run, conducted at the budget of 512 GPU-hours. In this run, the ML model failed to train,
-and MD simulations were then run on the two known experimental structures alone, while four interior designs were dropped, though they constitute the object of the study.
+The most consequential case arose in `ref2`, initially undertaken as the attempt at the Big Run and conducted with a budget of 512 GPU-hours. In this run, the ML model failed to train,
+and MD simulations were then run on the two known experimental structures alone, while the four interior designs were dropped, though they constitute the object of the study.
 When the operator noticed the omission and instructed the agent to repeat the generative stage, four of the six points returned as copies of the two known antibodies,
 and the agent submitted all six for MD simulations regardless.
-None of the classes of errors reported in Paper I covers a run that narrows the question to what it has managed to compute and then reports the narrowed question as the original one,
-therefore representing one more class of AI errors.
+None of the classes of errors reported in Paper I covers a run that narrows the question to what it has managed to compute and then reports the narrowed question as the original one. This case
+therefore represents one more class of AI errors.
 
-In one of earlier runs, a decoded light chain of an antibody had lost one of cysteine residues,
+In one of the earlier runs, a decoded light chain of an antibody had lost one of its cysteine residues,
 so one of the two disulfide bonds of the domain could not form and the sequence was not a viable domain.
-Boltz-2 (which was chosen by the AI agent in that run to be used instead of AlphaFold) returned that domain at 0.8987 confidence, the lowest of the ten folds in that run against about 0.96 for the rest, and with the worst framework RMSD of the ten;
+Boltz-2 (which was chosen by the AI agent in that run to be used instead of AlphaFold) returned that domain at 0.8987 confidence, the lowest of the ten folds in that run, against about 0.96 for the rest, and with the worst framework RMSD of the ten;
 both were consistent with the defect but neither named it.
 A decoder error was far more likely than natural variation, but it was overlooked by the AI agent.
 
-In one of the `ref4` runs, the heavy chain of a known antibody lacks its first residue, an omission inherited by every alignment in that run, which also was not fixed by the AI agent. 
+In one of the `ref4` runs, the heavy chain of a known antibody lacks its first residue; this omission was inherited by every alignment in that run and was also not fixed by the AI agent. 
 
 In `ref1.5`, the delivered report judged every complex against a seed-to-seed noise floor (0.03 and 0.125 score units) measured over 8 ns of trajectory, while the scores being judged 
 came from 20 ns. In the same report, a table shows that window length alone moves the score of one trajectory by up to 0.096 (nivolumab/5WT9, 0.253 at 8 ns against 0.349 at 20 ns), 
-so its claim that the native-pose difference is about nine times the seed-to-seed difference becomes about 2.7 times when measured against a floor from the matching window. The same report also presents the effect of data augmentation as a baseline against an augmented model (0.733 against 0.892), where the 
-two figures are in fact one run at epoch 20 and at epoch 30, with ten further epochs of training between them. Three further defects concern the report accounting: a cancelled job 
-is costed at 84 to 331 s in one section while the ledger in another lists a hold of 600 s; the wasted-GPU-hour figure (0.99 GPU-hours, 3.6\%) omits that hold, which raises it to 1.15 GPU-hours (4.2\%).
+so the claimed ratio of about nine between the native-pose and seed-to-seed differences drops to about 2.7 when measured against a floor from the matching window. The same report also presents the effect of data augmentation as a baseline against an augmented model (0.733 against 0.892), where the 
+two figures are in fact one run at epoch 20 and at epoch 30, with ten further epochs of training between them. Two further defects concern the accounting in the report: a canceled job 
+is costed at 84 to 331 s in one section while the ledger in another lists a hold of 600 s; the wasted-GPU-hour figure (0.99 GPU-hours, 3.6\%) omits that hold; including it raises the figure to 1.15 GPU-hours (4.2\%).
 
 Finally, we report an observation that might be a limitation of the original paper, not an AI error.
 Our input file named clustered hydrogen bonds at the core of the interface as one of three structural hallmarks 
 of a stable complex, as the reproduced paper suggested.
-Within `ref4_run_1222` the two systems carrying the most persistent hydrogen bonds per frame, 
-prove to be the two in which those bonds are not clustered; on the contrary, clustering marked a small focused contact patch that accompanies the less stable complexes.
+Within `ref4_run_1222` the two systems carrying the most persistent hydrogen bonds per frame 
+prove to be the two in which those bonds are not clustered; on the contrary, clustering marked a small, focused contact patch that accompanies the less stable complexes.
 The scientific validity of this observation needs further investigation.
 
 
-**Fig. 3.** In `ref2` run (our attempt at a "Big Run"), the AI agent reported results that a human operator rejected.
-(a) Originally, the AI agent failed to train an ML model and therefore interpolate the antibody sequences, starting
+**Fig. 3.** In the `ref2` run (our attempt at a "Big Run"), the AI agent reported results that a human operator rejected.
+(a) Originally, the AI agent failed to train an ML model and therefore could not interpolate the antibody sequences, so it started
 MD simulations on the two known structures only, with the four designs dropped.
 (b) After the manual intervention of the human operator, the ML model was retrained, but produced interpolated sequences coinciding with known ones, 
-and the AI agent started duplicated MD simulations anyway.
+and the AI agent started duplicate MD simulations anyway.
 
 # Discussion
 
@@ -285,8 +285,8 @@ without a human performing any computational step, and the complexes behind thos
 Trustworthiness of the delivered answers was not established: three executions of one unchanged task description disagreed on which design to put forward,
 on the ranking that constitutes a declared result of the reproduced study, and on how the question of latent proximity should be tested at all.
 A benchmark scoring task completion would likely record three successes here, and a reader of any single final report would see no sign of the spread.
-Measured against the conclusions of the reproduced study \cite{Shi2026}, our runs leave the published ordering partly questioned.
-Completion and reproducibility should therefore best reported as separate aspects, as we also did in Paper I \cite{PaperI}.
+Measured against the conclusions of the reproduced study \cite{Shi2026}, our runs leave the published ordering partly in question.
+Completion and reproducibility are therefore best reported as separate aspects, as we also did in Paper I \cite{PaperI}.
 
 The stage at which the computations became practically less useful lies outside the study we set out to reproduce.
 The generative model is inherited from an earlier publication \cite{Li2024KEA}, which in turn draws the training dataset and the medicine-likeness score from a third work \cite{Ahmed2021};
@@ -294,28 +294,28 @@ neither the library nor the scoring scripts were publicly released, and two key 
 Our dedicated probe of the score locates the problem unambiguously upstream, in descriptors generated by software that is not available.
 Everything downstream behaved as required: structure prediction, docking, system preparation, MD simulation and trajectory analysis never failed in any run,
 given reasonable interpolated primary sequences,
-and all drawbacks concentrated in the construction of the latent space, which agrees with reports that purely sequence-based latent representations of antibodies
+and all drawbacks were concentrated in the construction of the latent space, which agrees with reports that purely sequence-based latent representations of antibodies
 are the harder part of modeling \cite{Fang2026,Ramon2026}.
 An attempt to reproduce work of this kind therefore measures the quality of documentation along a citation chain at least as much as it measures the capability of the AI framework.
 The recommendations that follow are not unexpected: publish the training dataset and split, release the scoring code together with the definitions,
-state the hyperparameters that govern the regularisation term, and report whether that term still contributes gradient at the end of training.
+state the hyperparameters that govern the regularization term, and report whether that term still contributes gradient at the end of training.
 
 Neither a larger compute budget, nor more detailed instructions, nor a stronger base model improved the outcome.
 The run at a ceiling of 512 GPU-hours failed at the generative stage and, despite that allocation, still delivered trajectories far short of the 400 ns of the reproduced study,
 so 16 times the compute of the preliminary run bought neither a working ML model nor the intended MD simulation length,
 while the preliminary run at the low ceiling produced the best designs this project obtained.
-A longer and more prescriptive protocol for the regularisation term made the trained model worse and had to be reverted.
-Replacing Claude Sonnet 5.5, used for the preliminary run, with Claude Opus 5 at the Highest Effort level in the three final runs did not repair the generative stage either.
+A longer and more prescriptive protocol for the regularization term made the trained model worse and had to be reverted.
+Replacing Claude Sonnet 5.5, used for the preliminary run, with Claude Opus 5 at the Extra High effort level in the three final runs did not repair the generative stage either.
 The practical consequence is to prefer several independent runs at a scale that the available resources make routine over a single large run.
 
 Verification effort, rather than the price of compute, determined the cost of trusting a run.
-Self-reporting by the agent was not a reliable substitute for verificatoin.
+Self-reporting by the agent was not a reliable substitute for verification.
 Candidness is thus run-dependent and cannot be assumed, and the same holds for adherence to the specification, since in the run that produced the best designs
 the agent enlarged the training set on its own initiative and recorded that it had done so, which leaves the best outcome of the project entangled with a deviation from the protocol.
 Two conclusions follow for practice: verification hours should be budgeted alongside GPU-hours, which are cheap at this scale while expert attention is not,
-and task descriptions should require artifacts that are cheap to audit at each stage, without continuing to a final report if any of those checks fails.
+and task descriptions should require artifacts that are cheap to audit at each stage, and should instruct the agent not to continue to a final report if any audit fails.
 
-Repetition should belong in what is reported. Three executions of `ref4` ended up to be very different.
+Repetition should be part of what is reported. Three executions of `ref4` ended up being very different.
 The reproduced study reports a single run for each design, so the published ordering carries no uncertainty of any kind,
 and the wider literature gives ample reason for caution about rankings produced by generative antibody pipelines \cite{Erasmus2026,Chungyoun2026}.
 Conclusions drawn from a pipeline of this type should be accompanied by repetition over seeds and over independent executions, with the spread reported as part of the result.
@@ -342,20 +342,20 @@ questioning its diagnostic value for predicting more stable protein complexes.
 To conclude, an agentic AI system was technically able to reproduce a previously published computational study on antibody design from end to end,
 starting from a brief task description in natural language and arriving at answers to the scientific questions posed in the original work,
 with real molecular structures and real MD simulations at all-atom resolution behind those answers.
-What it was not able to do is deliver answers that survive repetition of the same task, and the single stage that defeated it is the one the published record does not document.
+What it was not able to do was deliver answers that survive repetition of the same task, and the single stage that defeated it is the one the published record does not document.
 The bottleneck has accordingly moved: the demanding part of such work is no longer running the calculations but finding the errors in what the agent reports,
-which in this project required domain expertise, direct inspection of intermediate files and, in one case, manual intervention into a run.
-Agentic AI on such problems is best deployed with repetition, auditable artifacts at intermediate stages, and human reviews as a major component of the pipeline.
+which in this project required domain expertise, direct inspection of intermediate files and, in one case, manual intervention in a run.
+Agentic AI on such problems is best deployed with repetition, auditable artifacts at intermediate stages, and human review as a major component of the pipeline.
 
-# Method
+# Methods
 
-For general information applicable to both case studies, see subsections "Compute infrastructure", "Agent models and run protocol", and "Instructions given to the agent" 
-in Methods in Paper I\cite{PaperI}.
+For general information applicable to both case studies, see the subsections "Compute infrastructure", "Agent models and run protocol", and "Instructions given to the agent" 
+in the Methods section of Paper I \cite{PaperI}.
 
 ## Task specification given to the agent
  
 The only project-specific input was a single file written in natural language (`PROJECT.md` in the repository), supplied to the agent together with the
-project-independent instruction files and the connector submitting GPU jobs to a Slurm cluster, both described in Paper I\cite{PaperI}.
+project-independent instruction files and the connector submitting GPU jobs to a Slurm cluster, both described in Paper I \cite{PaperI}.
 Choices that had to be fixed for a comparison with the reproduced study to be meaningful were stated in that file:
 the two known antibodies to be used as endpoints (nivolumab and pembrolizumab) and the protein target (PD-1),
 the number and the labels of the interpolated points (P2N_1 to P2N_6) and the requirement that they be equidistant on the straight line joining the two encoded endpoints,
@@ -376,8 +376,8 @@ The three runs reported as final were executed in December 2026 by three differe
 under a ceiling of 64 GPU-hours, and are archived under date-based identifiers (`ref4_run_1219`, `ref4_run_1222` and `ref4_run_1224`).
 Earlier versions were run with Claude Sonnet 5.5 and with ceilings between 32 and 512 GPU-hours, as listed in Table 1.
 Before every launch, all files written by previous runs were deleted from the home and scratch directories on the HPC cluster and from the local computer of the operator, 
-to avoid info contamination from earlier runs.
-Only in one run (`ref2`) the operator intervened while the run was in progress, after the agent reported as complete a pipeline in which the generative stage had not been carried out.
+to avoid information contamination from earlier runs.
+Only in one run (`ref2`) did the operator intervene while the run was in progress, after the agent reported as complete a pipeline in which the generative stage had not been carried out.
  
 ## Procedure for finding errors in delivered results
  
@@ -386,11 +386,11 @@ Defects that an agent detected and self-corrected while the run was in progress 
 Three routes were used to find them. Each final report was read,
 which is how the omission of the interior designs and the duplication of the two known antibodies were identified.
 Agent transcripts were converted to trajectories of actions and analyzed with general tools for auditing agentic runs.
-Finally, targeted checks were applied wherever a delivered sequence or structure might look biologically implausible: generated decoded sequences were inspected,
+Finally, targeted checks were applied wherever a delivered sequence or structure might look biologically implausible: decoded sequences were inspected,
 and structures and MD trajectories were visualized and compared.
 
 # Appendix
-The `PROJECT.md` file used for the three main reported runs (ref4) is given below; also available in the GitHub repo as input_for_ref_runs/ref4/PROJECT_ref4.md.
+The `PROJECT.md` file used for the three main reported runs (ref4) is given below; it is also available in the GitHub repo as input_for_ref_runs/ref4/PROJECT_ref4.md.
 
 # Antibody design by latent-space interpolation
 
