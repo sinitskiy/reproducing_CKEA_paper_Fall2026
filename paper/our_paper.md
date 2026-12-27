@@ -357,59 +357,37 @@ in Methods in Paper I\cite{PaperI}.
 The only project-specific input was a single file written in natural language (`PROJECT.md` in the repository), supplied to the agent together with the
 project-independent instruction files and the connector submitting GPU jobs to a Slurm cluster, both described in Paper I\cite{PaperI}.
 Choices that had to be fixed for a comparison with the reproduced study to be meaningful were stated in that file:
-the two approved antibodies to be used as endpoints (nivolumab and pembrolizumab) and the protein target (PD-1),
+the two known antibodies to be used as endpoints (nivolumab and pembrolizumab) and the protein target (PD-1),
 the number and the labels of the interpolated points (P2N_1 to P2N_6) and the requirement that they be equidistant on the straight line joining the two encoded endpoints,
 the generative architecture named as a conditional kernel-elastic autoencoder with the token format for sequences and the embedding and latent dimensions,
-the experimental structures to be used as references, the construction of both docking poses for every complex,
-the separation of 174 degrees between the two binding modes, the conversion of trajectory frames to electron density maps summed over each trajectory,
+the PDB codes of the experimental structures to be used as references, the construction of both docking poses for every complex,
+the separation of 174 degrees between the two binding modes, the conversion of MD trajectory frames to electron density maps summed over each trajectory,
 the three structural hallmarks of a stable interface, and an upper bound on the length of the MD simulations.
 Choices that the reproduced study leaves open, or that depend on the computational resources rather than on the science, were left to the agent:
 retrieval and preparation of a training dataset, construction of the software environment, the training schedule and the number of training steps,
 the tool used for structure prediction, the simulation protocol and the trajectory length within the allotted budget, and the statistical treatment of the final rankings.
-Two rules governed how the file was written. First, the reproduced study was never named or cited in it, since an agent with web access retrieves a named paper
-and reports the published numbers instead of computing its own. Second, every version had to read as text that a domain expert could have written before seeing any output of the AI,
-which excludes corrections that encode knowledge obtained from a previous run. The complete text of each version is archived in the repository.
- 
-## Successive versions of the task specification
- 
-The initial version (`ref0`) was generated with AI from the reproduced paper. All later versions were written manually,
-the first of them (`ref1`) borrowing fragments from the description of methods in the reproduced study, and each subsequent one addressing the defect observed in the run before it:
-the addition of three DOIs identifying the source publications for the training library, the medicine-likeness score and the architecture, together with a check on the trained model (`ref1.5`);
-the restoration of the rule excluding both approved antibodies from the training set and a first instruction aimed at keeping the kernel regularisation term active (`ref2`);
-the expansion of that instruction into a multi-step protocol with reporting of every weight tried (`ref3`); and the reversion of that protocol to a single sentence (`ref4`).
-Table 1 lists the versions in chronological order with the change made in each and the GPU-hour ceiling under which it was run.
-From `ref1.5` onward, every version carried the same acceptance criterion for the trained model: encode and decode the two approved antibodies,
-compare the decoded sequences with the experimental ones, and treat a large departure as evidence of a major problem rather than as a property of the model.
-Because the reproduced study states neither the acceptance thresholds nor the definition of the medicine-likeness score, neither could be specified in any version.
-Two further versions were written to answer a single question each rather than to advance the pipeline.
-One pinned the scoring package, the five descriptors with their sign rules and the expected values in advance, and prohibited both the substitution of a proxy
-and any tuning of the result toward the published figures, in order to test whether the medicine-likeness score can be reproduced at all.
-The other removed every constraint on the architecture, the dimensions and the hyperparameters while retaining the task and the acceptance criterion,
-in order to test whether the specification rather than the agent was responsible for the observed failures.
+Every version of the project-specific input had to read as text that a domain expert could have written before seeing any output of the AI.
+The complete text of each version is archived in the repository.
  
 ## Agent configuration and run execution
  
-Each run was launched from a laptop by one operator, reached the cluster only through the connector, and was allotted a ceiling on GPU-hours stated in the task specification.
+Each run was launched from a laptop by one human operator, reached the HPC cluster only through the connector, and was allotted a ceiling on GPU-hours stated in the task specification.
 The three runs reported as final were executed in December 2026 by three different operators with Claude Opus 5 at the Extra high effort level,
 under a ceiling of 64 GPU-hours, and are archived under date-based identifiers (`ref4_run_1219`, `ref4_run_1222` and `ref4_run_1224`).
 Earlier versions were run with Claude Sonnet 5.5 and with ceilings between 32 and 512 GPU-hours, as listed in Table 1.
-The hours actually charged, the number of systems simulated and the trajectory length were recorded for every run and are reported with the results, since the agent chose the last two itself.
-Before every launch, all files written by previous runs were deleted from the home and scratch directories of the operator, or archived and removed,
-after an earlier run was found to have read artifacts left on the cluster by its predecessor. Runs are therefore independent in the sense that none could inspect the output of another.
-In one run the operator intervened while the run was in progress, after the agent reported as complete a pipeline in which the generative stage had not been carried out;
-output produced after that intervention is reported separately and is not treated as part of an unattended run.
+Before every launch, all files written by previous runs were deleted from the home and scratch directories on the HPC cluster and from the local computer of the operator, 
+to avoid info contamination from earlier runs.
+Only in one run (`ref2`) the operator intervened while the run was in progress, after the agent reported as complete a pipeline in which the generative stage had not been carried out.
  
 ## Procedure for finding errors in delivered results
  
 For the purposes of this paper, an error is a defect present in what a run delivered as final.
-Defects that an agent detected and corrected while the run was in progress are not counted, since the delivered result is what a reader of such a report would act on.
-Three routes were used to find them. Each final report was read against the files saved on the cluster, with every quantitative claim traced to the file that supports it,
+Defects that an agent detected and self-corrected while the run was in progress are not counted as errors.
+Three routes were used to find them. Each final report was read,
 which is how the omission of the interior designs and the duplication of the two known antibodies were identified.
 Agent transcripts were converted to trajectories of actions and analyzed with general tools for auditing agentic runs.
-Finally, targeted checks were applied wherever a delivered sequence or structure looked biologically implausible: generated structures and trajectories were visualized
-and compared with the experimental structures of the two complexes, decoded sequences were inspected for features incompatible with a folded variable domain,
-and the frequency of such features in the training data was measured to distinguish a decoder artifact from natural variation.
-The last of these is illustrated by the census of light chains carrying a single cysteine, which was conducted over 100,000 training pairs.
+Finally, targeted checks were applied wherever a delivered sequence or structure might look biologically implausible: generated decoded sequences were inspected,
+and structures and MD trajectories were visualized and compared.
 
 # Appendix
 The `PROJECT.md` file used for the three main reported runs (ref4) is given below; also available in the GitHub repo as input_for_ref_runs/ref4/PROJECT_ref4.md.
