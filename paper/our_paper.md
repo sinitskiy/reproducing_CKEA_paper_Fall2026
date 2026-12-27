@@ -14,6 +14,60 @@ complexes. The bottleneck limiting the quality of the final result turned out to
 a published code and the original dataset. Prior to these final versions, we wrote several successive versions of the project-specific instructions, each addressing the defect observed in
 the preceding run, but could not reach the quality required. Even with the final version of the instructions, the three runs disagree on the key results. This case study illustrates limitations that even advanced AI frameworks may encounter on real-life scientific problems.
 
+# Introduction
+
+This paper continues a series of papers on applying agentic AI to real-world scientific problems; for a general discussion and a
+literature overview of this topic in general, see Paper I \cite{PaperI}. This second paper in the series focuses on a case study
+on generating new antibodies. In general,
+agentic AI applied to molecular design is not new, and the pipeline reproduced in this work has precedents at every stage.
+Large language model (LLM) agents coordinate computational tools for protein binder design and antibody prioritization \cite{Liu2026},
+allocate compute adaptively across generative models and structure evaluators \cite{Jeon2026},
+and close the loop from structure prediction to affinity estimation \cite{AnewLabs2026,Hossain2026}. In particular, 
+recently an agent-guided workflow advanced 288,000 designs to 116 surface plasmon resonance measurements,
+of which 46 gave reliable kinetic fits \cite{Zhao2026Nanobody}.
+Molecular dynamics (MD) has been automated along the same lines, by tool-based agents for protein simulation and binding free energies \cite{Campbell2026,Wang2026MDForge},
+by multi-agent systems covering simulation, MD trajectory analysis and mechanistic interpretation of large membrane proteins \cite{Ma2026},
+by frameworks that reserve LLM reasoning for campaign construction while a rule-based agent handles routine continuation under a compute ceiling \cite{Wang2026AgentMD},
+as well as by comparable pipelines in materials science \cite{Mohanty2026,Vriza2026,Ding2026}.
+However, none of these works reported an independent repetition of the same task,
+which is the question this series and our previous work address \cite{PaperI,Ahmed2026,Bhutada2026,Gulluoglu2026}.
+
+In antibody design, several AI generators report experimental hit rates from fewer than a hundred designs per target.
+\cite{MilleFragoso2026,Levine2026,Abanades2026,Aglietti2026,Furui2026,Zhu2026Ophiuchus} 
+In the AIntibody challenge, which experimentally evaluated 511 computationally designed antibodies from 29 organizations,
+all but one model ranked affinity worse than random selection within clustered HCDR3 \cite{Erasmus2026}.
+Latent generative modeling of antibodies faced an issue that
+a global noise schedule weights all sequence positions equally, so the conserved frameworks are learned well while the hypervariable loops are not \cite{Shevtsov2026}.
+Adding backbone geometry to the representation improves both retrieval of similar loops and heavy-chain affinity prediction \cite{Fang2026},
+which indicates what a purely primary-sequence latent space is challenging.\cite{Ramon2026} 
+Latent spaces of protein sequences do preserve function when built well \cite{Kohout2026,Guo2026,Ueda2026,Kong2026,Didi2026,Shukla2026,Zhu2026Survey},
+and sequence-based scoring can prioritize candidates \cite{Altieri2026,Li2026}.
+
+Conditioning generation of antibodies on therapeutic properties may improve the quality of predictions
+\cite{GonzalezHernandez2026,Xie2026,Peer2026}. 
+However, a benchmark of 30 AI and biophysical models against developability data for over four million antibodies found that 80\% produce no statistically significant correlation
+and that none performs well across all properties, and attributed about 37\% of the apparent predictive power of ML models to germline distance alone \cite{Chungyoun2026}.
+Evaluation against assay measurements from 33 historical therapeutic programs likewise finds developability prediction to be assay-dependent \cite{Amini2026,Giancardo2026},
+and property-specific oracle work finds the best architecture to invert the biological expectation \cite{Crouzet2026}.
+Open, retrainable developability software is scarce enough that its absence is the stated motivation for releasing any \cite{Nguyen2026},
+and the broader reviews describe the same dataset, validation and multi-objective difficulties \cite{Zhao2026Evidence,Szataniak2026,Jiang2026,Kuo2026,Niazi2026,Ocana2026}.
+
+The study we set out to reproduce \cite{Shi2026} generates humanized anti-PD-1 antibodies by interpolating between two known antibodies, nivolumab and pembrolizumab. These two antibodies bind the FG-loop hotspot of PD-1, but in orientations differing by 174 degrees.
+The interpolation is performed in the latent space of a conditional kernel-elastic autoencoder (CKEA).
+In the original paper, six points on the straight line joining the two are decoded, 
+and their complexes with PD-1 are simulated by MD to identify stable binding conformations. The original work also includes some experimental
+results that we did not attempt to reproduce because of our limited resources.
+The generative model used in this paper is taken from another paper \cite{Li2024KEA},
+and the training dataset (the Feldhaus antibody library) together with the medicine-likeness score used 
+to bias the generation towards medically reasonable candidates, are taked from a third work\cite{Ahmed2021}.
+Besides the interpolated antibodies, their 3D structures and MD simulations, we asked agentic AI to answer the same 
+high-level scientific questions as in the original paper: 
+In each of the two docking orientations, what is the relative order of stability of the complexes of PD-1 with the interpolated binders, nivolumab and pembrolizumab? Does proximity in the chemical latent space to nivolumab or to pembrolizumab correlate with a more stable binding orientation angle?
+
+Below we report how far several independent agentic AI runs got with this pipeline under a fixed compute budget, which of their answers 
+survived checking against the files they saved, and how those answers compare with the ones in the original study.
+As in Paper I, we published raw files for intermediate steps and analysis on GitHub: https://github.com/sinitskiy/reproducing_CKEA_paper_Fall2026
+
 # Results
 
 ## Agentic AI ran every computational stage of the reproduced study without human intervention.

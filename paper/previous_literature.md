@@ -99,3 +99,15 @@
 [10.1038/s41540-026-00723-1]: Giancardo et al. integrate text and protein language models for context-conditioned antibody developability prediction. Using 876,898 heavy-chain sequences with simulated batch effects, the model achieved Spearman correlations above 0.8 across multiple properties, supporting multi-property evaluation of CKEA-generated antibodies.
 
 [10.1016/j.isci.2026.116522]: Li et al. developed MochiBind, a sequence-only pairwise affinity predictor with comparable or superior ranking and retrieval performance to evaluated structure-based baselines. It provides an alternative for prioritizing generated antibodies before expensive MD simulations.
+
+## 6. Prior Evaluations of Agentic AI on Published Studies (This Series)
+
+[10.64898/2026.06.24.734302]: Ahmed et al. evaluated five advanced AI research frameworks on three real-life tasks and found that no framework matched the scope or depth of the original studies, that results varied across multiple runs of the same framework with the same prompt, and that final reports contained severe hallucinations. That run-to-run variability under an identical prompt is what our three final runs quantify for a single reproduction.
+
+[10.64898/2026.09.03.749176]: Bhutada et al. extended the same evaluation to antibody developability prediction and all-atom MD of lipid-RNA interactions, again finding unprompted identification of methodological issues alongside severe failures. It is the closest precedent within our own work for both halves of the present project.
+
+[10.64898/2026.06.23.734132]: Gulluoglu et al. assigned three practical problems first to autonomous frameworks and then to human-led AI-assisted work, concluding that current frameworks can execute engineering and analysis once a human expert leads the project but cannot yet engineer a novel solution without oversight. We test that conclusion where the human contribution is confined to the task description.
+
+## 7. The Study Reproduced in This Work
+
+[10.64898/2026.08.03.742579]: Shi et al. generate anti-PD-1 antibodies by interpolating between nivolumab and pembrolizumab, which bind the FG-loop hotspot of PD-1 in orientations differing by 174 degrees, in the latent space of a conditional kernel-elastic autoencoder, then simulate the six designed complexes by MD and test the antibodies experimentally, three of six showing some binding. Every stage from interpolation onward is described there, while the autoencoder, its training corpus and its medicine-likeness conditioning score are inherited by citation from an earlier publication.
