@@ -204,12 +204,15 @@ which is what a model having learned interactions between single mutations shoul
 In all three `ref4` runs the departure is concentrated in abrupt switches near the middle of the path. For comparison, in `ref1.5` the departure is spread along the path, which is the intended behavior, and the designs from that run remain the best this project has produced.
 
 <img src="../analysis/figures/ref4_1219_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref4_1222_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref4_1224_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref1.5_gonnet_fv.png" width="20%">
+<img src="figures/alignment_ref4_1219.png" width="20%"> <img src="figures/alignment_ref1.5.png" width="20%">
 
 **Fig. 2.** Sequences change nonlinearly along a path that is linear in the latent space,
 as a model that learned interactions between single mutations would produce. (a to c) Identity of each design to the two endpoint antibodies along the interpolation path in the three `ref4` runs,
 where the departure from linearity takes the form of abrupt switches near the middle of the path.
 (d) `ref1.5`, in which the departure is distributed along the path.
 The straight lines joining the two endpoints are shown for comparison as dotted lines.
+(e) Sequence alignment for `ref4_1219` shows more abrupt interpolation, while 
+(f) in `ref1.5`, intermediate sequences are less trivial and more different from simple stepwise substitutions.
 
 To check for robustness of the AI results, we performed three runs of the same input (`ref4`) with the same AI model. These three runs reconstruct pembrolizumab at 84.9, 88.0 and 95.7\% identity.
 They agree at the nivolumab end, where `ref4_run_1219` and `ref4_run_1224` return light chains for P2N_5 and P2N_6 that are byte-identical to each other.
