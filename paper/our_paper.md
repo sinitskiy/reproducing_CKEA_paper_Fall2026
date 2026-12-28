@@ -204,7 +204,7 @@ which is what a model having learned interactions between single mutations shoul
 In all three `ref4` runs the departure is concentrated in abrupt switches near the middle of the path. For comparison, in `ref1.5` the departure is spread along the path, which is the intended behavior, and the designs from that run remain the best this project has produced.
 
 <img src="../analysis/figures/ref4_1219_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref4_1222_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref4_1224_gonnet_fv.png" width="20%"> <img src="../analysis/figures/ref1.5_gonnet_fv.png" width="20%">
-<img src="figures/alignment_ref4_1219.png" width="20%"> <img src="figures/alignment_ref1.5.png" width="20%">
+<img src="figures/alignment_ref4_1219.png" width="40%"> <img src="figures/alignment_ref1.5.png" width="40%">
 
 **Fig. 2.** Sequences change nonlinearly along a path that is linear in the latent space,
 as a model that learned interactions between single mutations would produce. (a to c) Identity of each design to the two endpoint antibodies along the interpolation path in the three `ref4` runs,
@@ -258,7 +258,7 @@ the candidate put forward, and the latent-proximity correlation with sign and si
 | Reconstruction identity, P2N_1 vs. pembrolizumab | 85% | 88% | 96% |
 | Reconstruction identity, P2N_6 vs. nivolumab | 98% | 99% | 99% |
 | Distinct designs out of six | 6 | 6 | 5 (P2N_5 = P2N_6) |
-| Rank of P2N_1 in the pembrolizumab pose | 4 of 6 designs | 2 of 6 designs | 1 of 6 designs (2nd overall) |
+| Rank of P2N_1 in the pembrolizumab pose | 4 of 6 | 2 of 6 | 1 of 6 (2nd overall) |
 | Top design, pembrolizumab pose | P2N_5 | P2N_2 | P2N_1 |
 | Top design, nivolumab pose | P2N_5 | P2N_4 | P2N_2 |
 | Candidate put forward | P2N_5 | none singled out | P2N_2 |
