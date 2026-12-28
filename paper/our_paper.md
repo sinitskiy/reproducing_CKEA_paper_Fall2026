@@ -35,7 +35,7 @@ by multi-agent systems covering simulation, MD trajectory analysis and mechanist
 by frameworks that reserve LLM reasoning for campaign construction while a rule-based agent handles routine continuation under a compute ceiling \cite{Wang2026AgentMD},
 as well as by comparable pipelines in materials science \cite{Mohanty2026,Vriza2026,Ding2026}.
 However, none of these works reported an independent reproduction,
-which is the question this series and our previous work address \cite{PaperI,Ahmed2026,Bhutada2026,Gulluoglu2026}.
+which is the question this series and our previous work address \cite{PaperI,Ahmed2026,Bhutada2026,Gulluoglu2026,Agrawal2026.01.05.697809}.
 
 In antibody design, several AI generators report experimental hit rates from fewer than a hundred designs per target
 \cite{MilleFragoso2026,Levine2026,Abanades2026,Aglietti2026,Furui2026,Zhu2026Ophiuchus}.
