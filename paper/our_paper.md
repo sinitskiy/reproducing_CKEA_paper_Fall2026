@@ -115,8 +115,19 @@ The three runs described above were preceded by several successive versions of t
 each written to address defects observed in the run before it (Table 1).
 
 Table 1. Successive revisions of the instructions for AI each addressed the defect that prompted it,
-and none produced designs of the required quality. One row per version of the science file, in chronological order, with the change made to the text,
-the GPU-hour ceiling, the reconstruction identity for each approved antibody, and the number of distinct designs out of six.
+and none produced designs of the required quality. One row per version of the science file, in chronological order, with the GPU-hour ceiling, 
+the reconstruction identity for each endpoint antibody, and the number of distinct designs out of six.
+
+| Version | Ceiling, GPU-hours (actually spent) | Reconstruction, Pembrolizumab | Reconstruction, Nivolumab | Distinct designs of six |
+|---|---|---|---|---|
+| `ref0` | 64 (46.1) | 0.95 | 0.98 | n/a |
+| `ref1` | 64 (59.3) | 0.84 | 0.99 | 6 |
+| `ref1.5` | 32 (27.6) | 0.95 | 0.99 | 6 (5 valid) |
+| `ref2` | 512 (80.6) | 1.00 | 1.00 | 4 |
+| `check medicinelikeness` (probe) | none | n/a | n/a | n/a |
+| `ref3` | 32 (30.0) | 0.83 | 0.90 | 6 |
+| `less ML instructions` (probe) | 32 | 0.77 | 0.95 | 5 |
+| `ref4` | 64 (47.9 / 40.9 / 55.6) | 0.85 / 0.88 / 0.96 | 0.98 / 0.99 / 0.99 | 6 / 6 / 5 |
 
 The first revision replaced the initial description we generated with AI from the original paper (`ref0`) with a manually prepared description relying on fragments from 
 the original paper (mainly its "Methods and Materials" section). The new version (`ref1`) specified the ML architecture by name, the sequence token format, the embedding and 
@@ -237,6 +248,19 @@ different rankings.
 One column per `ref4` run, with rows for GPU-hours charged, systems simulated,
 trajectory length, reconstruction identity for each known antibody, distinct designs out of six,
 the candidate put forward, and the latent-proximity correlation with sign and significance.
+
+| | `ref4_run_1219` | `ref4_run_1222` | `ref4_run_1224` |
+|---|---|---|---|
+| GPU-hours charged (ceiling 64) | 47.9 | 40.9 | 55.6 |
+| Systems simulated | 17 | 19 | 17 (+2 seed replicates) |
+| Trajectory length | 60 ns | 25 ns | 20 ns (13 extended to 30 ns) |
+| Reconstruction identity, P2N_1 vs. pembrolizumab | 85% | 88% | 96% |
+| Reconstruction identity, P2N_6 vs. nivolumab | 98% | 99% | 99% |
+| Distinct designs out of six | 6 | 6 | 5 (P2N_5 = P2N_6) |
+| Rank of P2N_1 in the pembrolizumab pose | 4 of 6 designs | 2 of 6 designs | 1 of 6 designs (2nd overall) |
+| Top design, pembrolizumab pose | P2N_5 | P2N_2 | P2N_1 |
+| Top design, nivolumab pose | P2N_5 | P2N_4 | P2N_2 |
+| Candidate put forward | P2N_5 | none singled out | P2N_2 |
 
 ## The AI agents made multiple errors in the results they delivered as final.
 
