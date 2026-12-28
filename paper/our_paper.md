@@ -75,8 +75,7 @@ As in Paper I, we publish raw files for input to AI and subsequent analysis on G
 
 # Results
 
-## Agentic AI ran every computational stage of the reproduced study without human intervention.
-
+**Agentic AI ran every computational stage of the reproduced study without human intervention.**
 The input supplied to the AI agent consisted of a single project-specific file with scientific instructions,
 together with the instruction files and the GPU connector shared with another project previously reported in Paper I.
 Three runs of the final version ("ref4") of this project-specific file are reported here, run by three different human operators (co-authors of this paper) 
@@ -109,8 +108,7 @@ and the complexes behind the reported stability rankings are real. (a) The task 
 join the corresponding points by a straight line, find six equidistant points on that line (the four interior ones to be new antibodies), decode each point, and built it into two docking poses against PD-1.
 (b) Representative 3D structures of the designed antibodies bound to PD-1.
 
-## Repeated revisions of the instructions for agentic AI did not bring the generative stage to the desired quality.
-
+**Repeated revisions of the instructions for agentic AI did not bring the generative stage to the desired quality.**
 The three runs described above were preceded by several successive versions of the project-specific input file,
 each written to address defects observed in the run before it (Table 1).
 
@@ -262,8 +260,7 @@ the candidate put forward, and the latent-proximity correlation with sign and si
 | Top design, nivolumab pose | P2N_5 | P2N_4 | P2N_2 |
 | Candidate put forward | P2N_5 | none singled out | P2N_2 |
 
-## The AI agents made multiple errors in the results they delivered as final.
-
+**The AI agents made multiple errors in the results they delivered as final.**
 The errors considered here are errors in delivered results, and do not include defects that an AI agent identified and corrected while a run was in progress.
 
 The most consequential case arose in `ref2`, initially undertaken as the attempt at the Big Run and conducted with a budget of 512 GPU-hours. In this run, the ML model failed to train,
