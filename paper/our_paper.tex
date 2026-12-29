@@ -310,7 +310,7 @@ Over the six designs alone, \texttt{ref4\_run\_1219} does not find a correlation
 (Spearman $|\rho| = 0.71$, $p = 0.14$) or the pembrolizumab pose ($|\rho| = 0.14$, $p = 0.80$).
 \texttt{ref4\_run\_1222} keeps nivolumab and pembrolizumab in the correlation, and finds a statistically significant sign reversal between the two poses
 (Spearman $\rho$ 0.76, $p = 0.028$ in the nivolumab pose and $-0.81$, $p = 0.015$ in the pembrolizumab pose).
-\texttt{ref4\_run\_1224} finds no significant correlation with the difference between poses (Pearson $+0.70$, $p = 0.05$; Spearman $+0.59$, $p = 0.12$).
+\texttt{ref4\_run\_1224} finds no significant correlation with the difference between poses (Pearson $+0.70$, $p = 0.053$; Spearman $+0.59$, $p = 0.12$).
 Each run flags the same weakness, that two of the eight points are the reference antibodies themselves,
 which supply both the extreme latent position and the extreme score; this is why \texttt{ref4\_run\_1219} reports the six designs alone.
 None of the three runs measures the quantity the reference paper uses for this conclusion,
@@ -422,7 +422,7 @@ state the hyperparameters that govern the regularization term, and report whethe
 
 Neither a larger compute budget, nor more detailed instructions, nor a stronger base model improved the outcome.
 The run at a ceiling of 512 GPU-hours failed at the generative stage and, despite that allocation, still delivered trajectories far short of the 400~ns of the reproduced study,
-so 16 times the compute of the preliminary run bought neither a working ML model nor the intended MD simulation length,
+so 16 times the GPU-hour ceiling of the preliminary run (and about three times the hours actually spent) bought neither a working ML model nor the intended MD simulation length,
 while the preliminary run at the low ceiling produced the best designs this project obtained.
 A longer and more prescriptive protocol for the regularization term made the trained model worse and had to be reverted.
 Replacing Claude Sonnet 5.5, used for the preliminary run, with Claude Opus 5 at the Extra High effort level in the three final runs did not repair the generative stage either.
